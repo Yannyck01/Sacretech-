@@ -13,7 +13,7 @@ final class EventController extends AbstractController
     {
         return $this->render('event/index.html.twig');
     }
-
+/*
     #[Route('/event/{id}', name: 'app_event_show')]
     public function show(int $id): Response
     {
@@ -21,4 +21,5 @@ final class EventController extends AbstractController
             'event' => ,
         ]);
     }
+*/
 }
