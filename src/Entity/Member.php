@@ -20,7 +20,7 @@ class Member
     private ?string $firstName = null;
 
     #[ORM\Column(length: 30)]
-    private ?string $lasteName = null;
+    private ?string $lastName = null;
 
     #[ORM\Column(length: 128)]
     private ?string $email = null;
@@ -73,14 +73,14 @@ class Member
         return $this;
     }
 
-    public function getLasteName(): ?string
+    public function getLastName(): ?string
     {
-        return $this->lasteName;
+        return $this->lastName;
     }
 
-    public function setLasteName(string $lasteName): static
+    public function setLastName(string $lastName): static
     {
-        $this->lasteName = $lasteName;
+        $this->lastName = $lastName;
 
         return $this;
     }

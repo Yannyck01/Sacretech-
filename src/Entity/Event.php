@@ -43,7 +43,7 @@ class Event
     private ?int $maxNPeople = null;
 
     #[ORM\Column(length: 1024, nullable: true)]
-    private ?string $descEvent = null;
+    private ?string $description = null;
 
     public function getId(): ?int
     {
@@ -158,14 +158,14 @@ class Event
         return $this;
     }
 
-    public function getDescEvent(): ?string
+    public function getDescription(): ?string
     {
-        return $this->descEvent;
+        return $this->description;
     }
 
-    public function setDescEvent(?string $descEvent): static
+    public function setDescription(?string $description): static
     {
-        $this->descEvent = $descEvent;
+        $this->description = $description;
 
         return $this;
     }
