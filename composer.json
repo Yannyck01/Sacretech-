@@ -98,8 +98,10 @@
         ],
         "test:twigcs": [
             "twig-cs-fixer lint"
+        ],
+        "fix:twigcs": [
+            "twig-cs-fixer lint --fix"
         ]
-
 
     },
     "conflict": {
