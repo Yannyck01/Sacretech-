@@ -106,8 +106,11 @@
             "@test:phpcs",
             "@test:twigcs",
             "@test:codeception"
+        ],
+        "fix": [
+            "@fix:phpcs",
+            "@fix:twigcs"
         ]
-
 
     },
     "conflict": {
