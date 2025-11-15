@@ -110,6 +110,10 @@
         "fix": [
             "@fix:phpcs",
             "@fix:twigcs"
+        ],
+        "test:codeception": [
+            "codecept clean",
+            "php vendor/bin/codecept run"
         ]
 
     },
