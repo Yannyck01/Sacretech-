@@ -92,7 +92,11 @@
         ],
         "test:phpcs": [
             "php-cs-fixer fix --dry-run"
+        ],
+        "fix:phpcs": [
+            "php-cs-fixer fix"
         ]
+
     },
     "conflict": {
         "symfony/symfony": "*"
