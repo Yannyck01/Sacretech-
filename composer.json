@@ -90,7 +90,9 @@
             "Composer\\Config::disableProcessTimeout",
             "symfony serve"
         ],
-
+        "test:phpcs": [
+            "php-cs-fixer fix --dry-run"
+        ]
     },
     "conflict": {
         "symfony/symfony": "*"
