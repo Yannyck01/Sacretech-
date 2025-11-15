@@ -120,8 +120,8 @@
         "start" : "Run Web server on Symfony",
         "fix:phpcs" : "Fix PHP code with PHP CS Fixer",
         "test:phpcs" : "Test PHP code with PHP CS Fixer",
-        "fix:twgcs": "Fix PHP code with Twig CS Fixer",
-        "test:twigcs" : "Test PHP code with Twig CS Fixer",
+        "fix:twigcs": "Fix Twig code with Twig CS Fixer",
+        "test:twigcs" : "Test Twig code with Twig CS Fixer",
         "test" : "Run all tests",
         "fix" : "Fix all",
         "test:codeception" : "Test Codeception code"
