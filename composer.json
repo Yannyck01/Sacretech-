@@ -101,7 +101,13 @@
         ],
         "fix:twigcs": [
             "twig-cs-fixer lint --fix"
+        ],
+        "test": [
+            "@test:phpcs",
+            "@test:twigcs",
+            "@test:codeception"
         ]
+
 
     },
     "conflict": {
