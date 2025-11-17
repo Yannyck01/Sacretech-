@@ -4,7 +4,7 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
-        "php": ">=8.2",
+        "php": ">=8.3",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "doctrine/dbal": "^4.3",
@@ -43,7 +43,7 @@
         "symfony/web-link": "7.3.*",
         "symfony/yaml": "7.3.*",
         "twig/extra-bundle": "^2.12|^3.22",
-        "twig/twig": "^2.12|^3.22"
+        "twig/twig": "^3.0"
     },
     "config": {
         "allow-plugins": {
@@ -85,7 +85,46 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
+        ],
+        "start": [
+            "Composer\\Config::disableProcessTimeout",
+            "symfony serve"
+        ],
+        "test:phpcs": [
+            "php-cs-fixer fix --dry-run"
+        ],
+        "fix:phpcs": [
+            "php-cs-fixer fix"
+        ],
+        "test:twigcs": [
+            "twig-cs-fixer lint"
+        ],
+        "fix:twigcs": [
+            "twig-cs-fixer lint --fix"
+        ],
+        "test": [
+            "@test:phpcs",
+            "@test:twigcs",
+            "@test:codeception"
+        ],
+        "fix": [
+            "@fix:phpcs",
+            "@fix:twigcs"
+        ],
+        "test:codeception": [
+            "codecept clean",
+            "php vendor/bin/codecept run"
         ]
+    },
+    "scripts-descriptions": {
+        "start" : "Run Web server on Symfony",
+        "fix:phpcs" : "Fix PHP code with PHP CS Fixer",
+        "test:phpcs" : "Test PHP code with PHP CS Fixer",
+        "fix:twigcs": "Fix Twig code with Twig CS Fixer",
+        "test:twigcs" : "Test Twig code with Twig CS Fixer",
+        "test" : "Run all tests",
+        "fix" : "Fix all",
+        "test:codeception" : "Test Codeception code"
     },
     "conflict": {
         "symfony/symfony": "*"
@@ -98,12 +137,14 @@
     },
     "require-dev": {
         "doctrine/doctrine-fixtures-bundle": "^4.3",
+        "friendsofphp/php-cs-fixer": "^3.89",
         "phpunit/phpunit": "^12.4.2",
         "symfony/browser-kit": "7.3.*",
         "symfony/css-selector": "7.3.*",
         "symfony/debug-bundle": "7.3.*",
         "symfony/maker-bundle": "^1.64",
         "symfony/stopwatch": "7.3.*",
-        "symfony/web-profiler-bundle": "7.3.*"
+        "symfony/web-profiler-bundle": "7.3.*",
+        "vincentlanglet/twig-cs-fixer": "^3.10"
     }
 }
