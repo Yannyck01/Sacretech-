@@ -14,33 +14,18 @@ class View
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column]
-    private ?int $idView = null;
-
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $date = null;
 
     #[ORM\Column]
     private ?int $grade = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
+    #[ORM\Column(length: 255)]
     private ?string $comment = null;
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getIdView(): ?int
-    {
-        return $this->idView;
-    }
-
-    public function setIdView(int $idView): static
-    {
-        $this->idView = $idView;
-
-        return $this;
     }
 
     public function getDate(): ?\DateTime
@@ -72,7 +57,7 @@ class View
         return $this->comment;
     }
 
-    public function setComment(?string $comment): static
+    public function setComment(string $comment): static
     {
         $this->comment = $comment;
 
