@@ -5,6 +5,8 @@ namespace App\Entity;
 use App\Repository\ViewRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\Common\Collections\ArrayCollection;
 
 #[ORM\Entity(repositoryClass: ViewRepository::class)]
 class View
@@ -22,6 +24,9 @@ class View
 
     #[ORM\Column(length: 255)]
     private ?string $comment = null;
+
+    #[ORM\ManyToOne(targetEntity: Registration::class, inversedBy: 'views')]
+    private ?Registration $registration = null;
 
     public function getId(): ?int
     {
@@ -60,6 +65,18 @@ class View
     public function setComment(string $comment): static
     {
         $this->comment = $comment;
+
+        return $this;
+    }
+
+    public function getRegistration(): ?Registration
+    {
+        return $this->registration;
+    }
+
+    public function setRegistration(?Registration $registration): static
+    {
+        $this->registration = $registration;
 
         return $this;
     }
