@@ -92,5 +92,7 @@ DATABASE_URL="mysql://mon_utilisateur:mon_motdepasse@127.0.0.1:3306/mon_utilisat
 
 `mon_motdepasse` → mot de passe de la base de données
 
+`127.0.0.1` → à remplacer par mysql
+
 `mon_utilisateur_contact` → nom de la base de données qu’on veut créer
 
