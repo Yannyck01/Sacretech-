@@ -5,6 +5,8 @@ namespace App\Entity;
 use App\Repository\SponsorRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 #[ORM\Entity(repositoryClass: SponsorRepository::class)]
 class Sponsor
@@ -37,6 +39,9 @@ class Sponsor
 
     #[ORM\Column(length: 150)]
     private ?string $email = null;
+
+    #[ORM\ManyToMany(targetEntity: Event::class, mappedBy: 'sponsors')]
+    private Collection $events;
 
     public function getId(): ?int
     {
@@ -142,6 +147,26 @@ class Sponsor
     public function setEmail(string $email): static
     {
         $this->email = $email;
+
+        return $this;
+    }
+
+    public function __construct()
+    {
+        $this->events = new ArrayCollection();
+    }
+
+    /**
+     * @return Collection<int, Event>
+     */
+    public function getEvents(): Collection
+    {
+        return $this->events;
+    }
+
+    public function setEvents(Collection $events): static
+    {
+        $this->events = $events;
 
         return $this;
     }

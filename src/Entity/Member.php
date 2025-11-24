@@ -7,6 +7,8 @@ use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\DiscriminatorColumn;
 use Doctrine\ORM\Mapping\DiscriminatorMap;
 use Doctrine\ORM\Mapping\InheritanceType;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 #[ORM\Entity(repositoryClass: MemberRepository::class)]
 #[ORM\Table(name: '`member`')]
@@ -43,6 +45,9 @@ class Member
 
     #[ORM\Column(length: 15, nullable: true)]
     private ?string $phoneNum = null;
+
+    #[ORM\OneToMany(mappedBy: 'member', targetEntity: Registration::class, orphanRemoval: true)]
+    private Collection $registrations;
 
     public function getId(): ?int
     {
@@ -150,5 +155,18 @@ class Member
         $this->phoneNum = $phoneNum;
 
         return $this;
+    }
+
+    public function __construct()
+    {
+        $this->registrations = new ArrayCollection();
+    }
+
+    /**
+     * @return Collection<int, Registration>
+     */
+    public function getRegistrations(): Collection
+    {
+        return $this->registrations;
     }
 }
