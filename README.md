@@ -82,6 +82,11 @@ composer test
 composer fix
 ```
 
+`db` : Supprime puis recrée entièrement la base de données, applique toutes les migrations, génère les données factices (fixtures) :
+```
+composer db
+```
+
 ## Configuration de la base de données
 
 Dans le fichier .env, changer la ligne suivante :
