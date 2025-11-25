@@ -25,6 +25,11 @@ class View
     #[ORM\Column(length: 255)]
     private ?string $comment = null;
 
+    #[ORM\ManyToOne(targetEntity: Registration::class, inversedBy: 'views')]
+    #[ORM\JoinColumn(name: 'event_id', referencedColumnName: 'event_id')]
+    #[ORM\JoinColumn(name: 'member_id', referencedColumnName: 'member_id')]
+    private ?Registration $registration = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -62,6 +67,18 @@ class View
     public function setComment(string $comment): static
     {
         $this->comment = $comment;
+
+        return $this;
+    }
+
+    public function getRegistration(): ?Registration
+    {
+        return $this->registration;
+    }
+
+    public function setRegistration(?Registration $registration): static
+    {
+        $this->registration = $registration;
 
         return $this;
     }

@@ -47,6 +47,15 @@ class Event
     #[ORM\Column(length: 1024, nullable: true)]
     private ?string $description = null;
 
+    #[ORM\ManyToOne(targetEntity: Organiser::class, inversedBy: 'events')]
+    private ?Organiser $organiser = null;
+
+    #[ORM\OneToMany(mappedBy: 'event', targetEntity: Registration::class, orphanRemoval: true)]
+    private Collection $registrations;
+
+    #[ORM\ManyToMany(targetEntity: Sponsor::class, inversedBy: 'events')]
+    private Collection $sponsors;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -168,6 +177,54 @@ class Event
     public function setDescription(?string $description): static
     {
         $this->description = $description;
+
+        return $this;
+    }
+
+    public function __construct()
+    {
+        $this->registrations = new ArrayCollection();
+        $this->sponsors = new ArrayCollection();
+    }
+
+    public function getOrganiser(): ?Organiser
+    {
+        return $this->organiser;
+    }
+
+    public function setOrganiser(?Organiser $organiser): static
+    {
+        $this->organiser = $organiser;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Registration>
+     */
+    public function getRegistrations(): Collection
+    {
+        return $this->registrations;
+    }
+
+    public function setRegistrations(Collection $registrations): static
+    {
+        $this->registrations = $registrations;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Sponsor>
+     */
+    public function getSponsors(): Collection
+    {
+        return $this->sponsors;
+    }
+
+    public function setSponsors(Collection $sponsors): static
+    {
+        $this->sponsors = $sponsors;
 
         return $this;
     }

@@ -46,6 +46,9 @@ class Member
     #[ORM\Column(length: 15, nullable: true)]
     private ?string $phoneNum = null;
 
+    #[ORM\OneToMany(mappedBy: 'member', targetEntity: Registration::class, orphanRemoval: true)]
+    private Collection $registrations;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -152,5 +155,18 @@ class Member
         $this->phoneNum = $phoneNum;
 
         return $this;
+    }
+
+    public function __construct()
+    {
+        $this->registrations = new ArrayCollection();
+    }
+
+    /**
+     * @return Collection<int, Registration>
+     */
+    public function getRegistrations(): Collection
+    {
+        return $this->registrations;
     }
 }
