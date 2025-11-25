@@ -11,16 +11,14 @@ use Doctrine\Common\Collections\Collection;
 #[ORM\Entity(repositoryClass: RegistrationRepository::class)]
 class Registration
 {
-    #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
-    private ?int $id = null;
 
     #[ORM\ManyToOne(targetEntity: Member::class, inversedBy: 'registrations')]
+    #[ORM\Id]
     #[ORM\JoinColumn(nullable: false)]
     private ?Member $member = null;
 
     #[ORM\ManyToOne(targetEntity: Event::class, inversedBy: 'registrations')]
+    #[ORM\Id]
     #[ORM\JoinColumn(nullable: false)]
     private ?Event $event = null;
 
@@ -39,10 +37,6 @@ class Registration
         $this->views = new ArrayCollection();
     }
 
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
 
     public function getMember(): ?Member
     {
