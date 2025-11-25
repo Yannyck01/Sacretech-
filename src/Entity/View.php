@@ -26,6 +26,10 @@ class View
     private ?string $comment = null;
 
     #[ORM\ManyToOne(targetEntity: Registration::class, inversedBy: 'views')]
+    #[ORM\JoinColumns([
+        new ORM\JoinColumn(name: 'event_id', referencedColumnName: 'event_id'),
+        new ORM\JoinColumn(name: 'member_id', referencedColumnName: 'member_id')
+    ])]
     private ?Registration $registration = null;
 
     public function getId(): ?int
