@@ -117,6 +117,12 @@
             "php bin/console doctrine:database:create --quiet --env=test",
             "php bin/console doctrine:schema:create --quiet --env=test",
             "php vendor/bin/codecept run"
+        ],
+        "db": [
+            "bin/console doctrine:database:drop --force --if-exists",
+            "bin/console doctrine:database:create",
+            "bin/console doctrine:migrations:migrate --no-interaction",
+            "bin/console doctrine:fixtures:load --no-interaction"
         ]
     },
     "scripts-descriptions": {
