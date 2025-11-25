@@ -133,7 +133,9 @@
         "test:twigcs" : "Test Twig code with Twig CS Fixer",
         "test" : "Run all tests",
         "fix" : "Fix all",
-        "test:codeception" : "Test Codeception code"
+        "test:codeception" : "Cleans the _output directory, destroy the database, recreates the datebase and schema, and runs all Codeception tests",
+        "db": "Drops the database, recreates it, applies all migrations and generates fake data (fixtures)"
+
     },
     "conflict": {
         "symfony/symfony": "*"
