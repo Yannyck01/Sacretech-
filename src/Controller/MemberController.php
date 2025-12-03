@@ -8,9 +8,21 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class MemberController extends AbstractController
 {
-    #[Route('/member', name: 'app_member')]
+    # Liste des membres
+    #[Route('/member', name: 'app_member_index')]
     public function index(): Response
     {
         return $this->render('member/index.html.twig');
+    }
+
+    # Détails d'un membre
+    #[Route('/member/{id}', name: 'app_member_show')]
+    public function show(int $id): Response
+    {
+        // Logique pour récupérer les détails du membre par son ID
+        return $this->render('member/show.html.twig', 
+        [
+            'memberId' => $id,
+        ]);
     }
 }
