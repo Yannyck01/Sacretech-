@@ -51,7 +51,7 @@ final class MemberFactory extends PersistentObjectFactory
             'address' => $faker->optional()->streetAddress(),
             'postalCode' => $postal,
             'city' => $faker->optional()->city(),
-            'phoneNum' => $faker->optional()->phoneNumber(),
+            'phoneNum' => $this->normalizePhone($faker->optional()->phoneNumber()),
         ];
     }
 
@@ -66,5 +66,27 @@ final class MemberFactory extends PersistentObjectFactory
         $value = $this->transliterator->transliterate($name);
 
         return preg_replace('/[^a-z0-9]/', '-', strtolower($value));
+    }
+
+    protected function normalizePhone(?string $raw): ?string
+    {
+        if (null === $raw) {
+            return null;
+        }
+
+        $digits = preg_replace('/[^0-9]/', '', $raw);
+        if (str_starts_with($digits, '33') && strlen($digits) > 9) {
+            $digits = substr($digits, 2);
+        }
+        if (strlen($digits) > 10) {
+            $digits = substr($digits, -10);
+        }
+        if (strlen($digits) !== 10) {
+            return null;
+        }
+
+        $parts = str_split($digits, 2);
+
+        return $parts[0] . ' ' . $parts[1] . ' ' . $parts[2] . ' ' . $parts[3] . ' ' . $parts[4];
     }
 }
