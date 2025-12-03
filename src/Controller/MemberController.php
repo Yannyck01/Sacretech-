@@ -25,4 +25,23 @@ final class MemberController extends AbstractController
             'memberId' => $id,
         ]);
     }
+
+    # Création d'un nouveau membre
+    #[Route('/member/new', name: 'app_member_new')]
+    public function new(): Response
+    {
+        // Logique pour afficher le formulaire de création d'un nouveau membre
+        return $this->render('member/new.html.twig');
+    }
+
+    # Édition d'un membre existant
+    #[Route('/member/{id}/edit', name: 'app_member_edit')]
+    public function edit(int $id): Response
+    {
+        // Logique pour afficher le formulaire d'édition du membre par son ID
+        return $this->render('member/edit.html.twig',
+        [
+            'memberId' => $id,
+        ]);
+    }
 }
