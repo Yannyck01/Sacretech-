@@ -5,9 +5,21 @@ namespace App\Factory;
 use App\Entity\Member;
 use Zenstruck\Foundry\LazyValue;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
+use Transliterator;
 
+/**
+ * @extends PersistentObjectFactory<Member>
+ */
 final class MemberFactory extends PersistentObjectFactory
 {
+    private Transliterator $transliterator;
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->transliterator = Transliterator::create('Any-Lower; Latin-ASCII');
+    }
+
     #[\Override]
     public static function class(): string
     {
@@ -22,9 +34,14 @@ final class MemberFactory extends PersistentObjectFactory
         $firstName = $faker->firstName();
         $lastName = $faker->lastName();
         $domain = $faker->freeEmailDomain();
-        $email = strtolower($firstName) . '.' . strtolower($lastName) . '@' . $domain;
+
+        $normalizedFirstname = $this->normalizeName($firstName);
+        $normalizedLastname = $this->normalizeName($lastName);
+        $email = sprintf('%s.%s@%s', $normalizedFirstname, $normalizedLastname, $domain);
 
         $plainPassword = $faker->password();
+
+        $postal = $faker->optional()->numerify('#####');
 
         return [
             'sha512Pass' => LazyValue::new(fn () => hash('sha512', $plainPassword)),
@@ -32,7 +49,7 @@ final class MemberFactory extends PersistentObjectFactory
             'lastName' => $lastName,
             'email' => $email,
             'address' => $faker->optional()->streetAddress(),
-            'postalCode' => $faker->optional()->postcode(),
+            'postalCode' => $postal,
             'city' => $faker->optional()->city(),
             'phoneNum' => $faker->optional()->phoneNumber(),
         ];
@@ -42,5 +59,12 @@ final class MemberFactory extends PersistentObjectFactory
     protected function initialize(): static
     {
         return $this;
+    }
+
+    protected function normalizeName(string $name): string
+    {
+        $value = $this->transliterator->transliterate($name);
+
+        return preg_replace('/[^a-z0-9]/', '-', strtolower($value));
     }
 }
