@@ -8,13 +8,13 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 final class MemberFactory extends PersistentObjectFactory
 {
-    #[\\Override]
+    #[\Override]
     public static function class(): string
     {
         return Member::class;
     }
 
-    #[\\Override]
+    #[\Override]
     protected function defaults(): array|callable
     {
         $faker = self::faker();
@@ -38,7 +38,7 @@ final class MemberFactory extends PersistentObjectFactory
         ];
     }
 
-    #[\\Override]
+    #[\Override]
     protected function initialize(): static
     {
         return $this;
