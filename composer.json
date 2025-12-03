@@ -148,6 +148,7 @@
     },
     "require-dev": {
         "doctrine/doctrine-fixtures-bundle": "^4.3",
+        "fakerphp/faker": "*",
         "friendsofphp/php-cs-fixer": "^3.89",
         "phpunit/phpunit": "^12.4.2",
         "symfony/browser-kit": "7.3.*",
@@ -156,6 +157,7 @@
         "symfony/maker-bundle": "^1.64",
         "symfony/stopwatch": "7.3.*",
         "symfony/web-profiler-bundle": "7.3.*",
-        "vincentlanglet/twig-cs-fixer": "^3.10"
+        "vincentlanglet/twig-cs-fixer": "^3.10",
+        "zenstruck/foundry": "2.8"
     }
 }
