@@ -12,8 +12,8 @@ final class SponsorController extends AbstractController
     #[Route('/sponsor', name: 'app_sponsor')]
     public function index(SponsorRepository $sponsorRepository): Response
     {
-        $sponsor = $sponsorRepository->findBy([], ['name' => 'ASC']);
+        $sponsors = $sponsorRepository->findBy([], ['name' => 'ASC']);
 
-        return $this->render('sponsor/index.html.twig', ['sponsor' => $sponsor]);
+        return $this->render('sponsor/index.html.twig', ['sponsorRepository' => $sponsors]);
     }
 }
