@@ -119,23 +119,22 @@
             "php vendor/bin/codecept run"
         ],
         "db": [
-            "bin/console doctrine:database:drop --force --if-exists",
-            "bin/console doctrine:database:create",
-            "bin/console doctrine:migrations:migrate --no-interaction",
-            "bin/console doctrine:fixtures:load --no-interaction"
+            "php bin/console doctrine:database:drop --force --if-exists",
+            "php bin/console doctrine:database:create",
+            "php bin/console doctrine:migrations:migrate --no-interaction",
+            "php bin/console doctrine:fixtures:load --no-interaction"
         ]
     },
     "scripts-descriptions": {
-        "start" : "Run Web server on Symfony",
-        "fix:phpcs" : "Fix PHP code with PHP CS Fixer",
-        "test:phpcs" : "Test PHP code with PHP CS Fixer",
+        "start": "Run Web server on Symfony",
+        "fix:phpcs": "Fix PHP code with PHP CS Fixer",
+        "test:phpcs": "Test PHP code with PHP CS Fixer",
         "fix:twigcs": "Fix Twig code with Twig CS Fixer",
-        "test:twigcs" : "Test Twig code with Twig CS Fixer",
-        "test" : "Run all tests",
-        "fix" : "Fix all",
-        "test:codeception" : "Cleans the _output directory, destroy the database, recreates the datebase and schema, and runs all Codeception tests",
+        "test:twigcs": "Test Twig code with Twig CS Fixer",
+        "test": "Run all tests",
+        "fix": "Fix all",
+        "test:codeception": "Cleans the _output directory, destroy the database, recreates the datebase and schema, and runs all Codeception tests",
         "db": "Drops the database, recreates it, applies all migrations and generates fake data (fixtures)"
-
     },
     "conflict": {
         "symfony/symfony": "*"
@@ -148,6 +147,7 @@
     },
     "require-dev": {
         "doctrine/doctrine-fixtures-bundle": "^4.3",
+        "fakerphp/faker": "*",
         "friendsofphp/php-cs-fixer": "^3.89",
         "phpunit/phpunit": "^12.4.2",
         "symfony/browser-kit": "7.3.*",
@@ -156,6 +156,7 @@
         "symfony/maker-bundle": "^1.64",
         "symfony/stopwatch": "7.3.*",
         "symfony/web-profiler-bundle": "7.3.*",
-        "vincentlanglet/twig-cs-fixer": "^3.10"
+        "vincentlanglet/twig-cs-fixer": "^3.10",
+        "zenstruck/foundry": "2.8"
     }
 }

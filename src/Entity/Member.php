@@ -14,7 +14,7 @@ use Doctrine\Common\Collections\Collection;
 #[ORM\Table(name: '`member`')]
 #[InheritanceType('JOINED')]
 #[DiscriminatorColumn(name: 'discriminator', type: 'string')]
-#[DiscriminatorMap(['organiser' => Organiser::class])]
+#[DiscriminatorMap(['member' => Member::class, 'organiser' => Organiser::class])]
 class Member
 {
     #[ORM\Id]
