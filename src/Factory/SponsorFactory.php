@@ -45,7 +45,7 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
         $city = $faker->city();
         $postalCode = $faker->postcode();
 
-        $normalizedName = $this->normalize($name);
+        $normalizedName = $this->normalizeName($name);
         $email = sprintf('%s.%s@%s', $normalizedName, $domain, $domain);
 
 
