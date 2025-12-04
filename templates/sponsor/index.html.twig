@@ -1,7 +1,17 @@
 {% extends 'base.html.twig' %}
 
-{% block title %} Sponsor {% endblock %}
+{% block title %} Sponsor {{ sponsor.name }}{% endblock %}
 
 {% block body %}
+
+    <ul class ="sponsors">
+        {% for sponsor in sponsors %}
+            <li>
+                <a>
+                    {{ sponsor.name|capitalize }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
 
 {% endblock %}
