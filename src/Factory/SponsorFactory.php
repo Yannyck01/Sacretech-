@@ -39,7 +39,7 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
         $faker = self::faker();
         $name = $faker->name;
         $domain = $faker->freeEmailDomain();
-        $description = $faker->text();
+        $description = $faker->text(150);
         $url = $faker->url();
         $logo = $faker->imageUrl();
         $city = $faker->city();
@@ -50,7 +50,7 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 
         return [
-            'contactNumber' => $this->normalizePhone($faker->optional()->phoneNumber()),
+            'contactNumber' => $this->normalizePhone($faker->phoneNumber()),
             'email' => $email,
             'name' => $name,
             'webSiteUrl' =>$url,
@@ -81,11 +81,8 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
     }
 
-    protected function normalizePhone(?string $raw): ?string
+    protected function normalizePhone(string $raw): string
     {
-        if (null === $raw) {
-            return null;
-        }
 
         $digits = preg_replace('/[^0-9]/', '', $raw);
         if (str_starts_with($digits, '33') && strlen($digits) > 9) {
@@ -94,12 +91,9 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
         if (strlen($digits) > 10) {
             $digits = substr($digits, -10);
         }
-        if (strlen($digits) !== 10) {
-            return null;
-        }
 
         $parts = str_split($digits, 2);
 
-        return $parts[0] . ' ' . $parts[1] . ' ' . $parts[2] . ' ' . $parts[3] . ' ' . $parts[4];
+        return $parts[0]  . $parts[1] . $parts[2] . $parts[3] . $parts[4];
     }
 }
