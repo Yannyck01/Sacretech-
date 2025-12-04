@@ -36,6 +36,13 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
     #[\Override]
     protected function defaults(): array|callable
     {
+        $faker = self::faker();
+        $name = $faker->name;
+        $description = $faker->text();
+        $url = $faker->url();
+        $logo = $faker->imageUrl();
+
+
         return [
             'contactNumber' => self::faker()->text(10),
             'email' => self::faker()->text(150),
@@ -52,5 +59,14 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
         return $this
             // ->afterInstantiate(function(Sponsor $sponsor): void {})
         ;
+    }
+
+    public function normalize($text): string|array|null
+    {
+        $text = mb_strtolower($this->transliterator->transliterate($text));
+        preg_replace('/[^a-z]/', '-', $text);
+
+        return $text;
+
     }
 }
