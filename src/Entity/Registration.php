@@ -28,7 +28,7 @@ class Registration
     #[ORM\Column]
     private bool $present = false;
 
-    #[ORM\OneToMany(mappedBy: 'registration', targetEntity: View::class, orphanRemoval: true)]
+    #[ORM\OneToMany(mappedBy: 'registration', targetEntity: Feedback::class, orphanRemoval: true)]
     private Collection $views;
 
     public function __construct()
@@ -87,7 +87,7 @@ class Registration
     }
 
     /**
-     * @return Collection<int, View>
+     * @return Collection<int, Feedback>
      */
     public function getViews(): Collection
     {

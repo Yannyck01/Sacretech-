@@ -2,14 +2,14 @@
 
 namespace App\Entity;
 
-use App\Repository\ViewRepository;
+use App\Repository\FeedbackRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\Common\Collections\ArrayCollection;
 
-#[ORM\Entity(repositoryClass: ViewRepository::class)]
-class View
+#[ORM\Entity(repositoryClass: FeedbackRepository::class)]
+class Feedback
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
