@@ -82,4 +82,5 @@ class Feedback
 
         return $this;
     }
+
 }
