@@ -1,20 +1,26 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello HomeController!{% endblock %}
+{% block title %}Sacrée Tech{% endblock %}
 
 {% block main %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    <section class="text-center my-5">
+        <h2 class="intro-title">
+            Sacrée Tech est une association qui a pour but de rassembler les passionnés de technologie.
+        </h2>
+        <p class="lead mt-3">
+            Nous proposons des évènements qui nous permettent de vous rencontrer et de partager notre intérêt commun pour ce domaine.
+        </p>
+    </section>
 
-<div class="example-wrapper">
-    <h1>Hello ! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/Maudk/OneDrive/Documents/BUT-info/sacretech/src/Controller/HomeController.php</code></li>
-        <li>Your template at <code>C:/Users/Maudk/OneDrive/Documents/BUT-info/sacretech/templates/home/index.html.twig</code></li>
-    </ul>
-</div>
+    <section class="text-center my-5">
+        <h3 class="section-title">NOS ÉVÈNEMENTS</h3>
+        <p>
+            Nous organisons deux types d’évènements : les <strong>meetups</strong> et les <strong>apéros</strong>.
+        </p>
+        <p>
+            Pour en savoir plus, veuillez accéder aux pages
+            <a {# href="{{ path('app_meetup') }}"#} class="link-event">meetups</a> et
+            <a {# href="{{ path('app_apero') }}"#} class="link-event">apéros</a>.
+        </p>
+    </section>
 {% endblock %}
