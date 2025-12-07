@@ -34,7 +34,16 @@ body {
 
 .nav-link{
     color: #FFFFFF !important;
-    font-weight: bold;
+}
+
+.btn-connexion {
+    background-color: #cc0100;
+    color: #fff;
+    border: none;
+}
+
+.btn-connexion:hover {
+    background-color: #b90a0d;
 }
 
 
