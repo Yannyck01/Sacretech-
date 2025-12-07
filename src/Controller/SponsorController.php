@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Sponsor;
+use App\Form\SponsorType;
 use App\Repository\SponsorRepository;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Exception\ORMException;
@@ -41,6 +42,7 @@ final class SponsorController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid())
         {
+            $sponsor = $form->getData();
             $em->persist($sponsor);
             $em->flush();
 
