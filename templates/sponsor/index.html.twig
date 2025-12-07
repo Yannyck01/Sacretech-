@@ -9,7 +9,7 @@
     <ul class ="sponsors">
         {% for sponsor in sponsors %}
             <li>
-                <a>
+                <a href="{{ path('app_sponsor_show', {id: sponsor.id}) }}>
                     {{ sponsor.name|capitalize }}
                 </a>
             </li>
