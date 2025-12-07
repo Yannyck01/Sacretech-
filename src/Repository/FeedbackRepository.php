@@ -2,22 +2,22 @@
 
 namespace App\Repository;
 
-use App\Entity\View;
+use App\Entity\Feedback;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<View>
+ * @extends ServiceEntityRepository<Feedback>
  */
-class ViewRepository extends ServiceEntityRepository
+class FeedbackRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, View::class);
+        parent::__construct($registry, Feedback::class);
     }
 
     //    /**
-    //     * @return View[] Returns an array of View objects
+    //     * @return Feedback[] Returns an array of Feedback objects
     //     */
     //    public function findByExampleField($value): array
     //    {
@@ -31,7 +31,7 @@ class ViewRepository extends ServiceEntityRepository
     //        ;
     //    }
 
-    //    public function findOneBySomeField($value): ?View
+    //    public function findOneBySomeField($value): ?Feedback
     //    {
     //        return $this->createQueryBuilder('v')
     //            ->andWhere('v.exampleField = :val')
