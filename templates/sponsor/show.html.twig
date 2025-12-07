@@ -1,13 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Sponsor - {{ sponsorname }}{% endblock %}
+{% block title %}Sponsor - {{ sponsor.name }}{% endblock %}
 
 {% block body %}
     <h1>{{ sponsor.name }}</h1>
 
     <h3>{{ sponsor.description }}</h3>
 
-    <h6>Quelques informations de contact :</h6>
+    <h3>Quelques informations de contact :</h3>
     <dl class="sponsorInfo">
         <dt>Ville :</dt>
         <dd>{{ sponsor.city }}</dd>
