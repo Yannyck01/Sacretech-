@@ -3,9 +3,13 @@
 namespace App\Controller;
 
 use App\Entity\Member;
+use App\Form\MemberType;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Requirement\Requirement;
 
 final class MemberController extends AbstractController
 {
@@ -18,10 +22,23 @@ final class MemberController extends AbstractController
 
     # Création d'un nouveau membre
     #[Route('/member/new', name: 'app_member_new')]
-    public function new(): Response
+    public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
-        // Logique pour afficher le formulaire de création d'un nouveau membre
-        return $this->render('member/new.html.twig');
+        $member = new Member();
+        $form = $this->createForm(MemberType::class, $member);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($member);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_member_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('member/new.html.twig', [
+            'member' => $member,
+            'form' => $form,
+        ]);
     }
 
     # Détails d'un membre
