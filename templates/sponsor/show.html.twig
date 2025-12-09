@@ -1,10 +1,26 @@
 {% extends 'base.html.twig' %}
 
+{% block title %}Sponsor - {{ sponsor.name }}{% endblock %}
+
 {% block body %}
+    <h1>{{ sponsor.name }}</h1>
+
+    <h3>{{ sponsor.description }}</h3>
+
+    <h3>Quelques informations de contact :</h3>
+    <dl class="sponsorInfo">
+        <dt>Ville :</dt>
+        <dd>{{ sponsor.city }}</dd>
+        <dt>Code postal :</dt>
+        <dd>{{ sponsor.postalCode }}</dd>
+        <dt>Site web :</dt>
+        <dd>{{ sponsor.webSiteUrl }}</dd>
+        <dt>email :</dt>
+        <dd>{{ sponsor.email }}</dd>
+        <dt>Numéro :</dt>
+        <dd>{{ sponsor.contactNumber }}</dd>
+    </dl>
 
 {% endblock %}
 
-{% block title %}
-
-{% endblock %}
 
