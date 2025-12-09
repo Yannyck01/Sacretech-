@@ -15,7 +15,11 @@
 
     <div class="mt-3">
         <a href="{{ path('app_member_index') }}" class="btn btn-secondary">Retour à la liste</a>
-        <a href="{{ path('app_member_edit', {'id': member.id}) }}" class="btn btn-primary">Modifier</a>
-        <a href="{{ path('app_member_delete', {'id': member.id}) }}" class="btn btn-danger">Supprimer</a>
+        <a href="{{ path('app_member_edit', {'id': member.id}) }}" class="btn btn-primary">
+            <span class="material-symbols-outlined align-middle">edit</span> Modifier
+        </a>
+        <a href="{{ path('app_member_delete', {'id': member.id}) }}" class="btn btn-danger">
+            <span class="material-symbols-outlined align-middle">delete</span> Supprimer
+        </a>
     </div>
 {% endblock %}
