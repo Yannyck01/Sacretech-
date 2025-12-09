@@ -352,7 +352,7 @@
             "./config/packages/messenger.yaml"
         ]
     },
-    "twig/extra-bundle": {
+     "twig/extra-bundle": {
         "version": "v3.22.0"
     },
     "vincentlanglet/twig-cs-fixer": {
