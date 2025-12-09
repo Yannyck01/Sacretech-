@@ -24,13 +24,14 @@ class SponsorType extends AbstractType
             ->add('contactNumber',TelType::class)
             ->add('city',null, ['empty_data' => ''])
             ->add('postalCode',null, ['empty_data' => ''])
-            ->add('email', EmailType::class)
+            ->add('email', EmailType::class, ['empty_data' => ''])
             ->add('events', EntityType::class, [
                 'class' => Event::class,
                 'choice_label' => 'name',
                 'multiple' => true,
                 'expanded' => false,
                 'required' => true,
+                'empty_data' => ''
             ])
         ;
     }
