@@ -1,21 +1,21 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Member{% endblock %}
+{% block title %}Membre{% endblock %}
 
 {% block main %}
     <ul class="list-group">
-        <li class="list-group-item"><span>Id:</span> {{ member.id }}</li>
-        <li class="list-group-item"><span>FirstName:</span> {{ member.firstName }}</li>
-        <li class="list-group-item"><span>LastName:</span> {{ member.lastName }}</li>
-        <li class="list-group-item"><span>Email:</span> {{ member.email }}</li>
-        <li class="list-group-item"><span>Address:</span> {{ member.address }}</li>
-        <li class="list-group-item"><span>PostalCode:</span> {{ member.postalCode }}</li>
-        <li class="list-group-item"><span>City:</span> {{ member.city }}</li>
-        <li class="list-group-item"><span>PhoneNum:</span> {{ member.phoneNum }}</li>
+        <li class="list-group-item"><span>Prénom :</span> {{ member.firstName }}</li>
+        <li class="list-group-item"><span>Nom :</span> {{ member.lastName }}</li>
+        <li class="list-group-item"><span>Email :</span> {{ member.email }}</li>
+        <li class="list-group-item"><span>Adresse :</span> {{ member.address }}</li>
+        <li class="list-group-item"><span>Code postal :</span> {{ member.postalCode }}</li>
+        <li class="list-group-item"><span>Ville :</span> {{ member.city }}</li>
+        <li class="list-group-item"><span>Téléphone :</span> {{ member.phoneNum }}</li>
     </ul>
 
     <div class="mt-3">
-        <a href="{{ path('app_member_index') }}" class="btn btn-secondary">back to list</a>
-        <a href="{{ path('app_member_edit', {'id': member.id}) }}" class="btn btn-primary">edit</a>
+        <a href="{{ path('app_member_index') }}" class="btn btn-secondary">Retour à la liste</a>
+        <a href="{{ path('app_member_edit', {'id': member.id}) }}" class="btn btn-primary">Modifier</a>
+        <a href="{{ path('app_member_delete', {'id': member.id}) }}" class="btn btn-danger">Supprimer</a>
     </div>
 {% endblock %}

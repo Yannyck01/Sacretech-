@@ -1,6 +1,29 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}MemberController{% endblock %}
+{% block title %}Liste des membres{% endblock %}
 
 {% block main %}
+    <h1>Liste des membres</h1>
+
+    <ul class="members list-unstyled">
+        {% for member in members %}
+            <li class="d-flex align-items-center">
+                <a href="{{ path('app_member_edit', {id: member.id}) }}" class="me-2 text-decoration-none" title="Modifier" aria-label="Modifier {{ member.lastName }}, {{ member.firstName }}">
+                    <span class="material-symbols-outlined text-warning" aria-hidden="true">edit</span>
+                </a>
+
+                <a href="{{ path('app_member_delete', {id: member.id}) }}" class="me-2 text-decoration-none" title="Supprimer" aria-label="Supprimer {{ member.lastName }}, {{ member.firstName }}">
+                    <span class="material-symbols-outlined text-danger" aria-hidden="true">delete</span>
+                </a>
+
+                <a href="{{ path('app_member_show', {id: member.id}) }}" class="member" aria-label="Consulter la fiche membre de {{ member.lastName }}, {{ member.firstName }}">
+                    <span class="lastname">{{ member.lastName }}</span>, <span class="firstname">{{ member.firstName }}</span>
+                </a>
+            </li>
+        {% else %}
+            <p>Aucun membre trouvé</p>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ path('app_member_new') }}" class="btn btn-success mt-3">Créer un nouveau membre</a>
 {% endblock %}
