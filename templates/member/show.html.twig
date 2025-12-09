@@ -1,6 +1,46 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}MemberController - show{% endblock %}
+{% block title %}Member{% endblock %}
 
 {% block main %}
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ member.id }}</td>
+            </tr>
+            <tr>
+                <th>FirstName</th>
+                <td>{{ member.firstName }}</td>
+            </tr>
+            <tr>
+                <th>LastName</th>
+                <td>{{ member.lastName }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ member.email }}</td>
+            </tr>
+            <tr>
+                <th>Address</th>
+                <td>{{ member.address }}</td>
+            </tr>
+            <tr>
+                <th>PostalCode</th>
+                <td>{{ member.postalCode }}</td>
+            </tr>
+            <tr>
+                <th>City</th>
+                <td>{{ member.city }}</td>
+            </tr>
+            <tr>
+                <th>PhoneNum</th>
+                <td>{{ member.phoneNum }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_member_index') }}">back to list</a>
+
+    <a href="{{ path('app_member_edit', {'id': member.id}) }}">edit</a>
 {% endblock %}
