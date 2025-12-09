@@ -14,19 +14,29 @@ class MemberType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('firstName', TextType::class)
-            ->add('lastName', TextType::class)
-            ->add('email', EmailType::class)
+            ->add('firstName', TextType::class, [
+                'label' => 'Prénom',
+            ])
+            ->add('lastName', TextType::class, [
+                'label' => 'Nom',
+            ])
+            ->add('email', EmailType::class, [
+                'label' => 'Email',
+            ])
             ->add('address', TextType::class, [
+                'label' => 'Adresse',
                 'required' => false,
             ])
             ->add('postalCode', TextType::class, [
+                'label' => 'Code postal',
                 'required' => false,
             ])
             ->add('city', TextType::class, [
+                'label' => 'Ville',
                 'required' => false,
             ])
             ->add('phoneNum', TextType::class, [
+                'label' => 'Téléphone',
                 'required' => false,
             ])
         ;

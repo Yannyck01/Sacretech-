@@ -1,4 +1,18 @@
 {{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn btn-primary">{{ button_label|default('Save') }}</button>
+{{ form_row(form.firstName, {'label':'Prénom'}) }}
+{{ form_row(form.lastName, {'label':'Nom'}) }}
+{{ form_row(form.email, {'label':'Email'}) }}
+{{ form_row(form.address, {'label':'Adresse'}) }}
+{{ form_row(form.postalCode, {'label':'Code postal'}) }}
+{{ form_row(form.city, {'label':'Ville'}) }}
+{{ form_row(form.phoneNum, {'label':'Téléphone'}) }}
+
+<div>
+    <button type="submit" class="btn btn-primary btn-lg w-100"
+    >{{ submit_label ?? "Valider"}}</button>
+    <a href="{{ path('app_member_index') }}" class="btn btn-outline-secondary mt-2 w-100"
+    >Annuler</a>
+</div>
+
+{{ form_rest(form) }}
 {{ form_end(form) }}
