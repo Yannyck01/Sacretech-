@@ -3,44 +3,19 @@
 {% block title %}Member{% endblock %}
 
 {% block main %}
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ member.id }}</td>
-            </tr>
-            <tr>
-                <th>FirstName</th>
-                <td>{{ member.firstName }}</td>
-            </tr>
-            <tr>
-                <th>LastName</th>
-                <td>{{ member.lastName }}</td>
-            </tr>
-            <tr>
-                <th>Email</th>
-                <td>{{ member.email }}</td>
-            </tr>
-            <tr>
-                <th>Address</th>
-                <td>{{ member.address }}</td>
-            </tr>
-            <tr>
-                <th>PostalCode</th>
-                <td>{{ member.postalCode }}</td>
-            </tr>
-            <tr>
-                <th>City</th>
-                <td>{{ member.city }}</td>
-            </tr>
-            <tr>
-                <th>PhoneNum</th>
-                <td>{{ member.phoneNum }}</td>
-            </tr>
-        </tbody>
-    </table>
+    <ul class="list-group">
+        <li class="list-group-item"><span>Id:</span> {{ member.id }}</li>
+        <li class="list-group-item"><span>FirstName:</span> {{ member.firstName }}</li>
+        <li class="list-group-item"><span>LastName:</span> {{ member.lastName }}</li>
+        <li class="list-group-item"><span>Email:</span> {{ member.email }}</li>
+        <li class="list-group-item"><span>Address:</span> {{ member.address }}</li>
+        <li class="list-group-item"><span>PostalCode:</span> {{ member.postalCode }}</li>
+        <li class="list-group-item"><span>City:</span> {{ member.city }}</li>
+        <li class="list-group-item"><span>PhoneNum:</span> {{ member.phoneNum }}</li>
+    </ul>
 
-    <a href="{{ path('app_member_index') }}">back to list</a>
-
-    <a href="{{ path('app_member_edit', {'id': member.id}) }}">edit</a>
+    <div class="mt-3">
+        <a href="{{ path('app_member_index') }}" class="btn btn-secondary">back to list</a>
+        <a href="{{ path('app_member_edit', {'id': member.id}) }}" class="btn btn-primary">edit</a>
+    </div>
 {% endblock %}
