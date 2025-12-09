@@ -6,6 +6,9 @@ use App\Entity\Event;
 use App\Entity\Sponsor;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\TelType;
+use Symfony\Component\Form\Extension\Core\Type\UrlType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -14,18 +17,21 @@ class SponsorType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('name')
-            ->add('description')
-            ->add('webSiteUrl')
+            ->add('name', null, ['empty_data' => ''])
+            ->add('description', null, ['empty_data' => ''])
+            ->add('webSiteUrl',UrlType::class)
             ->add('logo')
-            ->add('contactNumber')
-            ->add('city')
-            ->add('postalCode')
-            ->add('email')
+            ->add('contactNumber',TelType::class)
+            ->add('city',null, ['empty_data' => ''])
+            ->add('postalCode',null, ['empty_data' => ''])
+            ->add('email', EmailType::class, ['empty_data' => ''])
             ->add('events', EntityType::class, [
                 'class' => Event::class,
-                'choice_label' => 'id',
+                'choice_label' => 'name',
                 'multiple' => true,
+                'expanded' => false,
+                'required' => true,
+                'empty_data' => ''
             ])
         ;
     }

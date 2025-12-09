@@ -3,10 +3,11 @@
 namespace App\Entity;
 
 use App\Repository\SponsorRepository;
-use Doctrine\DBAL\Types\Types;
-use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: SponsorRepository::class)]
 class Sponsor
@@ -17,9 +18,12 @@ class Sponsor
     private ?int $id = null;
 
     #[ORM\Column(length: 30)]
+    #[Assert\NotBlank(message: 'Nommez le sponsor')]
+    #[Assert\Length(max: 30, maxMessage: 'Nom trop long, limite de {{ limit }}')]
     private ?string $name = null;
 
     #[ORM\Column(length: 150, nullable: true)]
+    #[Assert\Length(max: 150, maxMessage: 'Description de maximum {{ limit }} caractères')]
     private ?string $description = null;
 
     #[ORM\Column(length: 200, nullable: true)]
@@ -29,6 +33,8 @@ class Sponsor
     private mixed $logo = null;
 
     #[ORM\Column(length: 10)]
+    #[Assert\NotBlank(message: 'Un numéro est obligatoire')]
+    #[Assert\length(max: 10, maxMessage: 'Numéro trop long')]
     private ?string $contactNumber = null;
 
     #[ORM\Column(length: 50, nullable: true)]
@@ -38,6 +44,8 @@ class Sponsor
     private ?string $postalCode = null;
 
     #[ORM\Column(length: 150)]
+    #[Assert\NotBlank(message: 'Un mail est nécessaire')]
+    #[Assert\Length(max: 150, maxMessage: 'Mail trop long')]
     private ?string $email = null;
 
     #[ORM\ManyToMany(targetEntity: Event::class, mappedBy: 'sponsors')]

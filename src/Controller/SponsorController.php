@@ -6,19 +6,21 @@ use App\Entity\Sponsor;
 use App\Form\SponsorType;
 use App\Repository\SponsorRepository;
 use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Exception\ORMException;
 use Doctrine\ORM\OptimisticLockException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class SponsorController extends AbstractController
 {
     #[Route('/sponsor', name: 'app_sponsor')]
-    public function index(SponsorRepository $sponsorRepository): Response
+    public function index(SponsorRepository $sponsorRepository, #[MapQueryParameter('search')] string $search=''): Response
     {
-        $sponsors = $sponsorRepository->findBy([], ['name' => 'ASC']);
+        $sponsors = $sponsorRepository->search($search);
 
         return $this->render('sponsor/index.html.twig', ['sponsors' => $sponsors]);
     }
@@ -50,5 +52,21 @@ final class SponsorController extends AbstractController
         }
 
         return $this->render('sponsor/new.html.twig', ['form' => $form->createView()]);
+    }
+
+    #[Route('sponsor/{id}/edit', name: 'app_sponsor_edit')]
+    public function edit(Request $request, Sponsor $sponsor, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(SponsorType::class, $sponsor);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid())
+        {
+            $sponsor = $form->getData();
+            $entityManager->flush();
+        }
+
+        return $this->render('sponsor/edit.html.twig', ['form' => $form, 'sponsor' => $sponsor]);
     }
 }

@@ -53,3 +53,22 @@ footer {
     text-align: center;
     padding: 1rem;
 }
+
+
+.btn-edit {
+    background-color: #cc0100;
+    border-color: #cc0100;
+    color: #ffffff;
+    font-weight: bold;
+}
+.btn-edit:hover {
+    background-color: #b90a0d;
+    border-color: #b90a0d;
+}
+
+.info-card {
+    background-color: #222222;
+    border-left: 5px solid #cc0100;
+    padding: 20px;
+    border-radius: 5px;
+}

@@ -16,28 +16,20 @@ class SponsorRepository extends ServiceEntityRepository
         parent::__construct($registry, Sponsor::class);
     }
 
-    //    /**
-    //     * @return Sponsor[] Returns an array of Sponsor objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('s')
-    //            ->andWhere('s.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('s.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    public function search(string $text): array
+    {
+        $qb = $this->createQueryBuilder('c');
+        $qb->orderBy('c.name', 'ASC');
 
-    //    public function findOneBySomeField($value): ?Sponsor
-    //    {
-    //        return $this->createQueryBuilder('s')
-    //            ->andWhere('s.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        if ('' !== $text) {
+            $qb->leftJoin('c.events', 'events')
+                ->addSelect('events');
+        }
+        $qb->setParameter('text', '%'.$text.'%')
+            ->where('c.name LIKE :text');
+        $query = $qb->getQuery();
+
+        return $query->getResult();
+
+    }
 }
