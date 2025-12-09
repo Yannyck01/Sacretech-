@@ -19,7 +19,7 @@ class SponsorType extends AbstractType
         $builder
             ->add('name', null, ['empty_data' => ''])
             ->add('description', null, ['empty_data' => ''])
-            ->add('webSiteUrl',urlType::class)
+            ->add('webSiteUrl',UrlType::class)
             ->add('logo')
             ->add('contactNumber',TelType::class)
             ->add('city',null, ['empty_data' => ''])
@@ -27,8 +27,10 @@ class SponsorType extends AbstractType
             ->add('email', EmailType::class)
             ->add('events', EntityType::class, [
                 'class' => Event::class,
-                'choice_label' => 'id',
+                'choice_label' => 'name',
                 'multiple' => true,
+                'expanded' => false,
+                'required' => true,
             ])
         ;
     }
