@@ -4,20 +4,24 @@ namespace App\Controller;
 
 use App\Entity\Member;
 use App\Form\MemberType;
+use App\Repository\MemberRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 
 final class MemberController extends AbstractController
 {
     # Liste des membres
     #[Route('/member', name: 'app_member_index')]
-    public function index(): Response
+    public function index(MemberRepository $memberRepository): Response
     {
-        return $this->render('member/index.html.twig');
+        return $this->render('member/index.html.twig', [
+            'members' => $memberRepository->findAll(),
+        ]);
     }
 
     # Création d'un nouveau membre
@@ -71,14 +75,33 @@ final class MemberController extends AbstractController
         ]);
     }
 
-    #[Route('/member/{id}', name: 'app_member_delete', methods: ['POST'])]
-    public function delete(Request $request, Member $member, EntityManagerInterface $entityManager): Response
+    #[Route('/member/{id}/delete', name: 'app_member_delete', methods: ['GET', 'POST'], requirements: ['id' => Requirement::DIGITS])]
+    public function delete(Member $member, Request $request, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$member->getId(), $request->getPayload()->getString('_token'))) {
-            $entityManager->remove($member);
-            $entityManager->flush();
+        $form = $this->createFormBuilder()
+            ->add('delete', SubmitType::class, ['label' => 'Supprimer'])
+            ->add('cancel', SubmitType::class, ['label' => 'Annuler'])
+            ->getForm();
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $deleteButton = $form->get('delete');
+            
+            if ($form->getClickedButton() === $deleteButton) {
+                $entityManager->remove($member);
+                $entityManager->flush();
+
+                return $this->redirectToRoute('app_member_index');
+            }
+
+            return $this->redirectToRoute('app_member_show', [
+                'id' => $member->getId(),
+            ]);
         }
 
-        return $this->redirectToRoute('app_member_index', [], Response::HTTP_SEE_OTHER);
+        return $this->render('member/delete.html.twig', [
+            'form' => $form,
+            'member' => $member,
+        ]);
     }
 }
