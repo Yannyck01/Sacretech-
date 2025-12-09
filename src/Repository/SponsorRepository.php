@@ -19,9 +19,10 @@ class SponsorRepository extends ServiceEntityRepository
     public function search(string $text): array
     {
         $qb = $this->createQueryBuilder('c');
+        $qb->orderBy('c.name', 'ASC');
+
         if ('' !== $text) {
-            $qb->orderBy('c.name', 'ASC')
-                ->leftJoin('c.events', 'events')
+            $qb->leftJoin('c.events', 'events')
                 ->addSelect('events');
         }
         $qb->setParameter('text', '%'.$text.'%')
