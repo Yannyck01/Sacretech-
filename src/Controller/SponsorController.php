@@ -67,6 +67,8 @@ final class SponsorController extends AbstractController
         {
             $sponsor = $form->getData();
             $entityManager->flush();
+
+            return $this->render('sponsor/show.html.twig', ['sponsor' => $sponsor]);
         }
 
         return $this->render('sponsor/edit.html.twig', ['form' => $form, 'sponsor' => $sponsor]);
