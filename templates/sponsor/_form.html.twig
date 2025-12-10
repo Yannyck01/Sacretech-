@@ -1,4 +1,4 @@
-{{ form_start() }}
+{{ form_start(form) }}
 
 {{ form_row(form.name, {'name': ''}) }}
 {{ form_row(form.description, {'description': ''}) }}
@@ -11,4 +11,4 @@
 
 <button class="btn btn-primary w-100 p-3">{{ submit_label|default('Soumettre') }}</button>
 
-{{ form_end() }}
+{{ form_end(form) }}
