@@ -4,9 +4,9 @@
 
 {% block main %}
 
-    <ul class ="sponsors">
+    <ul class ="sponsors list-group">
         {% for sponsor in sponsors %}
-            <li>
+            <li class="list-group-item list-group-item-action">
                 <a href="{{ path('app_sponsor_show', {id: sponsor.id}) }}">
                     {{ sponsor.name|capitalize }}
                 </a>
