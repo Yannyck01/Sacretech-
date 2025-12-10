@@ -3,7 +3,7 @@
 {% block title %}Suppression de {{ member.lastName }}, {{ member.firstName }}{% endblock %}
 
 {% block main %}
-    <p>Êtes-vous sûr de vouloir supprimer <strong>{{ member.firstName }} {{ member.lastName }}</strong> ?</p>
+    <p>Êtes-vous sûr de vouloir supprimer <span>{{ member.firstName }} {{ member.lastName }}</span> ?</p>
 
     {{ form_start(form, {'attr': {'class': 'd-flex justify-content-evenly'}}) }}
 
