@@ -4,6 +4,7 @@
 
 {% block main %}
 
-    {{ include('sponsor/_form.html.twig'), {'form': form, 'submit_label': 'Modifier le sponsor'}, with_context = false) }}
+    {{ include('sponsor/_form.html.twig', {'form': form,
+        'submit_label': 'Modifier le sponsor'}, with_context = false) }}
 {% endblock %}
 
