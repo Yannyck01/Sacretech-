@@ -1,0 +1,15 @@
+{{ form_start(form) }}
+
+{{ form_row(form.name, {'name': ''}) }}
+{{ form_row(form.description, {'description': ''}) }}
+{{ form_row(form.webSiteUrl, {'webSiteUrl': ''}) }}
+{{ form_row(form.logo) }}
+{{ form_row(form.contactNumber, {'contactNumber': ''}) }}
+{{ form_row(form.city, {'city': ''}) }}
+{{ form_row(form.postalCode, {'postalCode': ''}) }}
+{{ form_row(form.email, {'email': ''}) }}
+{{ form_row(form.events, {'events': ''}) }}
+
+<button class="btn btn-primary w-100 p-3">{{ submit_label|default('Soumettre') }}</button>
+
+{{ form_end(form) }}

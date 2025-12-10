@@ -1,10 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block body %}
+{% block title %}Création d'un sponnsor{% endblock %}
 
+{% block main %}
+
+    {{ include('sponsor/_form.html.twig', {'form': form, 'submit_label': 'Créer le sponsor'}, with_context = false) }}
 {% endblock %}
 
-{% block title %}
 
-{% endblock %}
 

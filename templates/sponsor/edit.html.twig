@@ -4,10 +4,7 @@
 
 {% block main %}
 
-    {{ form_start(form) }}
-    {{ form_widget(form) }}
-    {{ form_rest(form) }}
-    <button class="btn btn-danger w-100 p-3">Modifier</button>
-    {{ form_end(form) }}
+    {{ include('sponsor/_form.html.twig', {'form': form,
+        'submit_label': 'Modifier le sponsor'}, with_context = false) }}
 {% endblock %}
 
