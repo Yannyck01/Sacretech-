@@ -30,8 +30,7 @@ class SponsorType extends AbstractType
                 'choice_label' => 'name',
                 'multiple' => true,
                 'expanded' => false,
-                'required' => true,
-                'empty_data' => ''
+                'required' => false,
             ])
         ;
     }
