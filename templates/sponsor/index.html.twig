@@ -4,6 +4,12 @@
 
 {% block main %}
 
+    <div class="d-flex justify-content-end mb-4">
+        <a href="{{ path('app_sponsor_new')}}" class="btn btn-success">
+            <i class="fas fa-edit me-2"></i
+            > Ajouter un Sponsor</a>
+    </div>
+
     <ul class ="sponsors list-group">
         {% for sponsor in sponsors %}
             <li class="list-group-item list-group-item-action">
