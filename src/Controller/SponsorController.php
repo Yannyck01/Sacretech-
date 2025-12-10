@@ -25,6 +25,25 @@ final class SponsorController extends AbstractController
         return $this->render('sponsor/index.html.twig', ['sponsors' => $sponsors]);
     }
 
+    #[Route('sponsor/new', name: 'app_sponsor_new')]
+    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $sponsor = new Sponsor();
+
+        $form = $this->createForm(SponsorType::class, $sponsor);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid())
+        {
+            $sponsor = $form->getData();
+            $entityManager->persist($sponsor);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_sponsor_show', ['id' => $sponsor->getId()]);
+        }
+
+        return $this->render('sponsor/new.html.twig', ['form' => $form, 'sponsor' => $sponsor]);
+    }
+
     #[Route('sponsor/{id}', name: 'app_sponsor_show')]
     public function show(Sponsor $sponsor): Response
     {
@@ -35,24 +54,7 @@ final class SponsorController extends AbstractController
      * @throws OptimisticLockException
      * @throws ORMException
      */
-    #[Route('sponsor/new', name: 'app_sponsor_new')]
-    public function new(Request $request, EntityManager $em): Response
-    {
-        $sponsor = new Sponsor();
 
-        $form = $this->createForm(SponsorType::class, $sponsor);
-        $form->handleRequest($request);
-        if ($form->isSubmitted() && $form->isValid())
-        {
-            $sponsor = $form->getData();
-            $em->persist($sponsor);
-            $em->flush();
-
-            $this->redirectToRoute('app_sponsor');
-        }
-
-        return $this->render('sponsor/new.html.twig', ['form' => $form->createView()]);
-    }
 
     #[Route('sponsor/{id}/edit', name: 'app_sponsor_edit')]
     public function edit(Request $request, Sponsor $sponsor, EntityManagerInterface $entityManager): Response
