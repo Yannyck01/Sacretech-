@@ -18,6 +18,7 @@ final class EventFactory extends PersistentProxyObjectFactory
      */
     public function __construct()
     {
+        parent::__construct();
     }
 
     #[\Override]
@@ -41,7 +42,7 @@ final class EventFactory extends PersistentProxyObjectFactory
             'maxNPeople' => self::faker()->randomNumber(),
             'name' => self::faker()->text(128),
             'postalCode' => self::faker()->text(5),
-            'startTime' => null, // TODO add TIME type manually
+            'startTime' => self::faker()->dateTime(),
             'typeEvent' => self::faker()->randomElement(TypeEvent::cases()),
         ];
     }
