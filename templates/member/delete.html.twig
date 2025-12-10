@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Suppression de {{ member.lastName }}, {{ member.firstName }}{% endblock %}
+
+{% block main %}
+    <p>Êtes-vous sûr de vouloir supprimer <span>{{ member.firstName }} {{ member.lastName }}</span> ?</p>
+
+    {{ form_start(form, {'attr': {'class': 'd-flex justify-content-evenly'}}) }}
+
+    <div class="mb-3">
+        {{ form_row(form.delete, {'label':'Supprimer', 'attr': {'class': 'btn btn-danger'}}) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_row(form.cancel, {'label':'Annuler', 'attr': {'class': 'btn btn-secondary'}}) }}
+    </div>
+
+    {{ form_rest(form) }}
+    {{ form_end(form) }}
+{% endblock %}

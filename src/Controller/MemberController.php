@@ -2,46 +2,106 @@
 
 namespace App\Controller;
 
+use App\Entity\Member;
+use App\Form\MemberType;
+use App\Repository\MemberRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Requirement\Requirement;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 
 final class MemberController extends AbstractController
 {
     # Liste des membres
     #[Route('/member', name: 'app_member_index')]
-    public function index(): Response
+    public function index(MemberRepository $memberRepository): Response
     {
-        return $this->render('member/index.html.twig');
-    }
-
-    # Détails d'un membre
-    #[Route('/member/{id}', name: 'app_member_show')]
-    public function show(int $id): Response
-    {
-        // Logique pour récupérer les détails du membre par son ID
-        return $this->render('member/show.html.twig', 
-        [
-            'memberId' => $id,
+        return $this->render('member/index.html.twig', [
+            'members' => $memberRepository->findAll(),
         ]);
     }
 
     # Création d'un nouveau membre
     #[Route('/member/new', name: 'app_member_new')]
-    public function new(): Response
+    public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
-        // Logique pour afficher le formulaire de création d'un nouveau membre
-        return $this->render('member/new.html.twig');
+        $member = new Member();
+        $form = $this->createForm(MemberType::class, $member);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($member);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_member_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('member/new.html.twig', [
+            'member' => $member,
+            'form' => $form,
+        ]);
     }
 
-    # Édition d'un membre existant
-    #[Route('/member/{id}/edit', name: 'app_member_edit')]
-    public function edit(int $id): Response
+    # Détails d'un membre
+    #[Route('/member/{id}', name: 'app_member_show')]
+    public function show(Member $member): Response
     {
-        // Logique pour afficher le formulaire d'édition du membre par son ID
-        return $this->render('member/edit.html.twig',
+        return $this->render('member/show.html.twig', 
         [
-            'memberId' => $id,
+            'member' => $member,
+        ]);
+    }
+
+
+    # Édition d'un membre existant
+    #[Route('/member/{id}/edit', name: 'app_member_edit', requirements: ['id' => Requirement::DIGITS])]
+    public function edit(Request $request, Member $member, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(MemberType::class, $member);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_member_show', ['id' => $member->getId()]);
+        }
+
+        return $this->render('member/edit.html.twig', [
+            'member' => $member,
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('/member/{id}/delete', name: 'app_member_delete', methods: ['GET', 'POST'], requirements: ['id' => Requirement::DIGITS])]
+    public function delete(Member $member, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createFormBuilder()
+            ->add('delete', SubmitType::class, ['label' => 'Supprimer'])
+            ->add('cancel', SubmitType::class, ['label' => 'Annuler'])
+            ->getForm();
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $deleteButton = $form->get('delete');
+            
+            if ($form->getClickedButton() === $deleteButton) {
+                $entityManager->remove($member);
+                $entityManager->flush();
+
+                return $this->redirectToRoute('app_member_index');
+            }
+
+            return $this->redirectToRoute('app_member_show', [
+                'id' => $member->getId(),
+            ]);
+        }
+
+        return $this->render('member/delete.html.twig', [
+            'form' => $form,
+            'member' => $member,
         ]);
     }
 }

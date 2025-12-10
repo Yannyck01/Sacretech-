@@ -1,6 +1,8 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}MemberController - edit{% endblock %}
+{% block title %}Édition de {{ member.lastName }}, {{ member.firstName }}{% endblock %}
 
 {% block main %}
+
+    {{ include('member/_form.html.twig', {form:form, submit_label: "Modifier"}, with_context = false) }}
 {% endblock %}

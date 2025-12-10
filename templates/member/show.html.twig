@@ -1,6 +1,46 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}MemberController - show{% endblock %}
+{% block title %}Fiche Membre - {{ member.firstName }} {{ member.lastName }}{% endblock %}
 
 {% block main %}
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h1 class="h3 mb-0">{{ member.firstName }} {{ member.lastName }}</h1>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h5 class="text-muted mb-3 border-bottom pb-2">Coordonnées</h5>
+                            <p class="mb-3">
+                                <span>Email :</span> <a href="mailto:{{ member.email }}" class="text-decoration-none">{{ member.email }}</a>
+                            </p>
+                            <p class="mb-3">
+                                <span>Téléphone :</span> {{ member.phoneNum|default('Non renseigné') }}
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="text-muted mb-3 border-bottom pb-2">Adresse</h5>
+                            <p class="mb-1">
+                                {{ member.address|default('Adresse non renseignée') }}
+                            </p>
+                            {% if member.postalCode or member.city %}
+                                <p class="mb-0">
+                                    {{ member.postalCode }} {{ member.city }}
+                                </p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-light d-flex justify-content-between align-items-center">
+                    <a href="{{ path('app_member_index') }}" class="btn btn-outline-secondary">Retour</a>
+                    <div>
+                        <a href="{{ path('app_member_edit', {'id': member.id}) }}" class="btn btn-warning me-2">Modifier</a>
+                        <a href="{{ path('app_member_delete', {'id': member.id}) }}" class="btn btn-danger">Supprimer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

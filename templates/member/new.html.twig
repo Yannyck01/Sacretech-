@@ -1,6 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}MemberController - new{% endblock %}
+{% block title %}Nouveau Membre{% endblock %}
 
 {% block main %}
+    <h1>Créer un nouveau membre</h1>
+
+    {{ include('member/_form.html.twig', {submit_label: "Créer"}) }}
 {% endblock %}
