@@ -3,17 +3,20 @@
 {% block title %}Liste des membres{% endblock %}
 
 {% block main %}
-    <ul class="members list-unstyled">
-        {% for member in members %}
-            <li class="d-flex align-items-center">
-                <a href="{{ path('app_member_show', {id: member.id}) }}" class="member" aria-label="Consulter la fiche membre de {{ member.lastName }}, {{ member.firstName }}">
-                    <span class="lastname">{{ member.lastName }}</span>, <span class="firstname">{{ member.firstName }}</span>
-                </a>
-            </li>
-        {% else %}
-            <p>Aucun membre trouvé</p>
-        {% endfor %}
-    </ul>
 
-    <a href="{{ path('app_member_new') }}" class="btn btn-success mt-3">Créer un nouveau membre</a>
+    <div class="list-group shadow-sm">
+        {% for member in members %}
+            <div class="list-group-item list-group-item-action">
+                <a href="{{ path('app_member_show', {id: member.id}) }}" class="text-decoration-none text-dark d-block">
+                    <span class="fw-bold">{{ member.lastName|upper }}</span>, {{ member.firstName }}
+                    <br>
+                    <small class="text-muted">{{ member.email }}</small>
+                </a>
+            </div>
+        {% else %}
+            <div class="list-group-item text-center text-muted py-4">
+                Aucun membre trouvé
+            </div>
+        {% endfor %}
+    </div>
 {% endblock %}
