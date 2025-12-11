@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Avis de {{ event.name }}{% endblock %}
+
+{% block main %}
+    <ul>
+        {% for feedback in feedbacks %}
+            <li>{{ feedback.id }},{{ feedback.grade }},{{ feedback.comment }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
