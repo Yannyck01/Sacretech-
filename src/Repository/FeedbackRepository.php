@@ -16,6 +16,19 @@ class FeedbackRepository extends ServiceEntityRepository
         parent::__construct($registry, Feedback::class);
     }
 
+    public function findFeedbacksByEvent($event): array
+    {
+        return $this->createQueryBuilder('feedback')
+
+            ->join('feedback.registration', 'reg')
+
+            ->andWhere('reg.event = :val')
+            ->setParameter('val', $event)
+
+            ->getQuery()
+            ->getResult();
+    }
+
     //    /**
     //     * @return Feedback[] Returns an array of Feedback objects
     //     */
