@@ -36,12 +36,12 @@ final class EventFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'address' => self::faker()->text(128),
-            'city' => self::faker()->text(64),
+            'address' => self::faker()->streetAddress(),
+            'city' => self::faker()->city(),
             'dateEvent' => self::faker()->dateTime(),
             'maxNPeople' => self::faker()->randomNumber(),
             'name' => self::faker()->text(128),
-            'postalCode' => self::faker()->text(5),
+            'postalCode' => self::faker()->numerify('#####'),
             'startTime' => self::faker()->dateTime(),
             'typeEvent' => self::faker()->randomElement(TypeEvent::cases()),
         ];
