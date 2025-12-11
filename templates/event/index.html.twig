@@ -1,6 +1,12 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Liste des évènements{% endblock %}
+{% block title %}
+    Liste des évènements
+    {% if search %}
+        de type <em class="text-secondary">{{ search }}</em>
+    {% endif %}
+
+{% endblock %}
 
 {% block main %}
     <ul class="events">
