@@ -17,7 +17,6 @@ final class FeedbackController extends AbstractController
         $feedbacks = $feedbackRepository->findFeedbacksByEvent(['event' => $event]);
 
         return $this->render('feedback/index.html.twig', [
-            'controller_name' => 'FeedbackController',
             'event' => $event,
             'feedbacks' => $feedbacks,
         ]);
@@ -36,7 +35,6 @@ final class FeedbackController extends AbstractController
         }
 
         return $this->render('feedback/create.html.twig', [
-            'controller_name' => 'FeedbackController',
             'event' => $event,
         ]);
     }
