@@ -31,7 +31,6 @@ final class FeedbackController extends AbstractController
 
         if (!$registration) {
             return $this->render('/feedback/error.html.twig', [
-                'message' => 'Attention, il faut être connecté pour laisser un avis !',
                 'event' => $event,
             ]);
         }
