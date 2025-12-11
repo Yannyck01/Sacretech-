@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Avis de {{ event.name }}{% endblock %}
+
+{% block main %}
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+
+        <div class="card shadow p-4 text-center border-danger" style="max-width: 600px;">
+            <div class="card-body">
+                <h1 class="text-danger h3 mb-3">Attention</h1>
+                <p class="card-text">
+                    Il faut être <strong>connecté</strong> pour pouvoir ajouter un avis pour l'événement nommé <em>{{ event.name }}</em>.
+                </p>
+            </div>
+        </div>
+
+    </div>
+{% endblock %}
