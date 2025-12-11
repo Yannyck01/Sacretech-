@@ -22,7 +22,7 @@ final class EventController extends AbstractController
             'events' => $events,
         ]);
     }
-/*
+
     #[Route('/event/{id}',
         name: 'app_event_show',
         requirements: ['eventId' => '\d+'])]
@@ -32,5 +32,5 @@ final class EventController extends AbstractController
             'event' => $event,
         ]);
     }
-*/
+
 }

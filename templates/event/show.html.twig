@@ -4,15 +4,15 @@
 {% block title %}Event Details{% endblock %}
 
 {% block main %}
-    <h1>Event Details</h1>
+
 
     <ul>
         <li><strong>ID:</strong> {{ event.id }}</li>
         <li><strong>Name:</strong> {{ event.name }}</li>
-        <li><strong>Date:</strong> {{ event.date|date('d/m/Y H:i') }}</li>
-        <li><strong>Location:</strong> {{ event.location }}</li>
+        <li><strong>Date:</strong> {{ event.dateEvent|date('d/m/Y H:i') }}</li>
+        <li><strong>Location:</strong> {{ event.address }}, {{ event.city }}, {{ event.postalCode }}</li>
         <li><strong>Description:</strong> {{ event.description }}</li>
     </ul>
 
-    <a href="{{ path('event_index') }}">Back to list</a>
+    <a href="{{ path('app_event') }}">Back to list</a>
 {% endblock %}
