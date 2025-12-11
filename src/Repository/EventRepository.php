@@ -40,4 +40,16 @@ class EventRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
+    public function search(string $search): array
+    {
+        $qb = $this->createQueryBuilder('e');
+        if ('' !== trim($search)) {
+            $qb->where('e.typeEvent = :searchedText')
+                ->setParameter('searchedText', $search);
+        }
+        $qb->orderBy('e.name', 'ASC');
+        $query = $qb->getQuery();
+        return $query->getResult();
+    }
 }
