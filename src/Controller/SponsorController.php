@@ -84,5 +84,19 @@ final class SponsorController extends AbstractController
             ->getForm();
 
         $form->handleRequest($request);
+
+        if ($form->isSubmitted())
+        {
+            if($form->get('delete')->isClicked())
+            {
+                $entityManager->remove($sponsor);
+                $entityManager->flush();
+                return $this->redirectToRoute('app_sponsor');
+            }
+
+            return $this->redirectToRoute('app_sponsor_show', ['id' => $sponsor->getId()]);
+        }
+
+        return $this->render('sponsor/delete.html.twig', ['sponsor' => $sponsor, 'form' => $form]);
     }
 }
