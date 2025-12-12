@@ -4,7 +4,7 @@
 
 {% block main %}
 
-    {{ form_start(form) }}
+    {{ form_start(form, {'class' : 'd-flex p-2'}) }}
 
         {{ form_row(form.delete, {'label' : 'Supprimer',
             'attr' : {'class' : 'btn btn-danger'} }) }}
