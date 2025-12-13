@@ -8,9 +8,6 @@ use Zenstruck\Foundry\LazyValue;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 use Transliterator;
 
-/**
- * @extends PersistentObjectFactory<Member>
- */
 final class MemberFactory extends PersistentObjectFactory
 {
     private Transliterator $transliterator;
@@ -34,13 +31,8 @@ final class MemberFactory extends PersistentObjectFactory
 
         $firstName = $faker->firstName();
         $lastName = $faker->lastName();
-        $domain = $faker->freeEmailDomain();
-
-        $normalizedFirstname = $this->normalizeName($firstName);
-        $normalizedLastname = $this->normalizeName($lastName);
-        $email = sprintf('%s.%s@%s', $normalizedFirstname, $normalizedLastname, $domain);
-
-        $plainPassword = 'password';
+        $email = 'user-' . $faker->unique()->numerify('###') . '@example.com';
+        $plainPassword = 'test';
 
         $postal = $faker->optional()->numerify('#####');
 
