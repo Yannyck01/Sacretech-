@@ -10,6 +10,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Exception\ORMException;
 use Doctrine\ORM\OptimisticLockException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
@@ -72,5 +73,30 @@ final class SponsorController extends AbstractController
         }
 
         return $this->render('sponsor/edit.html.twig', ['form' => $form, 'sponsor' => $sponsor]);
+    }
+
+    #[Route('sponsor/{id}/delete', name: 'app_sponsor_delete')]
+    public function delete(Request $request, Sponsor $sponsor, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createFormBuilder()
+            ->add('delete', SubmitType::class)
+            ->add('cancel', SubmitType::class)
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted())
+        {
+            if($form->get('delete')->isClicked())
+            {
+                $entityManager->remove($sponsor);
+                $entityManager->flush();
+                return $this->redirectToRoute('app_sponsor');
+            }
+
+            return $this->redirectToRoute('app_sponsor_show', ['id' => $sponsor->getId()]);
+        }
+
+        return $this->render('sponsor/delete.html.twig', ['sponsor' => $sponsor, 'form' => $form]);
     }
 }

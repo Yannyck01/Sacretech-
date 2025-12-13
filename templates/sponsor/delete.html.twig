@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Suppression du Sponsor {{ sponsor.name }}{% endblock %}
+
+{% block main %}
+
+    {{ form_start(form, {'class' : 'd-flex p-2'}) }}
+
+        {{ form_row(form.delete, {'label' : 'Supprimer',
+            'attr' : {'class' : 'btn btn-danger'} }) }}
+        {{ form_row(form.cancel, {'label' : 'Annuler',
+            'attr' : {'class' : 'btn btn-secondary'} }) }}
+
+    {{ form_end(form) }}
+
+{% endblock %}
+
