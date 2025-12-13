@@ -3,6 +3,7 @@
 namespace App\Factory;
 
 use App\Entity\Member;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Zenstruck\Foundry\LazyValue;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 use Transliterator;
@@ -14,7 +15,7 @@ final class MemberFactory extends PersistentObjectFactory
 {
     private Transliterator $transliterator;
 
-    public function __construct()
+    public function __construct(private UserPasswordHasherInterface $passwordHasher)
     {
         parent::__construct();
         $this->transliterator = Transliterator::create('Any-Lower; Latin-ASCII');
@@ -39,11 +40,12 @@ final class MemberFactory extends PersistentObjectFactory
         $normalizedLastname = $this->normalizeName($lastName);
         $email = sprintf('%s.%s@%s', $normalizedFirstname, $normalizedLastname, $domain);
 
-        $plainPassword = $faker->password();
+        $plainPassword = 'password';
 
         $postal = $faker->optional()->numerify('#####');
 
         return [
+            'password' => $this->passwordHasher->hashPassword(new Member(), $plainPassword),
             'sha512Pass' => LazyValue::new(fn () => hash('sha512', $plainPassword)),
             'firstName' => $firstName,
             'lastName' => $lastName,
