@@ -28,6 +28,18 @@
                 <p class="mb-2">Intervenants : </p>
             </div>
         </div>
+        <div class="col-lg-4">
+            <div class="d-flex justify-content-center justify-content-lg-start flex-wrap">
+                {% if event.sponsors|length > 0 %}
+                    {% for sponsor in event.sponsors %}
+                        <div class="sponsor-box">
+                            {{ sponsor.logo|default(sponsor.name) }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
 
     <a href="{{ path('app_event') }}">Back to events</a>
     </div>
