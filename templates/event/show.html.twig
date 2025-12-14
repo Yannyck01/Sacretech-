@@ -7,7 +7,19 @@
     <h1 class="event-page-title">
         {{ event.name }}
     </h1>
+    <div class="row align-items-center mt-5 justify-content-center">
+        <div class="col-lg-4 text-center mb-5 mb-lg-0">
+            <div class="event-icon-container">
+                <div class="event-icon-shadow"></div>
+                <div class="event-icon-box">
+                        <span class="material-symbols-outlined text-white" style="font-size: 100px;">
+                            {% if event.typeEvent.value == 'Apéro' %}celebration{% else %}event{% endif %}
+                        </span>
+                </div>
+            </div>
+        </div>
 
     <a href="{{ path('app_event') }}">Back to events</a>
+    </div>
 </div>
 {% endblock %}

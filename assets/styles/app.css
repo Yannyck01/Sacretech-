@@ -342,3 +342,31 @@ footer {
     line-height: 1.2;
 }
 
+.event-icon-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+}
+.event-icon-box {
+    background-color: var(--primary-red);
+    border-radius: 30px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+.event-icon-shadow {
+    position: absolute;
+    top: 10px;
+    left: -10px;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(204, 1, 0, 0.4);
+    border-radius: 30px;
+    z-index: 1;
+}
+
