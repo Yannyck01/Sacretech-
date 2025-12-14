@@ -41,7 +41,6 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
         $domain = $faker->freeEmailDomain();
         $description = $faker->text(150);
         $url = $faker->url();
-        $logo = $faker->imageUrl();
         $city = $faker->city();
         $postalCode = $faker->postcode();
 
@@ -55,7 +54,6 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
             'name' => $name,
             'webSiteUrl' =>$url,
             'description' => $description,
-            'logo' => $logo,
             'city' => $city,
             'postalCode' => $postalCode,
         ];
