@@ -1,4 +1,4 @@
-{{ form_start(form) }}
+{{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
 
 {{ form_row(form.name, {'name': ''}) }}
 {{ form_row(form.description, {'description': ''}) }}
