@@ -7,6 +7,7 @@
         "php": ">=8.3",
         "ext-ctype": "*",
         "ext-iconv": "*",
+        "ext-intl": "*",
         "doctrine/dbal": "^4.3",
         "doctrine/doctrine-bundle": "^2.18.1",
         "doctrine/doctrine-migrations-bundle": "^3.6",
@@ -44,7 +45,7 @@
         "symfony/yaml": "7.3.*",
         "twig/extra-bundle": "^2.12|^3.22",
         "twig/twig": "^3.0",
-        "ext-intl": "*"
+        "vich/uploader-bundle": "^2.9"
     },
     "config": {
         "allow-plugins": {
