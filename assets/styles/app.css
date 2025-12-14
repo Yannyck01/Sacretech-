@@ -422,4 +422,13 @@ footer {
     margin: 0 auto;
 }
 
+.profile-details {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    font-family: sans-serif;
+}
+.profile-details strong {
+    font-weight: normal;
+}
+
 
