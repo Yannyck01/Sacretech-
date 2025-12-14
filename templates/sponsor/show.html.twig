@@ -3,6 +3,19 @@
 {% block title %}Sponsor - {{ sponsor.name }}{% endblock %}
 
 {% block main %}
+
+    {% if sponsor.logoName %}
+        {% set logo_path = vich_uploader_asset(sponsor, 'logoFile') %}
+        <div class="mb-5 text-center">
+            <img
+                src="{{ logo_path }}"
+                alt="Logo de {{ sponsor.name }}"
+                class="img-fluid rounded"
+                style="max-width: 200px; height: auto; border: 2px solid #cc0100;"
+            >
+        </div>
+    {% endif %}
+
     <div class="d-flex justify-content-end mb-4">
         <a href="{{ path('app_sponsor_edit', {'id': sponsor.id}) }}" class="btn btn-edit">
             <i class="fas fa-edit me-2"></i
