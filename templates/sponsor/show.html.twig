@@ -3,16 +3,42 @@
 {% block title %}Sponsor - {{ sponsor.name }}{% endblock %}
 
 {% block main %}
-    <div class="d-flex justify-content-end mb-4">
-        <a href="{{ path('app_sponsor_edit', {'id': sponsor.id}) }}" class="btn btn-edit">
-            <i class="fas fa-edit me-2"></i
-                > Modifier le Sponsor</a>
+
+
+    <div class="row align-items-start">
+
+        <div class="col-md-9 order-md-1">
+
+            <div class="d-flex justify-content-end mb-3">
+                <a href="{{ path('app_sponsor_edit', {'id': sponsor.id}) }}" class="btn btn-edit">
+                    <i class="fas fa-edit me-2"></i> Modifier le Sponsor
+                </a>
+            </div>
+
+            <p class="lead mb-4">{{ sponsor.description }}</p>
+        </div>
+
+
+        <div class="col-md-3 order-md-2">
+            {% if sponsor.logoName %}
+                {% set logo_path = vich_uploader_asset(sponsor, 'logoFile') %}
+                <div class="mb-4 text-center">
+                    <img
+                        src="{{ logo_path }}"
+                        alt="Logo de {{ sponsor.name }}"
+                        class="img-fluid rounded"
+                        style="max-width: 150px; height: auto; border: 2px solid #cc0100;"
+                    >
+                </div>
+            {% endif %}
+        </div>
     </div>
 
-    <p class="lead mb-5">{{ sponsor.description }}</p>
+
+    <hr class="mb-5">
+
 
     <div class="row">
-
 
         <div class="col-lg-6 mb-4">
             <div class="info-card shadow">
@@ -46,6 +72,7 @@
             </div>
         </div>
     </div>
+
 
 
     {% if sponsor.events is defined  %}

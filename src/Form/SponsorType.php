@@ -12,6 +12,7 @@ use Symfony\Component\Form\Extension\Core\Type\TelType;
 use Symfony\Component\Form\Extension\Core\Type\UrlType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vich\UploaderBundle\Form\Type\VichFileType;
 
 class SponsorType extends AbstractType
 {
@@ -21,7 +22,11 @@ class SponsorType extends AbstractType
             ->add('name', null, ['empty_data' => ''])
             ->add('description', null, ['empty_data' => ''])
             ->add('webSiteUrl',UrlType::class)
-            ->add('logo')
+            ->add('logoFile', VichFileType::class, [
+                'label' => 'Logo du Sponsor',
+                'required' => false,
+                'allow_delete' => true,
+            ])
             ->add('contactNumber',TelType::class)
             ->add('city',null, ['empty_data' => ''])
             ->add('postalCode',null, ['empty_data' => ''])

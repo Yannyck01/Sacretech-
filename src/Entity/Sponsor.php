@@ -7,9 +7,12 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
+use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[ORM\Entity(repositoryClass: SponsorRepository::class)]
+#[Vich\Uploadable]
 class Sponsor
 {
     #[ORM\Id]
@@ -29,8 +32,11 @@ class Sponsor
     #[ORM\Column(length: 200, nullable: true)]
     private ?string $webSiteUrl = null;
 
-    #[ORM\Column(type: Types::BLOB, nullable: true)]
-    private mixed $logo = null;
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $logoName = null;
+
+    #[Vich\UploadableField(mapping: 'sponsor_logo', fileNameProperty: 'logoName')]
+    private ?File $logoFile = null;
 
     #[ORM\Column(length: 10)]
     #[Assert\NotBlank(message: 'Un numéro est obligatoire')]
@@ -99,16 +105,24 @@ class Sponsor
         return $this;
     }
 
-    public function getLogo(): mixed
+    public function getLogoFile(): ?File
     {
-        return $this->logo;
+        return $this->logoFile;
     }
 
-    public function setLogo(mixed $logo): static
+    public function setLogoFile(?File $logoFile): void
     {
-        $this->logo = $logo;
+        $this->logoFile = $logoFile;
+    }
 
-        return $this;
+    public function getLogoName(): ?string
+    {
+        return $this->logoName;
+    }
+
+    public function setLogoName(?string $logoName): void
+    {
+        $this->logoName = $logoName;
     }
 
     public function getContactNumber(): ?string
