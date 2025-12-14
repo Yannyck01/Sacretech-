@@ -393,3 +393,20 @@ footer {
     font-size: 1rem;
 }
 
+.btn-register {
+    background-color: #3d0000;
+    color: white;
+    padding: 12px 50px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    display: inline-block;
+    margin-top: 2rem;
+    transition: background-color 0.3s;
+}
+.btn-register:hover {
+    background-color: var(--primary-red);
+    color: white;
+}
+
+
