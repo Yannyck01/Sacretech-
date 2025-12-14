@@ -409,4 +409,17 @@ footer {
     color: white;
 }
 
+.profile-photo-box {
+    width: 200px;
+    height: 200px;
+    background-color: var(--primary-red);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    margin: 0 auto;
+}
+
 
