@@ -25,6 +25,32 @@
         <div class="text-center mb-5">
             <a href="{{ path('app_logout') }}" class="btn-logout-profile">Se déconnecter</a>
         </div>
+        <h2 class="section-title-lines">EVÈNEMENTS PASSÉS</h2>
+
+        <div class="table-responsive">
+            <table class="table-custom">
+                <thead>
+                <tr>
+                    <th>n</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Intervenants</th>
+                    <th>Détails</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for registration in member.registrations %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ registration.event.typeEvent.value }}</td>
+                        <td>{{ registration.event.dateEvent|date('d/m/Y') }}</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 {% endblock %}
