@@ -14,7 +14,19 @@
         {% for sponsor in sponsors %}
             <li class="list-group-item list-group-item-action">
 
-                <a href="{{ path('app_sponsor_show', {id: sponsor.id}) }}" class="text-decoration-none fw-bold text-dark">
+                <a href="{{ path('app_sponsor_show', {id: sponsor.id}) }}"
+                   class="text-decoration-none fw-bold text-darkd-flex align-items-center">
+
+                    {% if sponsor.logoName %}
+                        {% set logo_path = vich_uploader_asset(sponsor, 'logoFile') %}
+                        <img
+                            src="{{ logo_path }}"
+                            alt="Logo de {{ sponsor.name }}"
+                            class="rounded me-2"
+                            style="max-width: 25px; height: 25px; object-fit: contain; border: 1px solid #ccc;"
+                        >
+                    {% endif %}
+
                     {{ sponsor.name|capitalize }}
 
                 </a>
