@@ -431,4 +431,20 @@ footer {
     font-weight: normal;
 }
 
+.btn-logout-profile {
+    background-color: #3d0000;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 1rem;
+    display: inline-block;
+    margin-top: 2rem;
+    transition: background-color 0.3s;
+}
+.btn-logout-profile:hover {
+    background-color: var(--primary-red);
+    color: white;
+}
+
 
