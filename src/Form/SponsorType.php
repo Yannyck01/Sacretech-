@@ -22,7 +22,7 @@ class SponsorType extends AbstractType
             ->add('name', null, ['empty_data' => ''])
             ->add('description', null, ['empty_data' => ''])
             ->add('webSiteUrl',UrlType::class)
-            ->add('logo', VichFileType::class, [
+            ->add('logoFile', VichFileType::class, [
                 'label' => 'Logo du Sponsor',
                 'required' => false,
                 'allow_delete' => true,
