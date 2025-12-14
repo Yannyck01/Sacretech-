@@ -3,20 +3,11 @@
 {% block title %}{{ event.name }}{% endblock %}
 
 {% block main %}
-
-
-    <ul>
-        <dt>ID :</dt>
-        <dd>{{ event.id }}</dd>
-        <dt>Name :</dt>
-        <dd>{{ event.name }}</dd>
-        <dt>Date:</dt>
-        <dd>{{ event.dateEvent|date('d/m/Y') }} {{ event.startTime|date('H:i') }}</dd>
-        <dt>Location:</dt>
-        <dd> {{ event.address }} ,  {{ event.city }} ,  {{ event.postalCode }}</dd>
-        <dt>Description:</dt>
-        <dd>{{ event.description }}</dd>
-    </ul>
+<div class="container my-5 pt-5">
+    <h1 class="event-page-title">
+        {{ event.name }}
+    </h1>
 
     <a href="{{ path('app_event') }}">Back to events</a>
+</div>
 {% endblock %}
