@@ -105,16 +105,24 @@ class Sponsor
         return $this;
     }
 
-    public function getLogo(): mixed
+    public function getLogoFile(): ?File
     {
-        return $this->logo;
+        return $this->logoFile;
     }
 
-    public function setLogo(mixed $logo): static
+    public function setLogoFile(?File $logoFile): void
     {
-        $this->logo = $logo;
+        $this->logoFile = $logoFile;
+    }
 
-        return $this;
+    public function getLogoName(): ?string
+    {
+        return $this->logoName;
+    }
+
+    public function setLogoName(?string $logoName): void
+    {
+        $this->logoName = $logoName;
     }
 
     public function getContactNumber(): ?string
