@@ -1,9 +1,48 @@
+:root {
+    --bg-body: #ffffff;
+    --text-main: #212529;
+    --primary-red: #cc0100;
+    --primary-red-hover: #b90a0d;
+    --accent-red: #cc0100;
+    --bg-navbar: #160000;
+    --bg-footer: #ffffff;
+    --bg-card: #f8f9fa;
+    --dark-red-bg: #3d0000;
+}
+
 body {
     background-color: #000;
     color: #fff;
     font-family: 'Segoe UI', sans-serif;
     margin: 0;
     padding: 0;
+}
+.hero-section {
+    background: linear-gradient(135deg, #000000 0%, #4a0000 100%);
+    padding: 180px 0 100px 0;
+    margin-bottom: 3rem;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    margin-top: -110px;
+    position: relative;
+}
+.hero-section h1 {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.red-box {
+    background-color: var(--dark-red-bg);
+    color: #ffffff;
+    border-radius: 30px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+.red-box a {
+    color: #ffffff;
+    text-decoration: underline;
+    font-weight: bold;
 }
 
 .intro-title {
