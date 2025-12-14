@@ -379,3 +379,17 @@ footer {
     font-weight: normal;
 }
 
+.sponsor-box {
+    width: 120px;
+    height: 120px;
+    border: 3px solid var(--primary-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px;
+    background: white;
+    color: #333;
+    font-weight: normal;
+    font-size: 1rem;
+}
+
