@@ -370,3 +370,12 @@ footer {
     z-index: 1;
 }
 
+.event-details {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    font-family: sans-serif;
+}
+.event-details strong {
+    font-weight: normal;
+}
+
