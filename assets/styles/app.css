@@ -85,6 +85,18 @@ body {
     transform: scale(1.1);
 }
 
+.nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin: 0 0.8rem;
+    position: relative;
+    transition: color 0.3s ease;
+}
+.nav-link:hover {
+    color: #ffffff;
+}
+
 
 
 
@@ -102,13 +114,7 @@ body {
     margin-bottom: 1rem;
 }
 
-.navbar {
-    background-color: #420708;
-}
 
-.nav-link{
-    color: #FFFFFF !important;
-}
 
 .btn-connexion {
     background-color: #cc0100;
