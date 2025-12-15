@@ -1,22 +1,47 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Event Details{% endblock %}
+{% block title %}{{ event.name }}{% endblock %}
 
 {% block main %}
-
-
-    <ul>
-        <dt>ID :</dt>
-        <dd>{{ event.id }}</dd>
-        <dt>Name :</dt>
-        <dd>{{ event.name }}</dd>
-        <dt>Date:</dt>
-        <dd>{{ event.dateEvent|date('d/m/Y') }} {{ event.startTime|date('H:i') }}</dd>
-        <dt>Location:</dt>
-        <dd> {{ event.address }} ,  {{ event.city }} ,  {{ event.postalCode }}</dd>
-        <dt>Description:</dt>
-        <dd>{{ event.description }}</dd>
-    </ul>
-
-    <a href="{{ path('app_event') }}">Back to events</a>
+<div class="container my-5 pt-5">
+    <h1 class="event-page-title">
+        {{ event.name }}
+    </h1>
+    <div class="row align-items-center mt-5 justify-content-center">
+        <div class="col-lg-4 text-center mb-5 mb-lg-0">
+            <div class="event-icon-container">
+                <div class="event-icon-shadow"></div>
+                <div class="event-icon-box">
+                        <span class="material-symbols-outlined text-white" style="font-size: 100px;">
+                            {% if event.typeEvent.value == 'Apéro' %}celebration{% else %}event{% endif %}
+                        </span>
+                </div>
+            </div>
+        </div>
+        {# Center: Details #}
+        <div class="col-lg-4 mb-5 mb-lg-0">
+            <div class="event-details ps-lg-4">
+                <p class="mb-2">Type : {{ event.typeEvent.value }}</p>
+                <p class="mb-2">Lieu : {{ event.city }}</p>
+                <p class="mb-2">Date : {{ event.dateEvent|date('d/m/Y') }}</p>
+                <p class="mb-2">Heure : {{ event.startTime|date('H\\h') }} - {{ event.endTime ? event.endTime|date('H\\h') : '??' }}</p>
+                <p class="mb-2">Intervenants : </p>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="d-flex justify-content-center justify-content-lg-start flex-wrap">
+                {% if event.sponsors|length > 0 %}
+                    {% for sponsor in event.sponsors %}
+                        <div class="sponsor-box">
+                            {{ sponsor.logo|default(sponsor.name) }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-5">
+        <a href="#" class="btn-register">S'inscrire</a>
+    </div>
+</div>
 {% endblock %}
