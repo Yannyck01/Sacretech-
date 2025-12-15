@@ -13,7 +13,6 @@ use Symfony\Component\Form\Extension\Core\Type\UrlType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\File;
-use Vich\UploaderBundle\Form\Type\VichFileType;
 
 class SponsorType extends AbstractType
 {
@@ -26,7 +25,6 @@ class SponsorType extends AbstractType
             ->add('logo', FileType::class, [
                 'mapped' => false,
                 'required' => false,
-                'allow_delete' => true,
                 'label' => 'Logo (PNG seulement)',
                 'constraints' => [
                     new File([
