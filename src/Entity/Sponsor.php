@@ -9,10 +9,8 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
-use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[ORM\Entity(repositoryClass: SponsorRepository::class)]
-#[Vich\Uploadable]
 class Sponsor
 {
     #[ORM\Id]
@@ -32,11 +30,9 @@ class Sponsor
     #[ORM\Column(length: 200, nullable: true)]
     private ?string $webSiteUrl = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $logoName = null;
+    #[ORM\Column(type: Types::BLOB, nullable: true)]
+    private mixed $logo = null;
 
-    #[Vich\UploadableField(mapping: 'sponsor_logo', fileNameProperty: 'logoName')]
-    private ?File $logoFile = null;
 
     #[ORM\Column(length: 10)]
     #[Assert\NotBlank(message: 'Un numéro est obligatoire')]
@@ -105,25 +101,20 @@ class Sponsor
         return $this;
     }
 
-    public function getLogoFile(): ?File
+    public function getLogo(): ?string
     {
-        return $this->logoFile;
+        if (is_resource($this->logo)) {
+            return stream_get_contents($this->logo);
+        }
+
+        return $this->logo;
     }
 
-    public function setLogoFile(?File $logoFile): void
+    public function setLogo($logo): void
     {
-        $this->logoFile = $logoFile;
+        $this->logo = $logo;
     }
 
-    public function getLogoName(): ?string
-    {
-        return $this->logoName;
-    }
-
-    public function setLogoName(?string $logoName): void
-    {
-        $this->logoName = $logoName;
-    }
 
     public function getContactNumber(): ?string
     {
