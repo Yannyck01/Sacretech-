@@ -4,6 +4,7 @@
 
 {% block main %}
 
+    <h1>Vous êtes sur le point de supprimer le sponsor {{ sponsor.name }}</h1>
     {{ form_start(form, {'class' : 'd-flex p-2'}) }}
 
         {{ form_row(form.delete, {'label' : 'Supprimer',
