@@ -23,14 +23,14 @@ final class editCest
             'city' => 'Deletetown',
             'phoneNum' => '06 00 00 00 00'
         ]);
-        $I->amOnPage('/member/1/update');
+        $I->amOnPage('/member/1/edit');
     }
 
     public function accessIsRestrictedToAuthenticatedUsers(ControllerTester $I): void
     {
         MemberFactory::createOne();
 
-        $I->amOnPage('/member/1/update');
+        $I->amOnPage('/member/1/edit');
 
         $I->seeCurrentRouteIs('app_login');
     }
@@ -41,7 +41,7 @@ final class editCest
         $user = MemberFactory::createOne(['roles' => ['ROLE_USER']])->_real();
         $I->amLoggedInAs($user);
 
-        $I->amOnPage('/member/1/update');
+        $I->amOnPage('/member/1/edit');
         $I->seeResponseCodeIs(403);
     }
 
