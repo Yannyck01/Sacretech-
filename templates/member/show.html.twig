@@ -9,17 +9,17 @@
             <div class="profile-photo-box">
                 Photo
             </div>
-            <div class="col-md-5">
-                <div class="profile-details ps-md-4">
-                    <p class="mb-2">Nom : {{ member.lastName }}</p>
-                    <p class="mb-2">Prénom : {{ member.firstName }}</p>
-                    <p class="mb-2">Email : {{ member.email }}</p>
-                    <p class="mb-2">Téléphone : {{ member.phoneNum|default('Pas de téléphone') }}</p>
-                    <p class="mb-2">Ville : {{ member.city|default('Pas de ville') }}</p>
-                    <p class="mb-2">Code Postal : {{ member.postalCode|default('Pas de code postal') }}</p>
-                    <p class="mb-2">Adresse : {{ member.address|default('Pas d\'adresse') }}</p>
-                    <p class="mb-2">Rôle : Membre</p>
-                </div>
+        </div>
+        <div class="col-md-5">
+            <div class="profile-details ps-md-4">
+                <p class="mb-2">Nom : {{ member.lastName }}</p>
+                <p class="mb-2">Prénom : {{ member.firstName }}</p>
+                <p class="mb-2">Email : {{ member.email }}</p>
+                <p class="mb-2">Téléphone : {{ member.phoneNum|default('Pas de téléphone') }}</p>
+                <p class="mb-2">Ville : {{ member.city|default('Pas de ville') }}</p>
+                <p class="mb-2">Code Postal : {{ member.postalCode|default('Pas de code postal') }}</p>
+                <p class="mb-2">Adresse : {{ member.address|default('Pas d\'adresse') }}</p>
+                <p class="mb-2">Rôle : Membre</p>
             </div>
         </div>
         <div class="text-center mb-5">
