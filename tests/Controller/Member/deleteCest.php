@@ -5,7 +5,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Member;
 
-use App\\Tests\Support\ControllerTester;
+use App\Tests\Support\ControllerTester;
 
 final class deleteCest
 {
@@ -17,7 +17,7 @@ final class deleteCest
             'firstName' => 'Delete',
             'lastName' => 'Me',
             'role' => 'ROLE_USER',
-            'email' => 'delete.me@example.com'
+            'email' => 'delete.me@example.com',
             'postalCode' => '12345',
             'city' => 'Deletetown',
             'phoneNum' => '06 00 00 00 00'
