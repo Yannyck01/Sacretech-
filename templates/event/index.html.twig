@@ -11,9 +11,8 @@
             <li class="list-group-item list-group-item-action">
                 <a href="{{ path('app_event_show', {id: event.id}) }}"
                    class="text-decoration-none fw-bold text-darkd-flex align-items-center">
-                    {{ event.name }}, {{ event.dateEvent|date('d/m/Y') }}
-                    <br>
-                    <small class="text-muted text-secondary fst-italic">{{ event.typeEvent.value }}</small>
+                    <span class="fw-bold">{{ event.name }}, {{ event.dateEvent|date('d/m/Y') }}</span>
+                    <span class="d-block text-muted text-secondary fst-italic">{{ event.typeEvent.value }}</span>
                 </a>
             </li>
         {% endfor %}
