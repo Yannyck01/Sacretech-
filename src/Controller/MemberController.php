@@ -33,6 +33,13 @@ final class MemberController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $profilePictureFile = $form->get('profilePictureFile')->getData();
+
+            if ($profilePictureFile) {
+                $fileContent = file_get_contents($profilePictureFile->getPathname());
+                $member->setProfilePicture($fileContent);
+            }
+
             $entityManager->persist($member);
             $entityManager->flush();
 
@@ -64,6 +71,13 @@ final class MemberController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $profilePictureFile = $form->get('profilePictureFile')->getData();
+
+            if ($profilePictureFile) {
+                $fileContent = file_get_contents($profilePictureFile->getPathname());
+                $member->setProfilePicture($fileContent);
+            }
+
             $entityManager->flush();
 
             return $this->redirectToRoute('app_member_show', ['id' => $member->getId()]);

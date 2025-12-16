@@ -6,8 +6,13 @@
 <div class="container my-5 pt-5">
     <div class="row align-items-center justify-content-center mb-5">
         <div class="col-md-4 text-center mb-4 mb-md-0">
-            <div class="profile-photo-box">
-                Photo
+            <div class="profile-photo-box shadow-theme">
+                {% set profilePic = member.profilePictureBase64 %}
+                {% if profilePic %}
+                    <img src="data:image/jpeg;base64,{{ profilePic }}" alt="Photo de profil" class="profile-photo img-fluid">
+                {% else %}
+                    <img src="{{ asset('img/member/profile_placeholder.png') }}" alt="Photo de profil par défaut" class="profile-photo img-fluid">
+                {% endif %}
             </div>
         </div>
         <div class="col-md-5">
@@ -23,7 +28,15 @@
             </div>
         </div>
         <div class="text-center mb-5">
-            <a href="{{ path('app_logout') }}" class="btn-logout-profile">Se déconnecter</a>
+            <a href="{{ path('app_logout') }}" class="btn-logout-profile">
+                <span class="material-symbols-outlined" style="vertical-align: middle;">logout</span> Se déconnecter
+            </a>
+            <a href="{{ path('app_member_edit', {'id': member.id}) }}" class="btn-logout-profile">
+                <span class="material-symbols-outlined" style="vertical-align: middle;">edit</span> Modifier le profil
+            </a>
+            <a href="{{ path('app_member_delete', {'id': member.id}) }}" class="btn-logout-profile">
+                <span class="material-symbols-outlined" style="vertical-align: middle;">delete</span> Supprimer le profil
+            </a>
         </div>
         <h2 class="section-title-lines">EVÈNEMENTS PASSÉS</h2>
 

@@ -8,6 +8,8 @@
     --bg-footer: #ffffff;
     --bg-card: #f8f9fa;
     --dark-red-bg: #3d0000;
+    --box-shadow-theme: 0 4px 20px #72000066;
+    --box-shadow-theme-hover: 0 8px 25px #7200008e;
 }
 
 body {
@@ -51,7 +53,6 @@ body {
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
-
 
 .nav-link {
     color: rgba(255, 255, 255, 0.85);
@@ -146,7 +147,6 @@ body {
     color: #ffffff;
     border-color: #b90a0d;
 }
-
 
 footer {
     background-color: var(--bg-footer);
@@ -323,6 +323,15 @@ footer {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.shadow-theme {
+    box-shadow: var(--box-shadow-theme);
+    transition: box-shadow 0.3s ease;
+}
+
+.shadow-theme:hover {
+    box-shadow: var(--box-shadow-theme-hover);
+}
+
 .hover-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
@@ -412,7 +421,6 @@ footer {
 .profile-photo-box {
     width: 200px;
     height: 200px;
-    background-color: var(--primary-red);
     border-radius: 20px;
     display: flex;
     align-items: center;
@@ -420,6 +428,13 @@ footer {
     color: white;
     font-size: 1.2rem;
     margin: 0 auto;
+    overflow: hidden;
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .profile-details {
