@@ -23,7 +23,15 @@
             </div>
         </div>
         <div class="text-center mb-5">
-            <a href="{{ path('app_logout') }}" class="btn-logout-profile">Se déconnecter</a>
+            <a href="{{ path('app_logout') }}" class="btn-logout-profile">
+                <span class="material-symbols-outlined" style="vertical-align: middle;">logout</span> Se déconnecter
+            </a>
+            <a href="{{ path('app_member_edit', {'id': member.id}) }}" class="btn-logout-profile">
+                <span class="material-symbols-outlined" style="vertical-align: middle;">edit</span> Modifier le profil
+            </a>
+            <a href="{{ path('app_member_delete', {'id': member.id}) }}" class="btn-logout-profile">
+                <span class="material-symbols-outlined" style="vertical-align: middle;">delete</span> Supprimer le profil
+            </a>
         </div>
         <h2 class="section-title-lines">EVÈNEMENTS PASSÉS</h2>
 
