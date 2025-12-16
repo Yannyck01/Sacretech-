@@ -10,10 +10,13 @@ class MemberFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
+        $assetsDir = __DIR__ . '/../../assets';
+
         MemberFactory::createOne([
             'firstName' => 'Harry',
             'lastName' => 'Potter',
             'email' => 'root@example.com',
+            'profilePicture' => file_exists($assetsDir . '/img/member/harry_potter.jpg') ? file_get_contents($assetsDir . '/img/member/harry_potter.jpg') : null,
             'roles' => ['ROLE_ADMIN'],
         ]);
 
@@ -21,6 +24,7 @@ class MemberFixtures extends Fixture
             'firstName' => 'Dark',
             'lastName' => 'Vadore',
             'email' => 'user@example.com',
+            'profilePicture' => file_exists($assetsDir . '/img/member/dark_vadore.webp') ? file_get_contents($assetsDir . '/img/member/dark_vadore.webp') : null,
             'roles' => ['ROLE_USER'],
         ]);
 
