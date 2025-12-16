@@ -54,6 +54,9 @@ class Member implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 15, nullable: true)]
     private ?string $phoneNum = null;
 
+    #[ORM\Column(type: 'blob', nullable: true)]
+    private $profilePicture = null;
+
     #[ORM\OneToMany(mappedBy: 'member', targetEntity: Registration::class, orphanRemoval: true)]
     private Collection $registrations;
 
@@ -192,6 +195,18 @@ class Member implements UserInterface, PasswordAuthenticatedUserInterface
     public function setPhoneNum(?string $phoneNum): static
     {
         $this->phoneNum = $phoneNum;
+
+        return $this;
+    }
+
+    public function getProfilePicture()
+    {
+        return $this->profilePicture;
+    }
+
+    public function setProfilePicture($profilePicture): static
+    {
+        $this->profilePicture = $profilePicture;
 
         return $this;
     }
