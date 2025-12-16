@@ -211,6 +211,30 @@ class Member implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    public function getProfilePictureBase64(): ?string
+    {
+        $picture = $this->profilePicture;
+
+        if ($picture === null) {
+            return null;
+        }
+
+        $content = null;
+
+        if (is_string($picture)) {
+            $content = $picture;
+        } elseif (is_resource($picture)) {
+            rewind($picture);
+            $content = stream_get_contents($picture);
+        }
+
+        if ($content) {
+            return base64_encode($content);
+        }
+
+        return null;
+    }
+
     public function __construct()
     {
         $this->registrations = new ArrayCollection();
