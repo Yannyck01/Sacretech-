@@ -37,7 +37,7 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
     protected function defaults(): array|callable
     {
         $faker = self::faker();
-        $name = $faker->name;
+        $name = $faker->company();
         $domain = $faker->freeEmailDomain();
         $description = $faker->text(150);
         $url = $faker->url();

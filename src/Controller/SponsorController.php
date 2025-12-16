@@ -32,10 +32,18 @@ final class SponsorController extends AbstractController
         $sponsor = new Sponsor();
 
         $form = $this->createForm(SponsorType::class, $sponsor);
+        $uploadedFile = $form->get('logo')->getData();
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid())
         {
             $sponsor = $form->getData();
+            if ($uploadedFile)
+            {
+                $logoContent = file_get_contents($uploadedFile->getPathname());
+
+                $sponsor->setLogo($logoContent);
+            }
+
             $entityManager->persist($sponsor);
             $entityManager->flush();
 
@@ -66,7 +74,15 @@ final class SponsorController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid())
         {
+            $uploadedFile = $form->get('logo')->getData();
             $sponsor = $form->getData();
+            if ($uploadedFile)
+            {
+                $logoContent = file_get_contents($uploadedFile->getPathname());
+
+                $sponsor->setLogo($logoContent);
+            }
+
             $entityManager->flush();
 
             return $this->render('sponsor/show.html.twig', ['sponsor' => $sponsor]);
