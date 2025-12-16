@@ -6,11 +6,13 @@
 
     <h1>Ensemble des sponsors de l'association</h1>
 
-    <div class="d-flex justify-content-end mb-4">
-        <a href="{{ path('app_sponsor_new')}}" class="btn btn-success">
-            <i class="fas fa-edit me-2"></i
-            > Ajouter un Sponsor</a>
-    </div>
+    {% if app.user %}
+        <div class="d-flex justify-content-end mb-4">
+            <a href="{{ path('app_sponsor_new') }}" class="btn btn-success">
+                <i class="fas fa-edit me-2"></i
+                > Ajouter un Sponsor</a>
+        </div>
+    {% endif %}
 
     <ul class ="sponsors list-group">
         {% for sponsor in sponsors %}
@@ -21,7 +23,7 @@
 
                     {% if sponsor.logo %}
                         <img
-                            src="{{ path('app_sponsor_logo', {'id': sponsor.id}) }}"
+                            src="{{ path('app_sponsor_logo', {id: sponsor.id}) }}"
                             alt="Logo de {{ sponsor.name }}"
                             class="rounded me-2"
                             style="max-width: 25px; height: 25px; object-fit: contain; border: 1px solid #ccc;"
