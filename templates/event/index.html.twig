@@ -2,21 +2,20 @@
 
 {% block title %}
     Liste des évènements
-    {% if search %}
-        de type <em class="text-secondary">{{ search }}</em>
-    {% endif %}
-
 {% endblock %}
 
 {% block main %}
-    <ul class="events">
+    <h1>Ensemble des événements de l'association</h1>
+    <ul class="list-group shadow-sm">
         {% for event in events %}
-            <li>
+            <li class="list-group-item list-group-item-action">
                 <a href="{{ path('app_event_show', {id: event.id}) }}"
-                ><span class="name>">{{ event.name}}</span>
-                    ( <span class="typeEvent">{{ event.typeEvent.value }}</span> )</a>
+                   class="text-decoration-none fw-bold text-darkd-flex align-items-center">
+                    {{ event.name }}, {{ event.dateEvent|date('d/m/Y') }}
+                    <br>
+                    <small class="text-muted text-secondary fst-italic">{{ event.typeEvent.value }}</small>
+                </a>
             </li>
         {% endfor %}
     </ul>
-
 {% endblock %}
