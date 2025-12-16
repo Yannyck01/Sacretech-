@@ -7,7 +7,11 @@
     <div class="row align-items-center justify-content-center mb-5">
         <div class="col-md-4 text-center mb-4 mb-md-0">
             <div class="profile-photo-box">
-                Photo
+                {% if member.profilePicture %}
+                    <p>test</p>
+                {% else %}
+                    <img src="{{ asset('img/member/profile_placeholder.png') }}" alt="Photo de profil par défaut" class="profile-photo img-fluid rounded-circle">
+                {% endif %}
             </div>
         </div>
         <div class="col-md-5">
