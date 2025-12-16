@@ -6,7 +6,7 @@
 <div class="container my-5 pt-5">
     <div class="row align-items-center justify-content-center mb-5">
         <div class="col-md-4 text-center mb-4 mb-md-0">
-            <div class="profile-photo-box">
+            <div class="profile-photo-box shadow-theme">
                 {% set profilePic = member.profilePictureBase64 %}
                 {% if profilePic %}
                     <img src="data:image/jpeg;base64,{{ profilePic }}" alt="Photo de profil" class="profile-photo img-fluid">
