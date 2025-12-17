@@ -5,7 +5,6 @@ namespace App\Controller;
 use App\Entity\Sponsor;
 use App\Form\SponsorType;
 use App\Repository\SponsorRepository;
-use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Exception\ORMException;
 use Doctrine\ORM\OptimisticLockException;
@@ -15,17 +14,19 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class SponsorController extends AbstractController
 {
     #[Route('/sponsor', name: 'app_sponsor')]
-    public function index(SponsorRepository $sponsorRepository, #[MapQueryParameter('search')] string $search=''): Response
+    public function index(SponsorRepository $sponsorRepository, #[MapQueryParameter('search')] string $search = ''): Response
     {
         $sponsors = $sponsorRepository->search($search);
 
         return $this->render('sponsor/index.html.twig', ['sponsors' => $sponsors]);
     }
 
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('sponsor/new', name: 'app_sponsor_new')]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -34,11 +35,9 @@ final class SponsorController extends AbstractController
         $form = $this->createForm(SponsorType::class, $sponsor);
         $uploadedFile = $form->get('logo')->getData();
         $form->handleRequest($request);
-        if ($form->isSubmitted() && $form->isValid())
-        {
+        if ($form->isSubmitted() && $form->isValid()) {
             $sponsor = $form->getData();
-            if ($uploadedFile)
-            {
+            if ($uploadedFile) {
                 $logoContent = file_get_contents($uploadedFile->getPathname());
 
                 $sponsor->setLogo($logoContent);
@@ -63,8 +62,7 @@ final class SponsorController extends AbstractController
      * @throws OptimisticLockException
      * @throws ORMException
      */
-
-
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('sponsor/{id}/edit', name: 'app_sponsor_edit')]
     public function edit(Request $request, Sponsor $sponsor, EntityManagerInterface $entityManager): Response
     {
@@ -72,12 +70,10 @@ final class SponsorController extends AbstractController
 
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid())
-        {
+        if ($form->isSubmitted() && $form->isValid()) {
             $uploadedFile = $form->get('logo')->getData();
             $sponsor = $form->getData();
-            if ($uploadedFile)
-            {
+            if ($uploadedFile) {
                 $logoContent = file_get_contents($uploadedFile->getPathname());
 
                 $sponsor->setLogo($logoContent);
@@ -91,6 +87,7 @@ final class SponsorController extends AbstractController
         return $this->render('sponsor/edit.html.twig', ['form' => $form, 'sponsor' => $sponsor]);
     }
 
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('sponsor/{id}/delete', name: 'app_sponsor_delete')]
     public function delete(Request $request, Sponsor $sponsor, EntityManagerInterface $entityManager): Response
     {
@@ -101,12 +98,11 @@ final class SponsorController extends AbstractController
 
         $form->handleRequest($request);
 
-        if ($form->isSubmitted())
-        {
-            if($form->get('delete')->isClicked())
-            {
+        if ($form->isSubmitted()) {
+            if ($form->get('delete')->isClicked()) {
                 $entityManager->remove($sponsor);
                 $entityManager->flush();
+
                 return $this->redirectToRoute('app_sponsor');
             }
 
