@@ -3,93 +3,146 @@
 {% block title %}Sponsor - {{ sponsor.name }}{% endblock %}
 
 {% block main %}
+    <div class="container my-5 pt-5">
+        <h1 class="event-page-title">
+            {{ sponsor.name }}
+        </h1>
 
-    <h1>Sponsor - {{ sponsor.name }}</h1>
+        <div class="row mb-5">
+            <div class="col-md-12 d-flex justify-content-end align-items-center">
 
-    <div class="row align-items-start">
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a href="{{ path('app_sponsor_edit', {id: sponsor.id}) }}" class="btn btn-edit me-2">
+                        <i class="fas fa-edit me-2"></i> Modifier
+                    </a>
 
-        <div class="col-md-9 order-md-1">
-            {% if app.user %}
-            <div class="d-flex justify-content-end mb-3">
-                <a href="{{ path('app_sponsor_edit', {id: sponsor.id}) }}" class="btn btn-edit">
-                    <i class="fas fa-edit me-2"></i> Modifier le Sponsor
+                    <a href="{{ path('app_sponsor_delete', {id: sponsor.id}) }}" class="btn btn-edit me-2">
+                        <i class="fas fa-edit me-2"></i> Supprimer
+                    </a>
+                {% endif %}
+
+                <a href="{{ path('app_sponsor') }}" class="btn btn-secondary ms-2">
+                    <i class="fas fa-arrow-left me-2"></i> Retour
                 </a>
             </div>
-            {% endif %}
-
-            <p class="lead mb-4">{{ sponsor.description }}</p>
         </div>
 
-        <div class="col-md-3 order-md-2">
-            {% if sponsor.logo %}
-                <div class="mb-4 text-center">
-                    <img
-                        src="{{ path('app_sponsor_logo', {id: sponsor.id}) }}"
-                        alt="Logo de {{ sponsor.name }}"
-                        class="img-fluid rounded sponsor-logo"
-                    >
+        <div class="d-flex justify-content-center mb-5">
+            <div class="event-icon-container">
+                <div class="event-icon-shadow"></div>
+                <div class="event-icon-box" style="background-color: white; overflow: hidden; border: 1px solid #eee;">
+                    {% if sponsor.logo %}
+                        <img
+                            src="{{ path('app_sponsor_logo', {id: sponsor.id}) }}"
+                            alt="Logo de {{ sponsor.name }}"
+                            class="img-fluid"
+                            style="max-height: 80%; max-width: 80%; object-fit: contain;"
+                        >
+                    {% else %}
+                        <img
+                            src="{{ asset('img/default.png') }}"
+                            alt="Logo par défaut"
+                            class="img-fluid"
+                            style="max-height: 80%; max-width: 80%; object-fit: contain;"
+                        >
+                    {% endif %}
                 </div>
-            {% else %}
-                <div class="mb-4 text-center">
-                    <img
-                        src="{{ asset('img/default.png') }}"
-                        class="img-fluid rounded sponsor-logo"
-                        alt="logo par défaut"
-                    >
-                </div>
-            {% endif %}
-        </div>
-    </div>
-
-    <hr class="mb-5">
-
-    <div class="row">
-
-        <div class="col-lg-6 mb-4">
-            <div class="info-card shadow">
-                <h3 class="mt-0">Coordonnées</h3>
-                <hr>
-                <dl class="row mb-0">
-                    <dt class="col-sm-4 text-secondary">Email :</dt>
-                    <dd class="col-sm-8 text-break"><a href="mailto:{{ sponsor.email }}" class="text-white">{{ sponsor.email }}</a></dd>
-
-                    <dt class="col-sm-4 text-secondary">Téléphone :</dt>
-                    <dd class="col-sm-8">{{ sponsor.contactNumber }}</dd>
-
-                    <dt class="col-sm-4 text-secondary">Site web :</dt>
-                    <dd class="col-sm-8 text-break"><a href="{{ sponsor.webSiteUrl }}" target="_blank" class="text-white">{{ sponsor.webSiteUrl }}</a></dd>
-                </dl>
             </div>
         </div>
 
-        <div class="col-lg-6 mb-4">
-            <div class="info-card shadow">
-                <h3 class="mt-0">Localisation</h3>
-                <hr>
-                <dl class="row mb-0">
-                    <dt class="col-sm-4 text-secondary">Ville :</dt>
-                    <dd class="col-sm-8">{{ sponsor.city }}</dd>
-
-                    <dt class="col-sm-4 text-secondary">Code postal :</dt>
-                    <dd class="col-sm-8">{{ sponsor.postalCode }}</dd>
-                </dl>
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="p-4 bg-light rounded shadow-sm border-start border-4 border-danger h-100">
+                    <h3 class="text-primary-red mb-3">À propos</h3>
+                    <p class="lead mb-0" style="white-space: pre-line;">
+                        {{ sponsor.description ?? 'Aucune description disponible pour ce sponsor.' }}
+                    </p>
+                </div>
             </div>
         </div>
-    </div>
 
-    {% if sponsor.events is defined %}
-        <div class="info-card shadow mt-4">
-            <h3 class="mt-0">Événements sponsorisés ({{ sponsor.events|length }})</h3>
-            <hr>
-            <ul class="list-group list-group-flush">
-                {% for event in sponsor.events %}
-                    <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent text-white border-secondary">
-                        {{ event.name }}
-                        <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-sm btn-outline-danger">Voir les détails</a>
-                    </li>
-                {% endfor %}
-            </ul>
+        <div class="row mb-5">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <div class="info-card shadow-theme h-100">
+                    <h3 class="text-primary-red mt-0 mb-3">Coordonnées</h3>
+                    <hr>
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-secondary">Email :</dt>
+                        <dd class="col-sm-8 text-break">
+                            {% if sponsor.email %}
+                                <a href="mailto:{{ sponsor.email }}" class="text-dark fw-bold">{{ sponsor.email }}</a>
+                            {% else %}
+                                <span class="text-muted">Non renseigné</span>
+                            {% endif %}
+                        </dd>
+
+                        <dt class="col-sm-4 text-secondary">Téléphone :</dt>
+                        <dd class="col-sm-8">
+                            {% if sponsor.contactNumber %}
+                                {{ sponsor.contactNumber }}
+                            {% else %}
+                                <span class="text-muted">Non renseigné</span>
+                            {% endif %}
+                        </dd>
+
+                        <dt class="col-sm-4 text-secondary">Site web :</dt>
+                        <dd class="col-sm-8 text-break">
+                            {% if sponsor.webSiteUrl %}
+                                <a href="{{ sponsor.webSiteUrl }}" target="_blank" class="text-dark fw-bold">{{ sponsor.webSiteUrl }}</a>
+                            {% else %}
+                                <span class="text-muted">Non renseigné</span>
+                            {% endif %}
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="info-card shadow-theme h-100">
+                    <h3 class="text-primary-red mt-0 mb-3">Localisation</h3>
+                    <hr>
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-secondary">Ville :</dt>
+                        <dd class="col-sm-8">{{ sponsor.city ?? 'Non renseignée' }}</dd>
+
+                        <dt class="col-sm-4 text-secondary">Code postal :</dt>
+                        <dd class="col-sm-8">{{ sponsor.postalCode ?? 'Non renseigné' }}</dd>
+                    </dl>
+                </div>
+            </div>
         </div>
-    {% endif %}
 
+
+        {% if sponsor.events is defined and sponsor.events|length > 0 %}
+            <div class="row mt-5 pt-5 border-top">
+                <div class="col-12">
+                    <h3 class="section-title text-center mb-5">Événements sponsorisés</h3>
+                    <div class="row justify-content-center">
+                        {% for event in sponsor.events %}
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-100 shadow-theme hover-card border-0">
+                                    <div class="card-body text-center p-4">
+                                        <div class="mb-3 text-primary-red">
+                                        <span class="material-symbols-outlined" style="font-size: 48px;">
+                                            {% set type = event.typeEvent.value is defined ? event.typeEvent.value : event.typeEvent %}
+                                            {% if type == 'Apéro' %}celebration{% else %}event{% endif %}
+                                        </span>
+                                        </div>
+                                        <h5 class="card-title text-dark fw-bold mb-3">{{ event.name }}</h5>
+                                        <p class="card-text text-muted mb-4">
+                                            <i class="fas fa-calendar-alt me-2"></i>
+                                            {{ event.dateEvent|date('d/m/Y') }}
+                                        </p>
+                                        <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-outline-danger btn-sm rounded-pill px-4">
+                                            Voir l'événement
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
 {% endblock %}

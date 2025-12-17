@@ -21,7 +21,7 @@ class SponsorType extends AbstractType
         $builder
             ->add('name', null, ['empty_data' => ''])
             ->add('description', null, ['empty_data' => ''])
-            ->add('webSiteUrl',UrlType::class)
+            ->add('webSiteUrl', UrlType::class)
             ->add('logo', FileType::class, [
                 'mapped' => false,
                 'required' => false,
@@ -33,19 +33,19 @@ class SponsorType extends AbstractType
                             'image/png',
                         ],
                         'mimeTypesMessage' => 'Seuls les fichiers PNG sont acceptés.',
-                    ])
+                    ]),
                 ],
             ])
 
-            ->add('contactNumber',TelType::class)
-            ->add('city',null, ['empty_data' => ''])
-            ->add('postalCode',null, ['empty_data' => ''])
+            ->add('contactNumber', TelType::class)
+            ->add('city', null, ['empty_data' => ''])
+            ->add('postalCode', null, ['empty_data' => ''])
             ->add('email', EmailType::class, ['empty_data' => ''])
             ->add('events', EntityType::class, [
                 'class' => Event::class,
                 'choice_label' => 'name',
                 'multiple' => true,
-                'expanded' => false,
+                'expanded' => true,
                 'required' => false,
             ])
         ;
