@@ -45,7 +45,7 @@ class SponsorType extends AbstractType
                 'class' => Event::class,
                 'choice_label' => 'name',
                 'multiple' => true,
-                'expanded' => false,
+                'expanded' => true,
                 'required' => false,
             ])
         ;
