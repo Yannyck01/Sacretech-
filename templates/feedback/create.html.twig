@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Donner un avis{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .rating-group { display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; }
+        .rating-group input { display: none; }
+        .rating-group label { font-size: 0; color: #ccc; cursor: pointer; padding: 0 2px; }
+        .rating-group label:before { content: '★'; font-size: 2.5rem; }
+        .rating-group input:checked ~ label,
+        .rating-group label:hover,
+        .rating-group label:hover ~ label { color: #ffc107; }
+    </style>
+{% endblock %}
+
+{% block main %}
+    <div class="container mt-4">
+        <h1>{% if form.vars.value.id %}Modifier mon avis{% else %}Donner un avis{% endif %} sur {{ event.name }}</h1>
+
+        {{ form_start(form) }}
+        <div class="mb-3">
+            <label class="form-label fw-bold">Note</label>
+            <div class="rating-group">
+                {% for star in form.grade %}
+                    <input type="radio" id="{{ star.vars.id }}" name="{{ star.vars.full_name }}"
+                           value="{{ star.vars.value }}" {% if star.vars.checked %}checked{% endif %}>
+                    <label for="{{ star.vars.id }}">★</label>
+                {% endfor %}
+            </div>
+            {% do form.grade.setRendered() %}
+            {{ form_errors(form.grade) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form_label(form.comment) }}
+            {{ form_widget(form.comment, {'attr': {'class': 'form-control', 'rows': '5'}}) }}
+            {{ form_errors(form.comment) }}
+        </div>
+
+        <button type="submit" class="btn btn-success">Envoyer</button>
+        <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-secondary">Annuler</a>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}
