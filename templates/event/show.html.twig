@@ -4,9 +4,8 @@
 
 {% block main %}
     <div class="container my-5 pt-5">
-        <h1 class="event-page-title">
-            {{ event.name }}
-        </h1>
+        <h1 class="event-page-title">{{ event.name }}</h1>
+
         <div class="row align-items-center mt-5 justify-content-center">
             <div class="col-lg-4 d-flex flex-column align-items-center mb-5 mb-lg-0">
                 <div class="event-icon-container">
@@ -18,39 +17,30 @@
                     </div>
                 </div>
                 <div class="mt-5">
-                    <a href="/event/{{ event.id }}/feedback" class="btn btn-danger rounded-pill px-4 shadow-sm">
-                    <span class="material-symbols-outlined align-middle me-1" style="font-size: 20px;">
-                        rate_review
-                    </span>
+                    <a href="{{ path('app_create_feedback', {id: event.id}) }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
+                        <span class="material-symbols-outlined align-middle me-1">rate_review</span>
                         Donner un avis
                     </a>
                 </div>
             </div>
+
             <div class="col-lg-4 mb-5 mb-lg-0">
                 <div class="event-details ps-lg-4">
                     <p class="mb-2">Type : {{ event.typeEvent.value }}</p>
                     <p class="mb-2">Lieu : {{ event.city }}</p>
                     <p class="mb-2">Date : {{ event.dateEvent|date('d/m/Y') }}</p>
-                    <p class="mb-2">Heure : {{ event.startTime|date('H\\h') }} - {{ event.endTime ? event.endTime|date('H\\h') : '??' }}</p>
-                    <p class="mb-2">Intervenants : </p>
-                </div>
-            </div>
-
-            <div class="col-lg-4">
-                <div class="d-flex justify-content-center justify-content-lg-start flex-wrap">
-                    {% if event.sponsors|length > 0 %}
-                        {% for sponsor in event.sponsors %}
-                            <div class="sponsor-box">
-                                {{ sponsor.logo|default(sponsor.name) }}
-                            </div>
-                        {% endfor %}
-                    {% endif %}
                 </div>
             </div>
         </div>
 
         <div class="text-center mt-5">
             <a href="#" class="btn-register">S'inscrire</a>
+        </div>
+
+        <div class="container mt-5 pt-5 border-top">
+            <h2 class="mb-4 text-center">Ce que les participants en pensent</h2>
+            {# On passe l'objet 'event' au contrôleur list #}
+            {{ render(controller('App\\Controller\\FeedbackController::list', { 'event': event })) }}
         </div>
     </div>
 {% endblock %}
