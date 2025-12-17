@@ -1,0 +1,26 @@
+<div class="feedback-list">
+    {% if feedbacks is empty %}
+        <div class="alert alert-light text-center border">Aucun avis pour le moment.</div>
+    {% else %}
+        <div class="row">
+            {% for feedback in feedbacks %}
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow h-100 border-0">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <h6 class="fw-bold">{{ feedback.registration.member.email|split('@')[0]|capitalize }}</h6>
+                                <small class="text-muted">{{ feedback.date|date('d/m/Y') }}</small>
+                            </div>
+                            <div class="mb-2">
+                                {% for i in 1..5 %}
+                                    <span style="color: {{ i <= feedback.grade ? '#ffc107' : '#e4e5e9' }}; font-size: 1.2rem;">★</span>
+                                {% endfor %}
+                            </div>
+                            <p class="card-text text-muted">"{{ feedback.comment }}"</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
