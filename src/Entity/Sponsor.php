@@ -23,8 +23,8 @@ class Sponsor
     #[Assert\Length(max: 30, maxMessage: 'Nom trop long, limite de {{ limit }}')]
     private ?string $name = null;
 
-    #[ORM\Column(length: 150, nullable: true)]
-    #[Assert\Length(max: 150, maxMessage: 'Description de maximum {{ limit }} caractères')]
+    #[ORM\Column(length: 1024, nullable: true)]
+    #[Assert\Length(max: 1024, maxMessage: 'Description de maximum {{ limit }} caractères')]
     private ?string $description = null;
 
     #[ORM\Column(length: 200, nullable: true)]
