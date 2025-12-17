@@ -4,15 +4,6 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <style>
-        .rating-group { display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; }
-        .rating-group input { display: none; }
-        .rating-group label { font-size: 0; color: #ccc; cursor: pointer; padding: 0 2px; }
-        .rating-group label:before { content: '★'; font-size: 2.5rem; }
-        .rating-group input:checked ~ label,
-        .rating-group label:hover,
-        .rating-group label:hover ~ label { color: #ffc107; }
-    </style>
 {% endblock %}
 
 {% block main %}
