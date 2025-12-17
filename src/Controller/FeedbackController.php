@@ -3,39 +3,69 @@
 namespace App\Controller;
 
 use App\Entity\Event;
+use App\Entity\Feedback;
+use App\Form\FeedbackType;
 use App\Repository\FeedbackRepository;
 use App\Repository\RegistrationRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class FeedbackController extends AbstractController
 {
-    #[Route('/event/{id}/feedbacks', name: 'app_feedback')]
-    public function index(Event $event, FeedbackRepository $feedbackRepository): Response
-    {
-        $feedbacks = $feedbackRepository->findFeedbacksByEvent(['event' => $event]);
-
-        return $this->render('feedback/index.html.twig', [
-            'event' => $event,
-            'feedbacks' => $feedbacks,
-        ]);
-    }
-
-    #[Route('/event/{id}/feedback', name: 'app_create_feedback')]
-    public function create(Event $event, RegistrationRepository $registrationRepo): Response
-    {
-        $user = $this->getUser();
-        $registration = $registrationRepo->findOneBy(['event' => $event, 'member' => $user]);
+    #[Route('/event/{id}/feedback', name: 'app_create_feedback', methods: ['GET', 'POST'])]
+    public function create(
+        Event $event,
+        Request $request,
+        RegistrationRepository $regRepo,
+        FeedbackRepository $feedbackRepo,
+        EntityManagerInterface $em,
+    ): Response {
+        // On récupère la ligne que j'ai créée en SQL ---
+        $registration = $regRepo->findOneBy(['event' => $event]);
 
         if (!$registration) {
-            return $this->render('/feedback/error.html.twig', [
-                'event' => $event,
-            ]);
+            $this->addFlash('error', 'Aucune inscription trouvée pour cet événement en base de données.');
+
+            return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+        }
+
+        // On cherche si un avis existe déjà pour cette inscription
+        $feedback = $feedbackRepo->findOneBy(['registration' => $registration]);
+
+        if (!$feedback) {
+            $feedback = new Feedback();
+            $feedback->setRegistration($registration);
+        }
+
+        $form = $this->createForm(FeedbackType::class, $feedback);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $feedback->setDate(new \DateTime());
+            $em->persist($feedback);
+            $em->flush();
+
+            $this->addFlash('success', 'Votre avis a été enregistré.');
+
+            return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
         }
 
         return $this->render('feedback/create.html.twig', [
             'event' => $event,
+            'form' => $form->createView(),
+        ]);
+    }
+
+    // Utilisé par le render(controller(...)) dans show.html.twig
+    public function list(Event $event, FeedbackRepository $repo): Response
+    {
+        $feedbacks = $repo->findFeedbacksByEvent($event);
+
+        return $this->render('feedback/list.html.twig', [
+            'feedbacks' => $feedbacks,
         ]);
     }
 }
