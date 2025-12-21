@@ -3,18 +3,35 @@
 {% block title %}Suppression de {{ member.lastName }}, {{ member.firstName }}{% endblock %}
 
 {% block main %}
-    <p>Êtes-vous sûr de vouloir supprimer <span>{{ member.firstName }} {{ member.lastName }}</span> ?</p>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-danger">
+                    <div class="card-header text-white" style="background-color: var(--primary-red);">
+                        <h1 class="h3 mb-0">Suppression de votre compte : {{ member.firstName }} {{ member.lastName }}</h1>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="alert alert-warning" role="alert">
+                            <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 1.5rem;">warning</span>
+                            <span class="fw-bold">Attention !</span> Vous êtes sur le point de supprimer définitivement votre compte.
+                        </div>
+                        <p class="lead">Êtes-vous sûr de vouloir continuer ?</p>
 
-    {{ form_start(form, {'attr': {'class': 'd-flex justify-content-evenly'}}) }}
-
-    <div class="mb-3">
-        {{ form_row(form.delete, {'label':'Supprimer', 'attr': {'class': 'btn btn-danger'}}) }}
+                        {{ form_start(form) }}
+                            <div class="d-flex justify-content-center gap-3 mt-4">
+                                <button type="submit" name="{{ form.cancel.vars.full_name }}" class="btn btn-secondary d-flex align-items-center">
+                                    <span class="material-symbols-outlined me-1">arrow_back</span> Annuler
+                                </button>
+                                <button type="submit" name="{{ form.delete.vars.full_name }}" class="btn btn-danger d-flex align-items-center">
+                                    <span class="material-symbols-outlined me-1">delete</span> Supprimer
+                                </button>
+                            </div>
+                            {% do form.cancel.setRendered() %}
+                            {% do form.delete.setRendered() %}
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <div class="mb-3">
-        {{ form_row(form.cancel, {'label':'Annuler', 'attr': {'class': 'btn btn-secondary'}}) }}
-    </div>
-
-    {{ form_rest(form) }}
-    {{ form_end(form) }}
 {% endblock %}

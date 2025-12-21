@@ -3,7 +3,18 @@
 {% block title %}Nouveau Membre{% endblock %}
 
 {% block main %}
-    <h1>Créer un nouveau membre</h1>
-
-    {{ include('member/_form.html.twig', {submit_label: "Créer"}) }}
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header text-white" style="background-color: var(--primary-red);">
+                        <h1 class="h3 mb-0">Créer un nouveau membre</h1>
+                    </div>
+                    <div class="card-body">
+                        {{ include('member/_form.html.twig', {submit_label: "Créer"}) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

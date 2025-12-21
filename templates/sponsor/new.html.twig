@@ -1,10 +1,22 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Création d'un sponnsor{% endblock %}
+{% block title %}Création d'un sponsor{% endblock %}
 
 {% block main %}
-
-    {{ include('sponsor/_form.html.twig', {'form': form, 'submit_label': 'Créer le sponsor'}, with_context = false) }}
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header text-white" style="background-color: var(--primary-red);">
+                        <h1 class="h3 mb-0">Création d'un sponsor</h1>
+                    </div>
+                    <div class="card-body">
+                        {{ include('sponsor/_form.html.twig', {'form': form, 'submit_label': 'Créer le sponsor'}, with_context = false) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}
 
 
