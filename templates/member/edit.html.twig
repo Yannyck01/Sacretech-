@@ -3,6 +3,18 @@
 {% block title %}Édition de {{ member.lastName }}, {{ member.firstName }}{% endblock %}
 
 {% block main %}
-
-    {{ include('member/_form.html.twig', {form:form, submit_label: "Modifier"}, with_context = false) }}
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header text-white" style="background-color: var(--primary-red);">
+                        <h1 class="h3 mb-0">Édition de {{ member.lastName }} {{ member.firstName }}</h1>
+                    </div>
+                    <div class="card-body">
+                        {{ include('member/_form.html.twig', {form:form, submit_label: "Modifier"}, with_context = false) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}
