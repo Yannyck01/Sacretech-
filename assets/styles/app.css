@@ -188,6 +188,8 @@ footer {
     border-radius: 5px;
 }
 
+/* -------------------------------------- Etoile -------------------------------------------- */
+
 .btn-primary {
     background-color: var(--primary-red);
     border-color: var(--primary-red);
@@ -490,4 +492,29 @@ footer {
 
 .table-custom tr:nth-child(even) td {
     background-color: #f9f9f9;
+}
+/* -------------------------------- Bouton Etoile --------------------------------*/
+ .rating-group {
+     display: inline-flex;
+     flex-direction: row-reverse;
+     justify-content: flex-end;
+ }
+.rating-group input {
+    display: none;
+}
+.rating-group label {
+    font-size: 0;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s;
+    padding: 0 2px;
+}
+.rating-group label:before {
+    content: '★';
+    font-size: 2.5rem;
+}
+.rating-group input:checked ~ label,
+.rating-group label:hover,
+.rating-group label:hover ~ label {
+    color: #ffc107;
 }
