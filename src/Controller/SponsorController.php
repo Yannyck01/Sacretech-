@@ -26,7 +26,7 @@ final class SponsorController extends AbstractController
         return $this->render('sponsor/index.html.twig', ['sponsors' => $sponsors]);
     }
 
-    #[IsGranted('ROLE_ADMIN', 'ROLE_ORGANISER')]
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('sponsor/new', name: 'app_sponsor_new')]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -62,7 +62,7 @@ final class SponsorController extends AbstractController
      * @throws OptimisticLockException
      * @throws ORMException
      */
-    #[IsGranted('ROLE_ADMIN', 'ROLE_ORGANISER')]
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('sponsor/{id}/edit', name: 'app_sponsor_edit')]
     public function edit(Request $request, Sponsor $sponsor, EntityManagerInterface $entityManager): Response
     {
