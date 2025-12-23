@@ -6,7 +6,7 @@
     <div class="container my-5 pt-5">
         <h1 class="event-page-title">Nos Sponsors</h1>
 
-        {% if app.user %}
+        {% if is_granted('ROLE_ADMIN', 'ROLE_ORGANISER') %}
             <div class="d-flex justify-content-end mb-5">
                 <a href="{{ path('app_sponsor_new') }}" class="btn btn-edit">
                     <i class="fas fa-plus me-2"></i

@@ -518,3 +518,54 @@ footer {
 .rating-group label:hover ~ label {
     color: #ffc107;
 }
+
+
+#sponsorEventsCarousel {
+    overflow: visible;
+    margin-bottom: 2rem;
+}
+
+.custom-nav-always {
+    width: 40px !important;
+    filter: invert(1);
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.custom-nav-always:hover {
+    opacity: 1;
+}
+
+.carousel-control-prev.custom-nav-always {
+    left: -50px;
+}
+
+.carousel-control-next.custom-nav-always {
+    right: -50px;
+}
+
+.icon-responsive {
+    font-size: 40px;
+}
+
+@media (max-width: 768px) {
+    .carousel-control-prev.custom-nav-always { left: -30px; }
+    .carousel-control-next.custom-nav-always { right: -30px; }
+
+    .icon-responsive {
+        font-size: 28px;
+    }
+
+    #sponsorEventsCarousel h6 {
+        font-size: 0.85rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .btn-xs-custom {
+        padding: 2px 8px;
+        font-size: 0.65rem;
+    }
+}
+
