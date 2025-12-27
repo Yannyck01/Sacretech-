@@ -19,6 +19,7 @@ final class MemberController extends AbstractController
 {
     # Liste des membres
     #[Route('/member', name: 'app_member_index')]
+    #[isGranted('ROLE_ORGANISER')]
     public function index(MemberRepository $memberRepository): Response
     {
         return $this->render('member/index.html.twig', [

@@ -87,7 +87,7 @@ final class SponsorController extends AbstractController
         return $this->render('sponsor/edit.html.twig', ['form' => $form, 'sponsor' => $sponsor]);
     }
 
-    #[IsGranted('ROLE_ADMIN', 'ROLE_ORGANISER')]
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('sponsor/{id}/delete', name: 'app_sponsor_delete')]
     public function delete(Request $request, Sponsor $sponsor, EntityManagerInterface $entityManager): Response
     {
