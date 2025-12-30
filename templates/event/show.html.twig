@@ -17,13 +17,20 @@
                     </div>
                 </div>
                 <div class="mt-5">
-                    <a href="{{ path('app_create_feedback', {id: event.id}) }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
-                        <span class="material-symbols-outlined align-middle me-1">rate_review</span>
-                        Donner un avis
-                    </a>
+                    {% if app.user %}
+                        {% if isRegistered %}
+                            <a href="{{ path('app_create_feedback', {id: event.id}) }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
+                                <span class="material-symbols-outlined align-middle me-1">rate_review</span>
+                                Donner un avis
+                            </a>
+                        {% else %}
+                            <p>Vous devez être inscrit à l'événement pour donner un avis.</p>
+                        {% endif %}
+                    {% else %}
+                        <p>Connectez-vous pour donner un avis.</p>
+                    {% endif %}
                 </div>
             </div>
-
             <div class="col-lg-4 mb-5 mb-lg-0">
                 <div class="event-details ps-lg-4">
                     <p class="mb-2">Type : {{ event.typeEvent.value }}</p>
@@ -33,7 +40,6 @@
                 </div>
             </div>
         </div>
-
         <div class="text-center mt-5">
             {% if app.user %}
                 {% if isRegistered %}
