@@ -76,6 +76,13 @@ final class EventController extends AbstractController
             return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
         }
 
+        // Vérifier si l'événement est complet
+        if (null !== $event->getMaxNPeople() && count($event->getRegistrations()) >= $event->getMaxNPeople()) {
+            $this->addFlash('error', 'L’événement est complet.');
+
+            return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+        }
+
         // Création inscription
         $registration = new Registration();
         $registration->setEvent($event);
