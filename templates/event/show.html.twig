@@ -56,9 +56,11 @@
                     <a href="{{ path('app_event_register', {id: event.id}) }}" class="btn btn-primary btn-lg">S'inscrire</a>
                 {% endif %}
             {% else %}
-                <p>Connectez-vous pour vous inscrire.</p>
+                <a href="{{ path('app_login') }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
+                    <span class="material-symbols-outlined align-middle me-1">rate_review</span>
+                    Connectez-vous pour vous inscrire
+                </a>
             {% endif %}
-
         </div>
 
         <div class="container mt-5 pt-5 border-top">
