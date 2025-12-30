@@ -17,24 +17,50 @@
                     </div>
                 </div>
                 <div class="mt-5">
-                    <a href="{{ path('app_create_feedback', {id: event.id}) }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
-                        <span class="material-symbols-outlined align-middle me-1">rate_review</span>
-                        Donner un avis
-                    </a>
+                    {% if app.user %}
+                        {% if isRegistered %}
+                            <a href="{{ path('app_create_feedback', {id: event.id}) }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
+                                <span class="material-symbols-outlined align-middle me-1">rate_review</span>
+                                Donner un avis
+                            </a>
+                        {% else %}
+                            <button class="btn btn-danger rounded-pill px-4 shadow-sm" style="pointer-events: none;">
+                                <span class="material-symbols-outlined align-middle me-1">rate_review</span>
+                                Vous devez être inscrit à l'événement pour donner un avis
+                            </button>
+                        {% endif %}
+                    {% else %}
+                        <a href="{{ path('app_login') }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
+                            <span class="material-symbols-outlined align-middle me-1">rate_review</span>
+                            Connectez-vous pour donner un avis
+                        </a>
+                    {% endif %}
                 </div>
             </div>
-
             <div class="col-lg-4 mb-5 mb-lg-0">
                 <div class="event-details ps-lg-4">
                     <p class="mb-2">Type : {{ event.typeEvent.value }}</p>
                     <p class="mb-2">Lieu : {{ event.city }}</p>
                     <p class="mb-2">Date : {{ event.dateEvent|date('d/m/Y') }}</p>
+                    <p class="mb-2">Participants : {{ event.registrations|length }}{% if event.maxNPeople is not null %}/{{ event.maxNPeople }}{% endif %}</p>
                 </div>
             </div>
         </div>
-
         <div class="text-center mt-5">
-            <a href="#" class="btn-register">S'inscrire</a>
+            {% if app.user %}
+                {% if isRegistered %}
+                    <a href="{{ path('app_event_unregister', {id: event.id}) }}" class="btn btn-warning btn-lg">Se désinscrire</a>
+                {% elseif event.maxNPeople is not null and event.registrations|length >= event.maxNPeople %}
+                    <button class="btn btn-secondary btn-lg" disabled>Événement complet</button>
+                {% else %}
+                    <a href="{{ path('app_event_register', {id: event.id}) }}" class="btn btn-primary btn-lg">S'inscrire</a>
+                {% endif %}
+            {% else %}
+                <a href="{{ path('app_login') }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
+                    <span class="material-symbols-outlined align-middle me-1">rate_review</span>
+                    Connectez-vous pour vous inscrire
+                </a>
+            {% endif %}
         </div>
 
         <div class="container mt-5 pt-5 border-top">

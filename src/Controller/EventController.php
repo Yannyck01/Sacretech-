@@ -3,8 +3,10 @@
 namespace App\Controller;
 
 use App\Entity\Event;
-use App\Repository\EventRepository;
-use App\Repository\RegistrationRepository; // AJOUT
+use App\Entity\Registration;
+use App\Repository\EventRepository; // AJOUT
+use App\Repository\RegistrationRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
@@ -43,5 +45,78 @@ final class EventController extends AbstractController
             'event' => $event,
             'isRegistered' => $isRegistered, // On envoie l'info au Twig
         ]);
+    }
+
+    #[Route('/event/{id}/register', name: 'app_event_register', requirements: ['id' => '\d+'])]
+    public function register(Event $event, RegistrationRepository $regRepo, EntityManagerInterface $em): Response
+    {
+        $user = $this->getUser();
+
+        // Vérifier si l'utilisateur est connecté
+        if (!$user) {
+            $this->addFlash('error', 'Vous devez être connecté pour vous inscrire.');
+
+            return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+        }
+
+        // Vérifier s'il s'agit bien d'un Member ou Organiser
+        if (!$user instanceof \App\Entity\Member) {
+            throw $this->createAccessDeniedException('Utilisateur invalide.');
+        }
+
+        // Vérifier si membre déjà inscrit
+        $existing = $regRepo->findOneBy([
+            'event' => $event,
+            'member' => $user,
+        ]);
+
+        if ($existing) {
+            $this->addFlash('warning', 'Vous êtes déjà inscrit à cet événement.');
+
+            return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+        }
+
+        // Vérifier si l'événement est complet
+        if (null !== $event->getMaxNPeople() && count($event->getRegistrations()) >= $event->getMaxNPeople()) {
+            $this->addFlash('error', 'L’événement est complet.');
+
+            return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+        }
+
+        // Création inscription
+        $registration = new Registration();
+        $registration->setEvent($event);
+        $registration->setMember($user);
+        $em->persist($registration);
+        $em->flush();
+        $this->addFlash('success', 'Inscription réussie !');
+
+        return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+    }
+
+    #[Route('/event/{id}/unregister', name: 'app_event_unregister', requirements: ['id' => '\d+'])]
+    public function unregister(Event $event, RegistrationRepository $regRepo, EntityManagerInterface $em): Response
+    {
+        $user = $this->getUser();
+
+        // Vérifie que l'utilisateur est connecté et valide
+        if (!$user instanceof \App\Entity\Member) {
+            return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+        }
+
+        // Cherche si une inscription existe déjà
+        $registration = $regRepo->findOneBy([
+            'event' => $event,
+            'member' => $user,
+        ]);
+
+        // Si oui, supprime l'inscription
+        if ($registration) {
+            $em->remove($registration);
+            $em->flush();
+            $this->addFlash('success', 'Vous vous êtes désinscrit.');
+        }
+
+        return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
     }
 }
