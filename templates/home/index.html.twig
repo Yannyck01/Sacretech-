@@ -28,8 +28,8 @@
         </p>
         <p>
             Pour en savoir plus, veuillez accéder aux pages
-            <a href="{{ path('app_event') }}" class="link-event">meetups</a> ou
-            <a href="{{ path('app_event') }}" class="link-event">apéros</a>
+            <a href="{{ path('app_event', {search: 'meetup'}) }}" class="link-event">meetups</a> ou
+            <a href="{{ path('app_event', {search: 'apero'}) }}" class="link-event">apéros</a>
         </p>
     </section>
 {% endblock %}
