@@ -30,7 +30,10 @@
                             </button>
                         {% endif %}
                     {% else %}
-                        <p>Connectez-vous pour donner un avis.</p>
+                        <a href="{{ path('app_login') }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
+                            <span class="material-symbols-outlined align-middle me-1">rate_review</span>
+                            Connectez-vous pour donner un avis
+                        </a>
                     {% endif %}
                 </div>
             </div>
