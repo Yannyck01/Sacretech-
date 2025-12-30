@@ -24,7 +24,10 @@
                                 Donner un avis
                             </a>
                         {% else %}
-                            <p>Vous devez être inscrit à l'événement pour donner un avis.</p>
+                            <button class="btn btn-danger rounded-pill px-4 shadow-sm" style="pointer-events: none;">
+                                <span class="material-symbols-outlined align-middle me-1">rate_review</span>
+                                Vous devez être inscrit à l'événement pour donner un avis
+                            </button>
                         {% endif %}
                     {% else %}
                         <p>Connectez-vous pour donner un avis.</p>
