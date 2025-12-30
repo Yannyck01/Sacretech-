@@ -13,11 +13,13 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class MemberController extends AbstractController
 {
     # Liste des membres
     #[Route('/member', name: 'app_member_index')]
+    #[isGranted('ROLE_ORGANISER')]
     public function index(MemberRepository $memberRepository): Response
     {
         return $this->render('member/index.html.twig', [
@@ -27,6 +29,7 @@ final class MemberController extends AbstractController
 
     # Création d'un nouveau membre
     #[Route('/member/new', name: 'app_member_new')]
+    #[isGranted('ROLE_ORGANISER')]
     public function new(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {
         $member = new Member();
@@ -62,7 +65,7 @@ final class MemberController extends AbstractController
     #[Route('/member/{id}', name: 'app_member_show')]
     public function show(Member $member): Response
     {
-        return $this->render('member/show.html.twig', 
+        return $this->render('member/show.html.twig',
         [
             'member' => $member,
         ]);
@@ -111,7 +114,7 @@ final class MemberController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $deleteButton = $form->get('delete');
-            
+
             if ($form->getClickedButton() === $deleteButton) {
                 $entityManager->remove($member);
                 $entityManager->flush();

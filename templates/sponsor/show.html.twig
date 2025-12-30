@@ -10,14 +10,13 @@
 
         <div class="row mb-5">
             <div class="col-md-12 d-flex justify-content-end align-items-center">
-
                 {% if is_granted('ROLE_ADMIN') %}
                     <a href="{{ path('app_sponsor_edit', {id: sponsor.id}) }}" class="btn btn-edit me-2">
                         <i class="fas fa-edit me-2"></i> Modifier
                     </a>
 
                     <a href="{{ path('app_sponsor_delete', {id: sponsor.id}) }}" class="btn btn-edit me-2">
-                        <i class="fas fa-edit me-2"></i> Supprimer
+                        <i class="fas fa-trash me-2"></i> Supprimer
                     </a>
                 {% endif %}
 
@@ -78,11 +77,7 @@
 
                         <dt class="col-sm-4 text-secondary">Téléphone :</dt>
                         <dd class="col-sm-8">
-                            {% if sponsor.contactNumber %}
-                                {{ sponsor.contactNumber }}
-                            {% else %}
-                                <span class="text-muted">Non renseigné</span>
-                            {% endif %}
+                            {{ sponsor.contactNumber ?? 'Non renseigné' }}
                         </dd>
 
                         <dt class="col-sm-4 text-secondary">Site web :</dt>
@@ -112,34 +107,51 @@
             </div>
         </div>
 
-
-        {% if sponsor.events is defined and sponsor.events|length > 0 %}
+        {% if sponsor.events|length > 0 %}
             <div class="row mt-5 pt-5 border-top">
-                <div class="col-12">
+                <div class="col-12 px-4 px-md-5">
                     <h3 class="section-title text-center mb-5">Événements sponsorisés</h3>
-                    <div class="row justify-content-center">
-                        {% for event in sponsor.events %}
-                            <div class="col-md-4 mb-4">
-                                <div class="card h-100 shadow-theme hover-card border-0">
-                                    <div class="card-body text-center p-4">
-                                        <div class="mb-3 text-primary-red">
-                                        <span class="material-symbols-outlined" style="font-size: 48px;">
-                                            {% set type = event.typeEvent.value is defined ? event.typeEvent.value : event.typeEvent %}
-                                            {% if type == 'Apéro' %}celebration{% else %}event{% endif %}
-                                        </span>
-                                        </div>
-                                        <h5 class="card-title text-dark fw-bold mb-3">{{ event.name }}</h5>
-                                        <p class="card-text text-muted mb-4">
-                                            <i class="fas fa-calendar-alt me-2"></i>
-                                            {{ event.dateEvent|date('d/m/Y') }}
-                                        </p>
-                                        <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-outline-danger btn-sm rounded-pill px-4">
-                                            Voir l'événement
-                                        </a>
+
+                    <div id="sponsorEventsCarousel" class="carousel slide" data-bs-ride="false">
+                        <div class="carousel-inner">
+                            {% for group in sponsor.events|batch(3) %}
+                                <div class="carousel-item {{ loop.first ? 'active' : '' }}">
+                                    <div class="row g-2 g-md-3">
+                                        {% for event in group %}
+                                            <div class="col-4">
+                                                <div class="card h-100 shadow-sm border-0">
+                                                    <div class="card-body text-center p-2 p-md-4 d-flex flex-column">
+                                                        <div class="mb-2 text-danger">
+                                                            <span class="material-symbols-outlined icon-responsive">
+                                                                {% set type = event.typeEvent.value ?? event.typeEvent %}
+                                                                {{ type == 'Apéro' ? 'celebration' : 'event' }}
+                                                            </span>
+                                                        </div>
+                                                        <h6 class="fw-bold mb-1">{{ event.name }}</h6>
+                                                        <p class="text-muted small mb-2 d-none d-md-block">
+                                                            {{ event.dateEvent|date('d/m/Y') }}
+                                                        </p>
+                                                        <div class="mt-auto">
+                                                            <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-outline-danger btn-xs-custom rounded-pill w-100">
+                                                                <span class="d-none d-md-inline">Détails</span>
+                                                                <span class="d-md-none">Voir</span>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        {% endfor %}
                                     </div>
                                 </div>
-                            </div>
-                        {% endfor %}
+                            {% endfor %}
+                        </div>
+
+                        <button class="carousel-control-prev custom-nav-always" type="button" data-bs-target="#sponsorEventsCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        </button>
+                        <button class="carousel-control-next custom-nav-always" type="button" data-bs-target="#sponsorEventsCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        </button>
                     </div>
                 </div>
             </div>

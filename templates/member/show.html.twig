@@ -24,7 +24,13 @@
                 <p class="mb-2">Ville : {{ member.city|default('Pas de ville') }}</p>
                 <p class="mb-2">Code Postal : {{ member.postalCode|default('Pas de code postal') }}</p>
                 <p class="mb-2">Adresse : {{ member.address|default('Pas d\'adresse') }}</p>
-                <p class="mb-2">Rôle : Membre</p>
+                {% if is_granted('ROLE_ORGANISER') %}
+                    <p class="mb-2">Rôle : Organisateur</p>
+                {% elseif is_granted('ROLE_ADMIN') %}
+                    <p class="mb-2">Rôle : Admin</p>
+                {% else %}
+                    <p class="mb-2">Rôle : Membre</p>
+                {% endif %}
             </div>
         </div>
         <div class="text-center mb-5">

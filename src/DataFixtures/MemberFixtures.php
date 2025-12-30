@@ -28,6 +28,14 @@ class MemberFixtures extends Fixture
             'roles' => ['ROLE_USER'],
         ]);
 
+        MemberFactory::createOne([
+            'firstName' => 'Ceasar',
+            'lastName' => 'King',
+            'email' => 'organiser@example.com',
+            'profilePicture' => file_exists($assetsDir . '/img/member/dark_vadore.webp') ? file_get_contents($assetsDir . '/img/member/ceasar.jpg') : null,
+            'roles' => ['ROLE_ORGANISER'],
+        ]);
+
         MemberFactory::createMany(50);
     }
 }
