@@ -29,12 +29,24 @@
                     <p class="mb-2">Type : {{ event.typeEvent.value }}</p>
                     <p class="mb-2">Lieu : {{ event.city }}</p>
                     <p class="mb-2">Date : {{ event.dateEvent|date('d/m/Y') }}</p>
+                    <p class="mb-2">Participants : {{ event.registrations|length }}{% if event.maxNPeople is not null %}/{{ event.maxNPeople }}{% endif %}</p>
                 </div>
             </div>
         </div>
 
         <div class="text-center mt-5">
-            <a href="#" class="btn-register">S'inscrire</a>
+            {% if app.user %}
+                {% if isRegistered %}
+                    <a href="{{ path('app_event_unregister', {id: event.id}) }}" class="btn btn-warning btn-lg">Se désinscrire</a>
+                {% elseif event.maxNPeople is not null and event.registrations|length >= event.maxNPeople %}
+                    <button class="btn btn-secondary btn-lg" disabled>Événement complet</button>
+                {% else %}
+                    <a href="{{ path('app_event_register', {id: event.id}) }}" class="btn btn-primary btn-lg">S'inscrire</a>
+                {% endif %}
+            {% else %}
+                <p>Connectez-vous pour vous inscrire.</p>
+            {% endif %}
+
         </div>
 
         <div class="container mt-5 pt-5 border-top">
