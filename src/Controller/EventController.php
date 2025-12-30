@@ -55,6 +55,7 @@ final class EventController extends AbstractController
         // Vérifier si l'utilisateur est connecté
         if (!$user) {
             $this->addFlash('error', 'Vous devez être connecté pour vous inscrire.');
+
             return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
         }
 
@@ -71,6 +72,7 @@ final class EventController extends AbstractController
 
         if ($existing) {
             $this->addFlash('warning', 'Vous êtes déjà inscrit à cet événement.');
+
             return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
         }
 
@@ -85,4 +87,29 @@ final class EventController extends AbstractController
         return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
     }
 
+    #[Route('/event/{id}/unregister', name: 'app_event_unregister', requirements: ['id' => '\d+'])]
+    public function unregister(Event $event, RegistrationRepository $regRepo, EntityManagerInterface $em): Response
+    {
+        $user = $this->getUser();
+
+        // Vérifie que l'utilisateur est connecté et valide
+        if (!$user instanceof \App\Entity\Member) {
+            return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+        }
+
+        // Cherche si une inscription existe déjà
+        $registration = $regRepo->findOneBy([
+            'event' => $event,
+            'member' => $user,
+        ]);
+
+        // Si oui, supprime l'inscription
+        if ($registration) {
+            $em->remove($registration);
+            $em->flush();
+            $this->addFlash('success', 'Vous vous êtes désinscrit.');
+        }
+
+        return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+    }
 }
