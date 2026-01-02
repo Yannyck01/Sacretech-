@@ -123,6 +123,9 @@ final class EventController extends AbstractController
         requirements: ['id' => '\d+'])]
     public function update(Event $event): Response
     {
-
+        return $this->render(
+            'contact/update.html.twig',
+            ['event' => $event]
+        );
     }
 }
