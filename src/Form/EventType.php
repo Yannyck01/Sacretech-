@@ -9,6 +9,7 @@ use App\Enum\TypeEvent;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
+use Symfony\Component\Form\Extension\Core\Type\EnumType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\TimeType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -22,8 +23,8 @@ class EventType extends AbstractType
             ->add('name', TextType::class, [
                 'label' => 'Nom',
             ])
-            ->add('typeEvent', EntityType::class, [
-                'class', TypeEvent::class,
+            ->add('typeEvent', EnumType::class, [
+                'class' => TypeEvent::class,
                 'choice_label' => 'name',
                 'label' => 'Type',
             ])
