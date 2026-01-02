@@ -1,0 +1,12 @@
+
+<div class="container mt-4">
+    <h1>Édition de l'événement <em class="text-secondary">{{ event.name }}</em></h1>
+    <div class="card p-4 shadow-sm">
+        {{  form_start(form) }}
+            {{ form_rest(form) }}
+            <div class="mt-4">
+                <button type="submit" class="btn btn-outline-success w-100">Modifier</button>
+            </div>
+            {{ form_end(form) }}
+    </div>
+</div>
