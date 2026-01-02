@@ -1,9 +1,55 @@
-
 <div class="container mt-4">
     <h1>Édition de l'événement <em class="text-secondary">{{ event.name }}</em></h1>
-    <div class="card p-4 shadow-sm">
+    <div class="card p-4 shadow-sm mt-3">
         {{  form_start(form) }}
-            {{ form_rest(form) }}
+            {{ form_row(form.name, {
+                'label' : 'Nom'
+            }) }}
+
+            {{ form_row(form.typeEvent, {
+                'label' : 'Type'
+            }) }}
+
+            {{ form_row(form.address, {
+                'label' : 'Adresse'
+            }) }}
+
+            {{ form_row(form.postalCode, {
+                'label' : 'Code Postal'
+            }) }}
+
+            {{ form_row(form.city, {
+                'label' : 'Ville'
+            }) }}
+
+            {{ form_row(form.date, {
+                'label' : 'Date'
+            }) }}
+
+            {{ form_row(form.startTime, {
+                'label' : 'Heure de début'
+            }) }}
+
+            {{ form_row(form.endTime, {
+                'label' : 'Heure de fin'
+            }) }}
+
+            {{ form_row(form.maxNPeople, {
+                'label' : 'Nombre de personnes maximum'
+            }) }}
+
+            {{ form_row(form.description, {
+                'label' : 'Description'
+            }) }}
+
+            {{ form_row(form.organiser, {
+                'label' : 'Organisateur'
+            }) }}
+
+            {{ form_row(form.sponsor, {
+                'label' : 'Sponsor(s)'
+            }) }}
+
             <div class="mt-4">
                 <button type="submit" class="btn btn-outline-success w-100">Modifier</button>
             </div>
