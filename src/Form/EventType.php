@@ -11,6 +11,7 @@ use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\TimeType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -23,20 +24,25 @@ class EventType extends AbstractType
         $builder
             ->add('name', TextType::class, [
                 'label' => 'Nom',
+                'empty_data' => '',
             ])
             ->add('typeEvent', EnumType::class, [
                 'class' => TypeEvent::class,
                 'choice_label' => 'name',
                 'label' => 'Type',
+                'empty_data' => '',
             ])
             ->add('address', TextType::class, [
                 'label' => 'Adresse',
+                'empty_data' => '',
             ])
             ->add('postalCode', TextType::class, [
                 'label' => 'Code postal',
+                'empty_data' => '',
             ])
             ->add('city', TextType::class, [
                 'label' => 'Ville',
+                'empty_data' => '',
             ])
             ->add('dateEvent', DateType::class, [
                 'label' => 'Date',
@@ -48,7 +54,7 @@ class EventType extends AbstractType
                 'label' => 'Heure de fin',
                 'required' => false,
             ])
-            ->add('maxNPeople', TextType::class, [
+            ->add('maxNPeople', IntegerType::class, [
                 'label' => 'Nombre de personnes maximum',
             ])
             ->add('description', TextType::class, [

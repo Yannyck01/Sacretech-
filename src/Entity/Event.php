@@ -8,6 +8,9 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: EventRepository::class)]
 class Event
@@ -18,18 +21,32 @@ class Event
     private ?int $id = null;
 
     #[ORM\Column(length: 128)]
+    #[Assert\NotBlank(message: 'Le nom est obligatoire')]
+    #[Assert\Length(max: 128)]
     private ?string $name = null;
 
     #[ORM\Column(enumType: TypeEvent::class)]
+    #[Assert\NotNull(message: 'Le type est obligatoire')]
     private ?TypeEvent $typeEvent = null;
 
     #[ORM\Column(length: 128)]
+    #[Assert\NotBlank(message: "L'adresse est obligatoire")]
+    #[Assert\Length(max: 128)]
+
     private ?string $address = null;
 
     #[ORM\Column(length: 5)]
+    #[Assert\NotBlank]
+    #[Assert\Regex(
+        pattern: '/^[0-9]{5}$/',
+        message: 'Le code postal doit contenir 5 chiffres (ex: 51100)'
+    )]
     private ?string $postalCode = null;
 
     #[ORM\Column(length: 64)]
+    #[Assert\NotBlank(message: "La ville est obligatoire")]
+    #[Assert\Length(max: 64)]
+
     private ?string $city = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
@@ -42,6 +59,9 @@ class Event
     private ?\DateTime $endTime = null;
 
     #[ORM\Column(name: 'max_npeople')]
+    #[ORM\Column]
+    #[Assert\NotBlank]
+    #[Assert\Positive(message: 'Le nombre doit être supérieur à 0')]
     private ?int $maxNPeople = null;
 
     #[ORM\Column(length: 1024, nullable: true)]
@@ -185,7 +205,6 @@ class Event
     {
         $this->registrations = new ArrayCollection();
         $this->sponsors = new ArrayCollection();
-        $this->maxNPeople = 100;
     }
 
     public function getOrganiser(): ?Organiser
