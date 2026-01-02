@@ -6,6 +6,7 @@ use App\Entity\Event;
 use App\Entity\Organiser;
 use App\Entity\Sponsor;
 use App\Enum\TypeEvent;
+use Doctrine\ORM\EntityRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
@@ -56,14 +57,22 @@ class EventType extends AbstractType
             ])
             ->add('organiser', EntityType::class, [
                 'class' => Organiser::class,
-                'choice_label' => 'name',
+                'choice_label' => 'lastName',
                 'required' => false,
+                'query_builder' => function (EntityRepository $entityRepository) {
+                    return $entityRepository->createQueryBuilder('c')
+                        ->orderBy('c.lastName', 'ASC');
+                },
             ])
             ->add('sponsors', EntityType::class, [
                 'class' => Sponsor::class,
                 'choice_label' => 'name',
                 'multiple' => true,
                 'required' => false,
+                'query_builder' => function (EntityRepository $entityRepository) {
+                    return $entityRepository->createQueryBuilder('c')
+                        ->orderBy('c.name', 'ASC');
+                },
             ])
         ;
     }
