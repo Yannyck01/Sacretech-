@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Event;
 use App\Entity\Registration;
+use App\Form\EventType;
 use App\Repository\EventRepository; // AJOUT
 use App\Repository\RegistrationRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -123,9 +124,14 @@ final class EventController extends AbstractController
         requirements: ['id' => '\d+'])]
     public function update(Event $event): Response
     {
+        $form = $this->createForm(EventType::class, $event);
+
         return $this->render(
-            'contact/update.html.twig',
-            ['event' => $event]
+            'event/update.html.twig',
+            [
+                'event' => $event,
+                'form' => $form,
+            ]
         );
     }
 }
