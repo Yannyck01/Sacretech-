@@ -63,6 +63,7 @@ class EventType extends AbstractType
             ])
             ->add('organiser', EntityType::class, [
                 'class' => Organiser::class,
+                'label' => 'Organisateur',
                 'choice_label' => 'lastName',
                 'required' => false,
                 'query_builder' => function (EntityRepository $entityRepository) {
@@ -73,6 +74,7 @@ class EventType extends AbstractType
             ->add('sponsors', EntityType::class, [
                 'class' => Sponsor::class,
                 'choice_label' => 'name',
+                'label' => 'Sponsor(s)',
                 'multiple' => true,
                 'required' => false,
                 'query_builder' => function (EntityRepository $entityRepository) {
