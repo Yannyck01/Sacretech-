@@ -1,5 +1,4 @@
 <div class="container mt-4">
-    <h1>Édition de l'événement <em class="text-secondary">{{ event.name }}</em></h1>
     <div class="card p-4 shadow-sm mt-3">
         {{  form_start(form) }}
             {{ form_row(form.name, {
@@ -22,7 +21,7 @@
                 'label' : 'Ville'
             }) }}
 
-            {{ form_row(form.date, {
+            {{ form_row(form.dateEvent, {
                 'label' : 'Date'
             }) }}
 
@@ -46,7 +45,7 @@
                 'label' : 'Organisateur'
             }) }}
 
-            {{ form_row(form.sponsor, {
+            {{ form_row(form.sponsors, {
                 'label' : 'Sponsor(s)'
             }) }}
 
