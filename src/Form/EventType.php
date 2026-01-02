@@ -5,8 +5,12 @@ namespace App\Form;
 use App\Entity\Event;
 use App\Entity\Organiser;
 use App\Entity\Sponsor;
+use App\Enum\TypeEvent;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\TimeType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -15,24 +19,50 @@ class EventType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('name')
-            ->add('typeEvent')
-            ->add('address')
-            ->add('postalCode')
-            ->add('city')
-            ->add('dateEvent')
-            ->add('startTime')
-            ->add('endTime')
-            ->add('maxNPeople')
-            ->add('description')
+            ->add('name', TextType::class, [
+                'label' => 'Nom',
+            ])
+            ->add('typeEvent', EntityType::class, [
+                'class', TypeEvent::class,
+                'choice_label' => 'name',
+                'label' => 'Type',
+            ])
+            ->add('address', TextType::class, [
+                'label' => 'Adresse',
+            ])
+            ->add('postalCode', TextType::class, [
+                'label' => 'Code postal',
+            ])
+            ->add('city', TextType::class, [
+                'label' => 'Ville',
+            ])
+            ->add('dateEvent', DateType::class, [
+                'label' => 'Date',
+            ])
+            ->add('startTime', TimeType::class, [
+                'label' => 'Heure de début',
+            ])
+            ->add('endTime', TimeType::class, [
+                'label' => 'Heure de fin',
+                'required' => false,
+            ])
+            ->add('maxNPeople', TextType::class, [
+                'label' => 'Nombre de personnes maximum',
+            ])
+            ->add('description', TextType::class, [
+                'label' => 'Description',
+                'required' => false,
+            ])
             ->add('organiser', EntityType::class, [
                 'class' => Organiser::class,
-                'choice_label' => 'id',
+                'choice_label' => 'name',
+                'required' => false,
             ])
             ->add('sponsors', EntityType::class, [
                 'class' => Sponsor::class,
-                'choice_label' => 'id',
+                'choice_label' => 'name',
                 'multiple' => true,
+                'required' => false,
             ])
         ;
     }
