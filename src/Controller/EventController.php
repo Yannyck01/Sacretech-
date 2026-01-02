@@ -118,4 +118,11 @@ final class EventController extends AbstractController
 
         return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
     }
+
+    #[Route('/event/{id}/update',
+        requirements: ['id' => '\d+'])]
+    public function update(Event $event): Response
+    {
+
+    }
 }
