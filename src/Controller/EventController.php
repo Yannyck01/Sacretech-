@@ -123,10 +123,7 @@ final class EventController extends AbstractController
         return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
     }
 
-    /**
-     * @throws OptimisticLockException
-     * @throws ORMException
-     */
+
     #[Route('/event/{id}/update',
         requirements: ['id' => '\d+'])]
     public function update(
@@ -134,6 +131,31 @@ final class EventController extends AbstractController
         Request $request,
         EntityManagerInterface $em,
     ): Response {
+        $form = $this->createForm(EventType::class, $event);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+
+            return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+        }
+
+        return $this->render(
+            'event/update.html.twig',
+            [
+                'event' => $event,
+                'form' => $form,
+            ]
+        );
+    }
+
+
+    #[Route('/event/create',
+        requirements: ['id' => '\d+'])]
+    public function create(
+        Request $request,
+        EntityManagerInterface $em,
+    ): Response {
+        $event = new Event();
         $form = $this->createForm(EventType::class, $event);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
