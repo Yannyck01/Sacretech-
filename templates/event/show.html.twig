@@ -50,8 +50,6 @@
             {% if app.user %}
                 {% if isRegistered %}
                     <a href="{{ path('app_event_unregister', {id: event.id}) }}" class="btn btn-warning btn-lg">Se désinscrire</a>
-                {% elseif event.maxNPeople is not null and event.registrations|length >= event.maxNPeople %}
-                    <button class="btn btn-secondary btn-lg" disabled>Événement complet</button>
                 {% else %}
                     <a href="{{ path('app_event_register', {id: event.id}) }}" class="btn btn-primary btn-lg">S'inscrire</a>
                 {% endif %}
@@ -60,6 +58,11 @@
                     <span class="material-symbols-outlined align-middle me-1">rate_review</span>
                     Connectez-vous pour vous inscrire
                 </a>
+            {% endif %}
+
+            {# Message si l'événement est complet et que l'utilisateur a cliqué sur S'inscrire #}
+            {% if isFullAttempt %}
+                <p class="text-danger mt-3">L’événement est complet.</p>
             {% endif %}
         </div>
 

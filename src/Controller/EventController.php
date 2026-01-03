@@ -41,9 +41,13 @@ final class EventController extends AbstractController
             }
         }
 
+        $isFullAttempt = (bool) $this->container->get('request_stack')->getCurrentRequest()->query->get('full', false);
+
+
         return $this->render('event/show.html.twig', [
             'event' => $event,
             'isRegistered' => $isRegistered, // On envoie l'info au Twig
+            'isFullAttempt' => $isFullAttempt,
         ]);
     }
 
@@ -54,8 +58,6 @@ final class EventController extends AbstractController
 
         // Vérifier si l'utilisateur est connecté
         if (!$user) {
-            $this->addFlash('error', 'Vous devez être connecté pour vous inscrire.');
-
             return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
         }
 
@@ -71,16 +73,15 @@ final class EventController extends AbstractController
         ]);
 
         if ($existing) {
-            $this->addFlash('warning', 'Vous êtes déjà inscrit à cet événement.');
-
             return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
         }
 
         // Vérifier si l'événement est complet
         if (null !== $event->getMaxNPeople() && count($event->getRegistrations()) >= $event->getMaxNPeople()) {
-            $this->addFlash('error', 'L’événement est complet.');
-
-            return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+            return $this->redirectToRoute('app_event_show', [
+                'id' => $event->getId(),
+                'full' => true,
+            ]);
         }
 
         // Création inscription
@@ -89,7 +90,6 @@ final class EventController extends AbstractController
         $registration->setMember($user);
         $em->persist($registration);
         $em->flush();
-        $this->addFlash('success', 'Inscription réussie !');
 
         return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
     }
@@ -114,7 +114,6 @@ final class EventController extends AbstractController
         if ($registration) {
             $em->remove($registration);
             $em->flush();
-            $this->addFlash('success', 'Vous vous êtes désinscrit.');
         }
 
         return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);

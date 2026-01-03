@@ -41,7 +41,7 @@ class Event
     #[ORM\Column(type: Types::TIME_MUTABLE, nullable: true)]
     private ?\DateTime $endTime = null;
 
-    #[ORM\Column]
+    #[ORM\Column(name: 'max_npeople')]
     private ?int $maxNPeople = null;
 
     #[ORM\Column(length: 1024, nullable: true)]
@@ -185,6 +185,7 @@ class Event
     {
         $this->registrations = new ArrayCollection();
         $this->sponsors = new ArrayCollection();
+        $this->maxNPeople = 100;
     }
 
     public function getOrganiser(): ?Organiser
