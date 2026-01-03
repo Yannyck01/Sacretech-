@@ -172,4 +172,15 @@ final class EventController extends AbstractController
             ]
         );
     }
+
+    #[Route('/event/{id}/delete',
+        requirements: ['id' => '\d+'])]
+    public function delete(
+        Request $request,
+        EntityManagerInterface $em,
+        Event $event,
+    ): Response
+    {
+
+    }
 }
