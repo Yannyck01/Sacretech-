@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Création d'un événement{% endblock %}
+
+{% block main %}
+    <h1>Création d'un événement</h1>
+    {{ include('event/_form.html.twig', {
+        'submit_label' : 'Ajouter',
+        'form' : form,
+    }, with_context = false) }}
+{% endblock %}
