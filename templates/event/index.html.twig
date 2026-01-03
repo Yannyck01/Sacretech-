@@ -8,13 +8,20 @@
 {% endblock %}
 
 {% block main %}
-    <h1>{{ block('title') }}</h1>
+    <div class="me-2 d-flex gap-2">
+        <h1>{{ block('title') }}</h1>
+        <a href="{{ path('app_event_create') }}"
+           class="text-dark ms-auto"
+           aria-label="Ajouter un événement">
+            <span class="material-symbols-outlined align-middle">add</span>
+        </a>
+    </div>
     <ul class="list-group shadow-sm">
         {% for event in events %}
             <li class="list-group-item d-flex align-items-center">
                 <div class="me-2 d-flex gap-2">
                     <a href="{{ path('app_event_update', {id: event.id}) }}"
-                       class="text-dark text-decoration-none"
+                       class="text-dark"
                        aria-label="Modifier {{ event.name }}">
                         <span class="material-symbols-outlined align-middle">edit</span>
                     </a>
