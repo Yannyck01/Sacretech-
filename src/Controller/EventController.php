@@ -8,8 +8,6 @@ use App\Form\EventType;
 use App\Repository\EventRepository; // AJOUT
 use App\Repository\RegistrationRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Exception\ORMException;
-use Doctrine\ORM\OptimisticLockException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
@@ -47,7 +45,6 @@ final class EventController extends AbstractController
         }
 
         $isFullAttempt = (bool) $this->container->get('request_stack')->getCurrentRequest()->query->get('full', false);
-
 
         return $this->render('event/show.html.twig', [
             'event' => $event,
@@ -124,7 +121,6 @@ final class EventController extends AbstractController
         return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
     }
 
-
     #[Route('/event/{id}/update',
         requirements: ['id' => '\d+'])]
     public function update(
@@ -148,7 +144,6 @@ final class EventController extends AbstractController
             ]
         );
     }
-
 
     #[Route('/event/create')]
     public function create(
@@ -180,8 +175,29 @@ final class EventController extends AbstractController
         Request $request,
         EntityManagerInterface $em,
         Event $event,
-    ): Response
-    {
+    ): Response {
+        $form = $this->createFormBuilder()
+            ->add('delete', SubmitType::class)
+            ->add('cancel', SubmitType::class)
+            ->getForm();
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($form->get('delete')->isClicked()) {
+                $em->remove($event);
+                $em->flush();
 
+                return $this->redirectToRoute('app_contact_index');
+            }
+
+            return $this->redirectToRoute('app_contact_show', [
+                'id' => $event->getId(),
+            ]);
+        }
+
+        return $this->render(
+            'event/delete.html.twig', [
+                'event' => $event,
+                'form' => $form]
+        );
     }
 }
