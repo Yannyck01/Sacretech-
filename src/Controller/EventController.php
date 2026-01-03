@@ -149,8 +149,7 @@ final class EventController extends AbstractController
     }
 
 
-    #[Route('/event/create',
-        requirements: ['id' => '\d+'])]
+    #[Route('/event/create')]
     public function create(
         Request $request,
         EntityManagerInterface $em,
@@ -159,13 +158,14 @@ final class EventController extends AbstractController
         $form = $this->createForm(EventType::class, $event);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($event);
             $em->flush();
 
             return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
         }
 
         return $this->render(
-            'event/update.html.twig',
+            'event/create.html.twig',
             [
                 'event' => $event,
                 'form' => $form,
