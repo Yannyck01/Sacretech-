@@ -25,6 +25,11 @@
                        aria-label="Modifier {{ event.name }}">
                         <span class="material-symbols-outlined align-middle">edit</span>
                     </a>
+                    <a href="{{ path('app_event_delete', {id: event.id}) }}"
+                       class="text-danger"
+                       aria-label="Supprimer {{ event.name }}">
+                        <span class="material-symbols-outlined align-middle">delete</span>
+                    </a>
                 </div>
                     <a href="{{ path('app_event_show', {id: event.id}) }}"
                    class="text-decoration-none fw-bold text-darkd-flex align-items-center">
