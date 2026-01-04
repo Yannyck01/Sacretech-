@@ -44,31 +44,182 @@
                 <span class="material-symbols-outlined" style="vertical-align: middle;">delete</span> Supprimer le profil
             </a>
         </div>
-        <h2 class="section-title-lines">EVÈNEMENTS PASSÉS</h2>
+        <div class="card shadow-sm border-0 rounded-3 mt-4">
+            <div class="card-header bg-white py-3 border-bottom">
+                <h5 class="mb-0 fw-bold text-danger">
+                    <span class="material-symbols-outlined align-middle me-2">event_upcoming</span>
+                    Événements à venir
+                </h5>
+            </div>
+            <div class="card-body p-0">
+                {# Desktop View #}
+                <div class="table-responsive d-none d-md-block">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light text-secondary">
+                        <tr>
+                            <th scope="col" class="ps-4 py-3">#</th>
+                            <th scope="col" class="py-3">Événement</th>
+                            <th scope="col" class="py-3">Type</th>
+                            <th scope="col" class="py-3">Date</th>
+                            <th scope="col" class="text-end pe-4 py-3">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for registration in upcomingRegistrations %}
+                            <tr>
+                                <td class="ps-4 fw-bold text-muted">{{ loop.index }}</td>
+                                <td class="fw-medium text-dark">{{ registration.event.name }}</td>
+                                <td>
+                                    <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 rounded-pill px-3">
+                                        {{ registration.event.typeEvent.value }}
+                                    </span>
+                                </td>
+                                <td class="text-secondary">
+                                    <span class="material-symbols-outlined fs-6 align-middle me-1">calendar_today</span>
+                                    {{ registration.event.dateEvent|date('d/m/Y') }}
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a href="{{ path('app_event_show', {'id': registration.event.id}) }}" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1 transition-hover">
+                                        <span class="material-symbols-outlined fs-6">visibility</span>
+                                        Voir
+                                    </a>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <div class="d-flex flex-column align-items-center">
+                                        <span class="material-symbols-outlined fs-1 mb-2 opacity-50">event_busy</span>
+                                        <p class="mb-0">Aucun événement à venir.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
 
-        <div class="table-responsive">
-            <table class="table-custom">
-                <thead>
-                <tr>
-                    <th>n</th>
-                    <th>Type</th>
-                    <th>Date</th>
-                    <th>Intervenants</th>
-                    <th>Détails</th>
-                </tr>
-                </thead>
-                <tbody>
-                {% for registration in member.registrations %}
-                    <tr>
-                        <td>{{ loop.index }}</td>
-                        <td>{{ registration.event.typeEvent.value }}</td>
-                        <td>{{ registration.event.dateEvent|date('d/m/Y') }}</td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                {% endfor %}
-                </tbody>
-            </table>
+                {# Mobile View #}
+                <div class="d-md-none">
+                    {% for registration in upcomingRegistrations %}
+                        <div class="p-3 border-bottom">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-1">{{ registration.event.name }}</h6>
+                                    <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 rounded-pill">
+                                        {{ registration.event.typeEvent.value }}
+                                    </span>
+                                </div>
+                                <span class="text-muted small">#{{ loop.index }}</span>
+                            </div>
+                            <div class="d-flex align-items-center text-secondary mb-3">
+                                <span class="material-symbols-outlined fs-6 me-2">calendar_today</span>
+                                {{ registration.event.dateEvent|date('d/m/Y') }}
+                            </div>
+                            <a href="{{ path('app_event_show', {'id': registration.event.id}) }}" class="btn btn-outline-danger w-100 d-flex justify-content-center align-items-center gap-2">
+                                <span class="material-symbols-outlined fs-6">visibility</span>
+                                Voir les détails
+                            </a>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5 text-muted">
+                            <div class="d-flex flex-column align-items-center">
+                                <span class="material-symbols-outlined fs-1 mb-2 opacity-50">event_busy</span>
+                                <p class="mb-0">Aucun événement à venir.</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 rounded-3 mt-5">
+            <div class="card-header bg-white py-3 border-bottom">
+                <h5 class="mb-0 fw-bold text-secondary">
+                    <span class="material-symbols-outlined align-middle me-2">history</span>
+                    Événements passés ({{ "now"|date("Y") }})
+                </h5>
+            </div>
+            <div class="card-body p-0">
+                {# Desktop View #}
+                <div class="table-responsive d-none d-md-block">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light text-secondary">
+                        <tr>
+                            <th scope="col" class="ps-4 py-3">#</th>
+                            <th scope="col" class="py-3">Événement</th>
+                            <th scope="col" class="py-3">Type</th>
+                            <th scope="col" class="py-3">Date</th>
+                            <th scope="col" class="text-end pe-4 py-3">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for registration in pastRegistrations %}
+                            <tr>
+                                <td class="ps-4 fw-bold text-muted">{{ loop.index }}</td>
+                                <td class="fw-medium text-dark">{{ registration.event.name }}</td>
+                                <td>
+                                    <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25 rounded-pill px-3">
+                                        {{ registration.event.typeEvent.value }}
+                                    </span>
+                                </td>
+                                <td class="text-secondary">
+                                    <span class="material-symbols-outlined fs-6 align-middle me-1">calendar_today</span>
+                                    {{ registration.event.dateEvent|date('d/m/Y') }}
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a href="{{ path('app_event_show', {'id': registration.event.id}) }}" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1 transition-hover">
+                                        <span class="material-symbols-outlined fs-6">visibility</span>
+                                        Voir
+                                    </a>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <div class="d-flex flex-column align-items-center">
+                                        <span class="material-symbols-outlined fs-1 mb-2 opacity-50">history_toggle_off</span>
+                                        <p class="mb-0">Aucun événement passé cette année.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {# Mobile View #}
+                <div class="d-md-none">
+                    {% for registration in pastRegistrations %}
+                        <div class="p-3 border-bottom">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-1">{{ registration.event.name }}</h6>
+                                    <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25 rounded-pill">
+                                        {{ registration.event.typeEvent.value }}
+                                    </span>
+                                </div>
+                                <span class="text-muted small">#{{ loop.index }}</span>
+                            </div>
+                            <div class="d-flex align-items-center text-secondary mb-3">
+                                <span class="material-symbols-outlined fs-6 me-2">calendar_today</span>
+                                {{ registration.event.dateEvent|date('d/m/Y') }}
+                            </div>
+                            <a href="{{ path('app_event_show', {'id': registration.event.id}) }}" class="btn btn-outline-secondary w-100 d-flex justify-content-center align-items-center gap-2">
+                                <span class="material-symbols-outlined fs-6">visibility</span>
+                                Voir les détails
+                            </a>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5 text-muted">
+                            <div class="d-flex flex-column align-items-center">
+                                <span class="material-symbols-outlined fs-1 mb-2 opacity-50">history_toggle_off</span>
+                                <p class="mb-0">Aucun événement passé cette année.</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
         </div>
     </div>
 </div>
