@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Member;
 use App\Form\MemberType;
 use App\Repository\MemberRepository;
+use App\Repository\RegistrationRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -63,11 +64,15 @@ final class MemberController extends AbstractController
 
     # Détails d'un membre
     #[Route('/member/{id}', name: 'app_member_show')]
-    public function show(Member $member): Response
+    public function show(Member $member, RegistrationRepository $registrationRepository): Response
     {
-        return $this->render('member/show.html.twig',
-        [
+        $upcomingRegistrations = $registrationRepository->findUpcomingByMember($member);
+        $pastRegistrations = $registrationRepository->findPastByMemberAndYear($member, (int) date('Y'));
+
+        return $this->render('member/show.html.twig', [
             'member' => $member,
+            'upcomingRegistrations' => $upcomingRegistrations,
+            'pastRegistrations' => $pastRegistrations,
         ]);
     }
 
