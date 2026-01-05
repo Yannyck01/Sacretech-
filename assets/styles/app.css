@@ -574,16 +574,9 @@ footer {
 }
 
 .contact-icons {
-    display: none;
+    display: flex;
     justify-content: center;
     gap: 15px;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-}
-
-#contact-toggle:checked + label + .contact-icons {
-    display: flex;
-    opacity: 1;
 }
 
 .contact-icons a img {
@@ -593,4 +586,5 @@ footer {
 .contact-icons a img:hover {
     transform: scale(1.2);
 }
+
 
