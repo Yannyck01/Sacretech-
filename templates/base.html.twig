@@ -170,6 +170,26 @@
             container.scrollTop = container.scrollHeight;
         }
 
+        // Fonction utilitaire pour ajouter les boutons
+        function addButtons(buttons) {
+            const container = document.getElementById('chat-messages');
+
+            buttons.forEach(boutonData => {
+                const bouton = document.createElement('button');
+                bouton.className = 'option-btn';
+                bouton.innerText = boutonData.label; // on recupere le texte du bouton envoyé par le php
+
+                // Quand on clique sur une option, on redirige vers l'url du bouton
+                bouton.onclick = () => {
+                    window.location.href = boutonData.url; // redirection vers la page du membre ou de l'event
+                };
+
+                container.appendChild(bouton);
+            });
+
+            // Scroll vers le bas pour voir les nouveaux boutons
+            container.scrollTop = container.scrollHeight;
+        }
     </script>
     </body>
 </html>
