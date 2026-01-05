@@ -41,9 +41,18 @@ class ChatbotLogic
             ];
         }
 
-        // Réponse par défaut
+        if (str_contains($message, 'connexion') || str_contains($message, 'connecter')) {
+            return [
+                'reply' => 'Gestion de votre compte :',
+                'buttons' => [
+                    ['label' => 'Se connecter', 'url' => $this->urlGenerator->generate('app_login')],
+                    ['label' => 'Se déconnecter', 'url' => $this->urlGenerator->generate('app_logout')],
+                ],
+            ];
+        }
+
         return [
-            'reply' => "Je n'ai pas compris. Que voulez-vous faire ?.",
+            'reply' => "Désolé, je ne comprends pas. Tapez 'mdp', 'inscription' ou 'connexion'.",
             'buttons' => [],
         ];
     }
