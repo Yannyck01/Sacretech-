@@ -104,6 +104,20 @@
         </form>
     </div>
 
+    <script>
+        // Ouvrir / Fermer le chat
+        function toggleChat() {
+            const win = document.getElementById('chat-window');
+            if (win.style.display === 'none') {
+                win.style.display = 'flex'; // On utilise flex pour garder la structure
+                // Petit focus sur le champ de texte
+                setTimeout(() => document.getElementById('msg-input').focus(), 100);
+            } else {
+                win.style.display = 'none';
+            }
+        }
+
+    </script>
     </body>
 </html>
 
