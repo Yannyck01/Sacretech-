@@ -494,11 +494,11 @@ footer {
     background-color: #f9f9f9;
 }
 /* -------------------------------- Bouton Etoile --------------------------------*/
- .rating-group {
-     display: inline-flex;
-     flex-direction: row-reverse;
-     justify-content: flex-end;
- }
+.rating-group {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
 .rating-group input {
     display: none;
 }
