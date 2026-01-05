@@ -20,7 +20,7 @@ final class MemberController extends AbstractController
 {
     # Liste des membres
     #[Route('/member', name: 'app_member_index')]
-    #[isGranted('ROLE_ORGANISER')]
+    #[isGranted('ROLE_ADMIN')]
     public function index(MemberRepository $memberRepository): Response
     {
         return $this->render('member/index.html.twig', [
@@ -30,7 +30,7 @@ final class MemberController extends AbstractController
 
     # Création d'un nouveau membre
     #[Route('/member/new', name: 'app_member_new')]
-    #[isGranted('ROLE_ORGANISER')]
+    #[isGranted('ROLE_ADMIN')]
     public function new(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {
         $member = new Member();
