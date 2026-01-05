@@ -19,10 +19,10 @@
                 <div class="mt-5">
                     {% if is_granted('ROLE_ORGANISER') %}
                         <a href="{{ path('app_member_edit', {'id': event.id}) }}" class="btn-logout-profile">
-                            <span class="material-symbols-outlined" style="vertical-align: middle;">edit</span> Modifier le événement
+                            <span class="material-symbols-outlined" style="vertical-align: middle;">edit</span> Modifier l'événement
                         </a>
                         <a href="{{ path('app_member_delete', {'id': event.id}) }}" class="btn-logout-profile">
-                            <span class="material-symbols-outlined" style="vertical-align: middle;">delete</span> Supprimer le événement
+                            <span class="material-symbols-outlined" style="vertical-align: middle;">delete</span> Supprimer l'événement
                         </a>
                     {% endif %}
                 </div>
