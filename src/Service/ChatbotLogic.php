@@ -32,11 +32,12 @@ class ChatbotLogic
             ];
         }
 
-        if (str_contains($message, 'connexion') or str_contains($message, 'se connecter') or str_contains($message, 'connect')) {
+        if (str_contains($message, 'inscription') || str_contains($message, 'inscrire')) {
             return [
-                'reply' => 'Je peux vous aider. Que voulez-vous faire ?
-                            Can I help you. What can i do for you ? ',
-                'buttons' => ['Se connecter', 'Deconnexion'],
+                'reply' => 'Vous pouvez vous inscrire à notre événement phare ici :',
+                'buttons' => [
+                    ['label' => "S'inscrire à l'événement", 'url' => $this->urlGenerator->generate('app_event_show', ['id' => 40])],
+                ],
             ];
         }
 
