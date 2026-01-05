@@ -8,9 +8,8 @@ use App\Form\EventType;
 use App\Repository\EventRepository; // AJOUT
 use App\Repository\RegistrationRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Exception\ORMException;
-use Doctrine\ORM\OptimisticLockException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
@@ -46,7 +45,6 @@ final class EventController extends AbstractController
         }
 
         $isFullAttempt = (bool) $this->container->get('request_stack')->getCurrentRequest()->query->get('full', false);
-
 
         return $this->render('event/show.html.twig', [
             'event' => $event,
@@ -123,10 +121,6 @@ final class EventController extends AbstractController
         return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
     }
 
-    /**
-     * @throws OptimisticLockException
-     * @throws ORMException
-     */
     #[Route('/event/{id}/update',
         requirements: ['id' => '\d+'])]
     public function update(
@@ -148,6 +142,62 @@ final class EventController extends AbstractController
                 'event' => $event,
                 'form' => $form,
             ]
+        );
+    }
+
+    #[Route('/event/create')]
+    public function create(
+        Request $request,
+        EntityManagerInterface $em,
+    ): Response {
+        $event = new Event();
+        $form = $this->createForm(EventType::class, $event);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($event);
+            $em->flush();
+
+            return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+        }
+
+        return $this->render(
+            'event/create.html.twig',
+            [
+                'event' => $event,
+                'form' => $form,
+            ]
+        );
+    }
+
+    #[Route('/event/{id}/delete',
+        requirements: ['id' => '\d+'])]
+    public function delete(
+        Request $request,
+        EntityManagerInterface $em,
+        Event $event,
+    ): Response {
+        $form = $this->createFormBuilder()
+            ->add('delete', SubmitType::class)
+            ->add('cancel', SubmitType::class)
+            ->getForm();
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($form->get('delete')->isClicked()) {
+                $em->remove($event);
+                $em->flush();
+
+                return $this->redirectToRoute('app_event');
+            }
+
+            return $this->redirectToRoute('app_event_show', [
+                'id' => $event->getId(),
+            ]);
+        }
+
+        return $this->render(
+            'event/delete.html.twig', [
+                'event' => $event,
+                'form' => $form]
         );
     }
 }
