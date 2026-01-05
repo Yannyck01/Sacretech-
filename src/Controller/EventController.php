@@ -4,10 +4,14 @@ namespace App\Controller;
 
 use App\Entity\Event;
 use App\Entity\Registration;
+use App\Form\EventType;
 use App\Repository\EventRepository; // AJOUT
 use App\Repository\RegistrationRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Exception\ORMException;
+use Doctrine\ORM\OptimisticLockException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
@@ -117,5 +121,33 @@ final class EventController extends AbstractController
         }
 
         return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+    }
+
+    /**
+     * @throws OptimisticLockException
+     * @throws ORMException
+     */
+    #[Route('/event/{id}/update',
+        requirements: ['id' => '\d+'])]
+    public function update(
+        Event $event,
+        Request $request,
+        EntityManagerInterface $em,
+    ): Response {
+        $form = $this->createForm(EventType::class, $event);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+
+            return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+        }
+
+        return $this->render(
+            'event/update.html.twig',
+            [
+                'event' => $event,
+                'form' => $form,
+            ]
+        );
     }
 }
