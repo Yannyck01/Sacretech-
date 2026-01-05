@@ -40,7 +40,7 @@ class ChatbotLogic
             return [
                 'reply' => 'Vous pouvez vous inscrire à notre événement phare ici :',
                 'buttons' => [
-                    ['label' => "S'inscrire à l'événement", 'url' => $this->urlGenerator->generate('app_event_show', ['id' => 40])],
+                    ['label' => "S'inscrire à l'événement", 'url' => $this->urlGenerator->generate('app_event')],
                 ],
             ];
         }
