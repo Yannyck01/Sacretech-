@@ -1,8 +1,10 @@
 security:
     role_hierarchy:
-        ROLE_ADMIN: ROLE_USER
+        ROLE_ORGANISER: ROLE_USER
 
-        ROLE_ORGANISER: ROLE_ADMIN
+        ROLE_ADMIN: ROLE_ORGANISER
+
+
     # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: "auto"
