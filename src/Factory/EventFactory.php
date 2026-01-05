@@ -40,7 +40,7 @@ final class EventFactory extends PersistentProxyObjectFactory
             'city' => self::faker()->city(),
             'dateEvent' => self::faker()->dateTime(),
             'maxNPeople' => self::faker()->randomNumber(),
-            'name' => self::faker()->text(128),
+            'name' => self::faker()->text(30),
             'postalCode' => self::faker()->numerify('#####'),
             'startTime' => self::faker()->dateTime(),
             'typeEvent' => self::faker()->randomElement(TypeEvent::cases()),
