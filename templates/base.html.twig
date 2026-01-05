@@ -117,6 +117,43 @@
             }
         }
 
+        // Envoyer le message
+        async function sendMessage(e) {
+            e.preventDefault(); // Empêche le rechargement de la page
+
+            const input = document.getElementById('msg-input');
+            const text = input.value.trim();
+
+            if (!text) return; // Si vide, on fait rien
+
+            // On affiche le message
+            addBubble(text, 'user');
+            input.value = ''; // On vide le champ pour le prochain message
+
+            try {
+                // On envoie la demande à Symfony
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                });
+
+                const data = await response.json();
+
+                // On affiche la réponse du Bot
+                addBubble(data.reply, 'bot');
+
+                // On affiche les boutons si il y en a
+                if (data.buttons && data.buttons.length > 0) {
+                    addButtons(data.buttons);
+                }
+
+            } catch (error) {
+                console.error("Erreur:", error);
+                addBubble("Oups, une erreur est survenue.", 'bot');
+            }
+        }
+
     </script>
     </body>
 </html>
