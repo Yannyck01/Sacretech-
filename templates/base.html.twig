@@ -154,6 +154,22 @@
             }
         }
 
+        // Fonction utilitaire pour ajouter une bulle
+        function addBubble(text, type) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = type === 'user' ? 'user-msg' : 'bot-msg';
+
+            // Permet d'afficher les sauts de ligne si ton PHP en renvoie
+            div.style.whiteSpace = 'pre-line';
+            div.innerText = text;
+
+            container.appendChild(div);
+
+            // scroll vers le bas automatiquement
+            container.scrollTop = container.scrollHeight;
+        }
+
     </script>
     </body>
 </html>
