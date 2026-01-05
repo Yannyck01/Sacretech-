@@ -4,23 +4,31 @@ namespace App\Service;
 
 class ChatbotLogic
 {
-    public function analyze(string $message): array
+    private $urlGenerator;
+
+    public function __construct(UrlGeneratorInterface $urlGenerator)
+    {
+        $this->urlGenerator = $urlGenerator;
+    }
+
+    public function analyze(string $message, ?UserInterface $user): array
     {
         $message = strtolower($message);
 
-        // Si le message contient "mot de passe"
-        if (str_contains($message, 'mot de passe') or str_contains($message, 'mdp') or str_contains($message, 'password') or str_contains($message, 'motdepasse')) {
+        if (str_contains($message, 'mot de passe') || str_contains($message, 'mdp')) {
+            if (!$userId) {
+                return [
+                    'reply' => 'Vous devez être connecté pour modifier votre profil.',
+                    'buttons' => [['label' => 'Se connecter', 'url' => $this->urlGenerator->generate('app_login')]],
+                ];
+            }
+
             return [
-                'reply' => 'Je peux vous aider. Que voulez-vous faire ?
-                            Can I help you. What can i do for you ? ',
-                'buttons' => ['Réinitialiser', 'Oublié', 'Changer'],
-            ];
-        }
-        if (str_contains($message, 'inscription') or str_contains($message, 'inscrire')) {
-            return [
-                'reply' => 'Je peux vous aider. Que voulez-vous faire ?
-                            Can I help you. What can i do for you ? ',
-                'buttons' => ["'S'inscrire'", 'Desinscire'],
+                'reply' => "Voici les liens pour votre profil (ID: $userId) :",
+                'buttons' => [
+                    ['label' => 'Modifier mon mot de passe', 'url' => $this->urlGenerator->generate('app_member_edit', ['id' => $userId])],
+                    ['label' => 'Voir mon profil', 'url' => $this->urlGenerator->generate('app_member_show', ['id' => $userId])],
+                ],
             ];
         }
 
