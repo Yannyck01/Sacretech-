@@ -9,8 +9,7 @@
         {% if is_granted('ROLE_ORGANISER') %}
             <div class="d-flex justify-content-end mb-5">
                 <a href="{{ path('app_sponsor_new') }}" class="btn btn-edit">
-                    <i class="fas fa-plus me-2"></i
-                        > Ajouter un Sponsor
+                    <span class="material-symbols-outlined" style="vertical-align: middle;">add</span> Ajouter un sponsor
                 </a>
             </div>
         {% endif %}
