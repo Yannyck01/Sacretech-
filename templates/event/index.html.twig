@@ -19,18 +19,6 @@
     <ul class="list-group shadow-sm">
         {% for event in events %}
             <li class="list-group-item d-flex align-items-center">
-                <div class="me-2 d-flex gap-2">
-                    <a href="{{ path('app_event_update', {id: event.id}) }}"
-                       class="text-dark"
-                       aria-label="Modifier {{ event.name }}">
-                        <span class="material-symbols-outlined align-middle">edit</span>
-                    </a>
-                    <a href="{{ path('app_event_delete', {id: event.id}) }}"
-                       class="text-danger"
-                       aria-label="Supprimer {{ event.name }}">
-                        <span class="material-symbols-outlined align-middle">delete</span>
-                    </a>
-                </div>
                     <a href="{{ path('app_event_show', {id: event.id}) }}"
                    class="text-decoration-none fw-bold text-darkd-flex align-items-center">
                     <span class="fw-bold">{{ event.name }}, {{ event.dateEvent|date('d/m/Y') }}</span>
