@@ -81,6 +81,116 @@
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     </div>
+
+    {# Chatbot #}
+
+    <div id="chat-btn" onclick="toggleChat()">
+        💬
+    </div>
+
+    <div id="chat-window" style="display: none;">
+        <div id="chat-header">
+            Assistant
+            <span onclick="toggleChat()" style="float: right; cursor: pointer;">✖</span>
+        </div>
+
+        <div id="chat-messages">
+            <div class="bot-msg">Bonjour ! Comment puis-je vous aider ?</div>
+        </div>
+
+        <form onsubmit="sendMessage(event)" style="display: flex; padding: 10px; border-top: 1px solid #ddd;">
+            <input type="text" id="msg-input" placeholder="Écrivez ici..." autocomplete="off" style="flex-grow: 1; padding: 5px;">
+            <button type="submit" style="margin-left: 5px;">Envoyer</button>
+        </form>
+    </div>
+
+    <script>
+        // Ouvrir / Fermer le chat
+        function toggleChat() {
+            const win = document.getElementById('chat-window');
+            if (win.style.display === 'none') {
+                win.style.display = 'flex'; // On utilise flex pour garder la structure
+                // Petit focus sur le champ de texte
+                setTimeout(() => document.getElementById('msg-input').focus(), 100);
+            } else {
+                win.style.display = 'none';
+            }
+        }
+
+        // Envoyer le message
+        async function sendMessage(e) {
+            e.preventDefault(); // Empêche le rechargement de la page
+
+            const input = document.getElementById('msg-input');
+            const text = input.value.trim();
+
+            if (!text) return; // Si vide, on fait rien
+
+            // On affiche le message
+            addBubble(text, 'user');
+            input.value = ''; // On vide le champ pour le prochain message
+
+            try {
+                // On envoie la demande à Symfony
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                });
+
+                const data = await response.json();
+
+                // On affiche la réponse du Bot
+                addBubble(data.reply, 'bot');
+
+                // On affiche les boutons si il y en a
+                if (data.buttons && data.buttons.length > 0) {
+                    addButtons(data.buttons);
+                }
+
+            } catch (error) {
+                console.error("Erreur:", error);
+                addBubble("Oups, une erreur est survenue.", 'bot');
+            }
+        }
+
+        // Fonction utilitaire pour ajouter une bulle
+        function addBubble(text, type) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = type === 'user' ? 'user-msg' : 'bot-msg';
+
+            // Permet d'afficher les sauts de ligne si ton PHP en renvoie
+            div.style.whiteSpace = 'pre-line';
+            div.innerText = text;
+
+            container.appendChild(div);
+
+            // scroll vers le bas automatiquement
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Fonction utilitaire pour ajouter les boutons
+        function addButtons(buttons) {
+            const container = document.getElementById('chat-messages');
+
+            buttons.forEach(boutonData => {
+                const bouton = document.createElement('button');
+                bouton.className = 'option-btn';
+                bouton.innerText = boutonData.label; // on recupere le texte du bouton envoyé par le php
+
+                // Quand on clique sur une option, on redirige vers l'url du bouton
+                bouton.onclick = () => {
+                    window.location.href = boutonData.url; // redirection vers la page du membre ou de l'event
+                };
+
+                container.appendChild(bouton);
+            });
+
+            // Scroll vers le bas pour voir les nouveaux boutons
+            container.scrollTop = container.scrollHeight;
+        }
+    </script>
     </body>
 </html>
 
