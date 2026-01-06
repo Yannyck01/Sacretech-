@@ -1,59 +1,61 @@
-<div class="container mt-4">
-    <div class="card p-4 shadow-sm mt-3">
-        {{  form_start(form) }}
-            {{ form_row(form.name, {
-                'label' : 'Nom'
-            }) }}
+{{ form_start(form, {'attr': {'class': 'needs-validation', 'enctype': 'multipart/form-data'}}) }}
 
-            {{ form_row(form.typeEvent, {
-                'label' : 'Type'
-            }) }}
-
-            {{ form_row(form.address, {
-                'label' : 'Adresse'
-            }) }}
-
-            {{ form_row(form.postalCode, {
-                'label' : 'Code Postal'
-            }) }}
-
-            {{ form_row(form.city, {
-                'label' : 'Ville'
-            }) }}
-
-            {{ form_row(form.dateEvent, {
-                'label' : 'Date'
-            }) }}
-
-            {{ form_row(form.startTime, {
-                'label' : 'Heure de début'
-            }) }}
-
-            {{ form_row(form.endTime, {
-                'label' : 'Heure de fin'
-            }) }}
-
-            {{ form_row(form.maxNPeople, {
-                'label' : 'Nombre de personnes maximum'
-            }) }}
-
-            {{ form_row(form.description, {
-                'label' : 'Description'
-            }) }}
-
-            {{ form_row(form.organiser, {
-                'label' : 'Organisateur'
-            }) }}
-
-            {{ form_row(form.sponsors, {
-                'label' : 'Sponsor(s)'
-            }) }}
-
-            <div class="mt-4">
-                <button type="submit" class="btn btn-outline-success w-100">
-                    {{ submit_label|default('Enregistrer') }}
-                </button>
-            </div>
-        {{ form_end(form) }}
+<div class="row mb-3">
+    <div class="col-md-6">
+        {{ form_row(form.name, {'label': 'Nom'}) }}
+    </div>
+    <div class="col-md-6">
+        {{ form_row(form.typeEvent, {'label': 'Type'}) }}
     </div>
 </div>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        {{ form_row(form.address, {'label': 'Adresse'}) }}
+    </div>
+    <div class="col-md-4">
+        {{ form_row(form.postalCode, {'label': 'Code postal'}) }}
+    </div>
+    <div class="col-md-8">
+        {{ form_row(form.city, {'label': 'Ville'}) }}
+    </div>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        {{ form_row(form.dateEvent, {'label': 'Date'}) }}
+    </div>
+    <div class="col-md-4">
+        {{ form_row(form.startTime, {'label': 'Heure de début'}) }}
+    </div>
+    <div class="col-md-8">
+        {{ form_row(form.endTime, {'label': 'Heure de fin'}) }}
+    </div>
+</div>
+
+<div class="mb-3">
+    {{ form_row(form.maxNPeople, {'label': 'Nombre de personne max'}) }}
+</div>
+
+<div class="mb-3">
+    {{ form_row(form.description, {'label': 'Description', 'attr': {'rows': 4}}) }}
+</div>
+
+<div class="mb-3">
+    {{ form_row(form.organiser, {'label': 'Organisateur'}) }}
+</div>
+
+<div class="mb-3">
+    {{ form_row(form.sponsors, {'label': 'Sponsor(s)'}) }}
+</div>
+
+<div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+    <a href="{{ path('app_event') }}" class="btn btn-secondary me-md-2 d-flex align-items-center">
+        <span class="material-symbols-outlined me-1">arrow_back</span> Annuler
+    </a>
+    <button type="submit" class="btn btn-primary d-flex align-items-center">
+        <span class="material-symbols-outlined me-1">check</span> {{ submit_label|default('Soumettre') }}
+    </button>
+</div>
+
+{{ form_end(form) }}
