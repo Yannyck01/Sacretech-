@@ -41,7 +41,7 @@ class EventRepository extends ServiceEntityRepository
     //        ;
     //    }
 
-    public function search(string $search): array
+    public function searchType(string $search): array
     {
         $qb = $this->createQueryBuilder('e');
         if ('' !== trim($search)) {
@@ -53,3 +53,5 @@ class EventRepository extends ServiceEntityRepository
         return $query->getResult();
     }
 }
+
+

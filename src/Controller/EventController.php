@@ -22,7 +22,7 @@ final class EventController extends AbstractController
         EventRepository $eventRepository,
         #[MapQueryParameter] string $search = '',
     ): Response {
-        $events = $eventRepository->search($search);
+        $events = $eventRepository->searchType($search);
 
         return $this->render('event/index.html.twig', [
             'events' => $events,
