@@ -9,6 +9,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
 use Symfony\Component\HttpFoundation\Response;
 use App\Entity\Member;
 use App\Entity\Event;
+use App\Entity\Sponsor;
 
 #[AdminDashboard(routePath: '/admin', routeName: 'admin')]
 class DashboardController extends AbstractDashboardController
@@ -30,5 +31,6 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
         yield MenuItem::linkToCrud('Member', 'fas fa-list', Member::class);
         yield MenuItem::linkToCrud('Event', 'fas fa-calendar', Event::class);
+        yield MenuItem::linkToCrud('Sponsor', 'fas fa-hand-holding-usd', Sponsor::class);
     }
 }
