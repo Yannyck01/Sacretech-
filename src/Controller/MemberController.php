@@ -8,19 +8,19 @@ use App\Repository\MemberRepository;
 use App\Repository\RegistrationRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
-use Symfony\Component\Form\Extension\Core\Type\SubmitType;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class MemberController extends AbstractController
 {
-    # Liste des membres
+    // Liste des membres
     #[Route('/member', name: 'app_member_index')]
-    #[isGranted('ROLE_ADMIN')]
+    #[IsGranted('ROLE_ADMIN')]
     public function index(MemberRepository $memberRepository): Response
     {
         return $this->render('member/index.html.twig', [
@@ -28,7 +28,7 @@ final class MemberController extends AbstractController
         ]);
     }
 
-    # Création d'un nouveau membre
+    // Création d'un nouveau membre
     #[Route('/member/new', name: 'app_member_new')]
     public function new(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {
@@ -61,7 +61,7 @@ final class MemberController extends AbstractController
         ]);
     }
 
-    # Détails d'un membre
+    // Détails d'un membre
     #[Route('/member/{id}', name: 'app_member_show')]
     public function show(Member $member, RegistrationRepository $registrationRepository): Response
     {
@@ -75,8 +75,7 @@ final class MemberController extends AbstractController
         ]);
     }
 
-
-    # Édition d'un membre existant
+    // Édition d'un membre existant
     #[Route('/member/{id}/edit', name: 'app_member_edit', requirements: ['id' => Requirement::DIGITS])]
     public function edit(Request $request, Member $member, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {

@@ -24,6 +24,7 @@ final class EventController extends AbstractController
     ): Response {
         $events = $eventRepository->search($search);
 
+
         return $this->render('event/index.html.twig', [
             'events' => $events,
             'search' => $search,
