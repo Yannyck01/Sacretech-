@@ -18,15 +18,27 @@
             </div>
         {% endif %}
     </div>
-    <ul class="list-group shadow-sm">
+    <div class="row">
         {% for event in events %}
-            <li class="list-group-item d-flex align-items-center">
-                <a href="{{ path('app_event_show', {id: event.id}) }}"
-               class="text-decoration-none fw-bold text-darkd-flex align-items-center">
-                <span class="fw-bold">{{ event.name }}, {{ event.dateEvent|date('d/m/Y') }}</span>
-                <span class="d-block text-muted text-secondary fst-italic">{{ event.typeEvent.value }}</span>
-                </a>
-            </li>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 shadow-theme hover-card border-0">
+                    <div class="card-body text-center p-4 d-flex flex-column">
+                        <h3 class="card-title text-primary-red mb-2">{{ event.name }}</h3>
+                            <p class="text-muted mb-4">
+                                <i class="fas fa-map-marker-alt me-2"></i>{{ event.city }}
+                            </p>
+                        <div class="mt-auto">
+                            <a href="{{ path('app_sponsor_show', {id: event.id}) }}" class="btn btn-outline-danger rounded-pill px-4">
+                                Voir les détails
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12 text-center">
+                <p class="lead text-muted">Aucun événement pour le moment.</p>
+            </div>
         {% endfor %}
-    </ul>
+    </div>
 {% endblock %}
