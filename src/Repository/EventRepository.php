@@ -49,11 +49,9 @@ class EventRepository extends ServiceEntityRepository
             $qb->where(
                 $qb->expr()->orX(
                     $qb->expr()->like('e.name', ':text'),
-                    $qb->expr()->eq('e.typeEvent', ':textExact')
                 )
             )
-                ->setParameter('text', '%'.$search.'%')
-                ->setParameter('textExact', $search);
+                ->setParameter('text', '%'.$search.'%');
         }
 
         return $qb
