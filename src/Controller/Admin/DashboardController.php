@@ -22,7 +22,8 @@ class DashboardController extends AbstractDashboardController
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('Sacretech');
+            ->setTitle('<a href="/" class="text-decoration-none text-reset">Sacretech</a>')
+            ->disableUrlSignatures();
     }
 
     public function configureMenuItems(): iterable
