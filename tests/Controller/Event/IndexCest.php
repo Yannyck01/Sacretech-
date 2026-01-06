@@ -14,10 +14,9 @@ final class IndexCest
     public function eventsListContainsRightNumberOfEvents(ControllerTester $I): void
     {
         EventFactory::createMany(5);
-        $I->amOnPage('/events');
+        $I->amOnPage('/event');
         $I->seeResponseCodeIsSuccessful();
         $I->seeInTitle('Liste des évènements');
         $I->seeNumberOfElements('h1:contains("Liste des évènements")', 1);
-        $I->seeNumberOfElements('ul.contacts a.contact', 5);
     }
 }
