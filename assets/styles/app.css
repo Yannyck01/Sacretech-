@@ -510,7 +510,7 @@ footer {
     padding: 0 2px;
 }
 .rating-group label:before {
-    content: '★';
+    content: "★";
     font-size: 2.5rem;
 }
 .rating-group input:checked ~ label,
@@ -518,7 +518,6 @@ footer {
 .rating-group label:hover ~ label {
     color: #ffc107;
 }
-
 
 #sponsorEventsCarousel {
     overflow: visible;
@@ -549,8 +548,12 @@ footer {
 }
 
 @media (max-width: 768px) {
-    .carousel-control-prev.custom-nav-always { left: -30px; }
-    .carousel-control-next.custom-nav-always { right: -30px; }
+    .carousel-control-prev.custom-nav-always {
+        left: -30px;
+    }
+    .carousel-control-next.custom-nav-always {
+        right: -30px;
+    }
 
     .icon-responsive {
         font-size: 28px;
@@ -586,7 +589,6 @@ footer {
 .contact-icons a img:hover {
     transform: scale(1.2);
 }
-
 
 :root {
     --bg-body: #ffffff;
@@ -1100,7 +1102,7 @@ footer {
     padding: 0 2px;
 }
 .rating-group label:before {
-    content: '★';
+    content: "★";
     font-size: 2.5rem;
 }
 .rating-group input:checked ~ label,
@@ -1108,7 +1110,6 @@ footer {
 .rating-group label:hover ~ label {
     color: #ffc107;
 }
-
 
 #sponsorEventsCarousel {
     overflow: visible;
@@ -1139,8 +1140,12 @@ footer {
 }
 
 @media (max-width: 768px) {
-    .carousel-control-prev.custom-nav-always { left: -30px; }
-    .carousel-control-next.custom-nav-always { right: -30px; }
+    .carousel-control-prev.custom-nav-always {
+        left: -30px;
+    }
+    .carousel-control-next.custom-nav-always {
+        right: -30px;
+    }
 
     .icon-responsive {
         font-size: 28px;
@@ -1192,7 +1197,7 @@ footer {
     justify-content: center;
     align-items: center;
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     z-index: 9999;
     transition: transform 0.3s ease;
 }
@@ -1211,7 +1216,7 @@ footer {
     background: white;
     border: 1px solid var(--primary-red);
     border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
     z-index: 9999;
     overflow: hidden;
     display: flex;
@@ -1244,7 +1249,8 @@ footer {
     background-color: #f8f9fa;
 }
 
-.user-msg, .bot-msg {
+.user-msg,
+.bot-msg {
     max-width: 80%;
     padding: 10px 14px;
     font-size: 0.95rem;
@@ -1316,4 +1322,20 @@ footer {
 
 #chat-window button[type="submit"]:hover {
     background: var(--primary-red-hover);
+}
+
+.btn-outline-success:hover,
+.btn-outline-success:focus,
+.btn-outline-success:active,
+.btn-outline-success:active:focus,
+.btn-outline-success.active {
+    background-color: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 0 0.25rem rgba(204, 1, 0, 0.5);
+}
+
+.btn-check:focus + .btn-outline-success,
+.btn-outline-success:focus {
+    box-shadow: 0 0 0 0.25rem rgba(204, 1, 0, 0.5);
 }
