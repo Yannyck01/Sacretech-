@@ -30,7 +30,6 @@ final class MemberController extends AbstractController
 
     // Création d'un nouveau membre
     #[Route('/member/new', name: 'app_member_new')]
-    #[IsGranted('ROLE_ADMIN')]
     public function new(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {
         $member = new Member();
