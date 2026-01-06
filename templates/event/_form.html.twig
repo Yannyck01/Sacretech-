@@ -45,7 +45,17 @@
     {{ form_row(form.organiser, {'label': 'Organisateur'}) }}
 </div>
 
-<div class="mb-3">
+<div class="dropdown">
+    <button class="btn btn-primary dropdown-toggle w-100 text-start d-flex justify-content-between align-items-center"
+            type="button"
+            id="dropdownSponsors"
+            data-bs-toggle="dropdown"
+            data-bs-auto-close="outside"
+            aria-expanded="false">
+        Sélectionner les sponsors
+    </button>
+
+    <div class="dropdown-menu p-3 w-100 shadow-sm" aria-labelledby="dropdownSponsors" style="max-height: 200px; overflow-y: auto;">
     {{ form_row(form.sponsors, {'label': 'Sponsor(s)'}) }}
 </div>
 
