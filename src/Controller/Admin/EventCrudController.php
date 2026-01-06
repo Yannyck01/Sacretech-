@@ -4,6 +4,8 @@ namespace App\Controller\Admin;
 
 use App\Entity\Event;
 use App\Enum\TypeEvent;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
@@ -27,6 +29,14 @@ class EventCrudController extends AbstractCrudController
         return $crud
             ->setEntityLabelInSingular('Événement')
             ->setEntityLabelInPlural('Événements')
+        ;
+    }
+
+    public function configureActions(Actions $actions): Actions
+    {
+        return $actions
+            ->add(Crud::PAGE_NEW, Action::INDEX)
+            ->add(Crud::PAGE_EDIT, Action::INDEX)
         ;
     }
 

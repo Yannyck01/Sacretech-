@@ -4,6 +4,8 @@ namespace App\Controller\Admin;
 
 use App\Entity\Member;
 use Doctrine\ORM\EntityManagerInterface;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ArrayField;
@@ -32,6 +34,14 @@ class MemberCrudController extends AbstractCrudController
         return $crud
             ->setEntityLabelInSingular('Membre')
             ->setEntityLabelInPlural('Membres')
+        ;
+    }
+
+    public function configureActions(Actions $actions): Actions
+    {
+        return $actions
+            ->add(Crud::PAGE_NEW, Action::INDEX)
+            ->add(Crud::PAGE_EDIT, Action::INDEX)
         ;
     }
 
