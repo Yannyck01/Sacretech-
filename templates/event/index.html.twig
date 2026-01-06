@@ -17,27 +17,27 @@
                 </a>
             </div>
         {% endif %}
-    </div>
-    <div class="row">
+
+        <div class="row">
         {% for event in events %}
-            <div class="col-md-6 col-lg-4 mb-4">
-                <div class="card h-100 shadow-theme hover-card border-0">
-                    <span class="badge text-bg-primary ms-auto">{{ event.typeEvent.name }}</span>
-                    <div class="card-body text-center p-4 d-flex flex-column">
-                        <h3 class="card-title text-primary-red mb-2">{{ event.name }}</h3>
-                        <a>
+            <div class="col-md-4 col-lg-4 mb-4">
+                <div class="card h-100 shadow-theme hover-card border-0 p-3">
+                    <span class="badge text-bg-danger ms-auto">{{ event.typeEvent.name }}</span>
+                    <div class="card-body p-4 d-flex flex-column">
+                        <h3 class="card-title text-center text-primary-red mb-4">{{ event.name }}</h3>
+                        <p>
                             <span class="material-symbols-outlined" style="vertical-align: middle;">distance</span>
                             {{ event.address }}, {{ event.city }}, {{ event.postalCode }}
-                        </a>
-                        <a>
+                        </p>
+                        <p>
                             <span class="material-symbols-outlined" style="vertical-align: middle;">calendar_month</span>
                             {{ event.dateEvent|date('d/m/Y') }}
-                        </a>
-                        <a>
+                        </p>
+                        <p>
                             <span class="material-symbols-outlined" style="vertical-align: middle;">schedule</span>
                             {{ event.startTime|date('H:i') }}
-                        </a>
-                        <div class="mt-auto">
+                        </p>
+                        <div class="mt-auto text-center">
                             <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-outline-danger rounded-pill px-4">
                                 Voir les détails
                             </a>
