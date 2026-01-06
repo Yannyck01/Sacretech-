@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Tests\Controller\Event;
 
 use App\Entity\Event;
-use App\Factory\ContactFactory;
 use App\Factory\EventFactory;
 use App\Tests\Support\ControllerTester;
 
