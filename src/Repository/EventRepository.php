@@ -83,6 +83,11 @@ class EventRepository extends ServiceEntityRepository
      */
     public function findUpcomingEvent(): array
     {
-
+        return $this->createQueryBuilder('e')
+            ->andWhere('e.dateEvent >= :today')
+            ->setParameter('today', new \DateTime('today'))
+            ->orderBy('e.dateEvent', 'ASC')
+            ->getQuery()
+            ->getResult();
     }
 }
