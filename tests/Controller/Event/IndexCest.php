@@ -18,4 +18,16 @@ final class IndexCest
         $I->seeInTitle('Liste des évènements');
         $I->seeNumberOfElements('h1:contains("Liste des évènements")', 1);
     }
+
+    public function clicTestFirstEvent(ControllerTester $I): void
+    {
+        EventFactory::createMany(5);
+        $I->amOnPage('/event');
+        $I->seeResponseCodeIsSuccessful();
+        $I->click('Voir les détails');
+        $I->seeCurrentRouteIs('app_event_show');
+    }
+
+
+
 }
