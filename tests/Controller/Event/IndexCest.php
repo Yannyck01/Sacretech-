@@ -28,6 +28,37 @@ final class IndexCest
         $I->seeCurrentRouteIs('app_event_show');
     }
 
+    public function eventSorted(ControllerTester $I): void
+    {
+        EventFactory::createSequence([
+            ['name' => 'Omega Event'],
+            ['name' => 'Alpha Event'],
+            ['name' => 'Delta Event'],
+            ['name' => 'Beta Event'],
+            ['name' => 'Gamma Event'],
+        ]);
+
+        $expectedList = [
+            'Alpha Event',
+            'Beta Event',
+            'Delta Event',
+            'Gamma Event',
+            'Omega Event',
+        ];
+
+        $I->amOnPage('/event');
+        $I->seeResponseCodeIsSuccessful();
+        $actualList = $I->grabMultiple('.card-title');
+        $I->assertEquals($expectedList, $actualList);
+    }
+
+    public function searchFormCanBeFilledAndSent(ControllerTester $I): void
+    {
+        $I->amOnPage('/event?search=qui');
+        $I->seeResponseCodeIsSuccessful();
+        $I->seeCurrentRouteIs('app_event');
+        $I->seeCurrentUrlMatches('/search=qui/');
+    }
 
 
 }
