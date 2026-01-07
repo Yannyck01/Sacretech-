@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ topic.title }}{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <a href="{{ path('app_forum_index') }}" class="btn btn-secondary mb-3">&larr; Retour au forum</a>
+
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between">
+                <h1 class="h3 mb-0">{{ topic.title }}</h1>
+                <small class="text-muted">Le {{ topic.createdAt|date('d/m/Y à H:i') }} par {{ topic.author.email }}</small>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ topic.content|nl2br }}</p>
+            </div>
+        </div>
+
+        <h3>Réponses</h3>
+        <hr>
+
+        <div class="mb-5">
+            {% for post in topic.posts %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <p class="card-text">{{ post.content|nl2br }}</p>
+                        <p class="card-text"><small class="text-muted">Répondu par {{ post.author.email }} le {{ post.createdAt|date('d/m/Y à H:i') }}</small></p>
+                    </div>
+                </div>
+            {% else %}
+                <p class="text-muted">Aucune réponse pour le moment.</p>
+            {% endfor %}
+        </div>
+
+        {% if is_granted('ROLE_USER') %}
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h4 class="card-title">Répondre</h4>
+                    {{ form_start(form) }}
+                        {{ form_widget(form) }}
+                        <button class="btn btn-primary mt-3">Envoyer</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-warning">
+                Vous devez être connecté pour répondre à ce sujet. <a href="{{ path('app_login') }}">Connexion</a>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
