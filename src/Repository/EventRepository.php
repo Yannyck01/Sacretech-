@@ -65,6 +65,17 @@ class EventRepository extends ServiceEntityRepository
      */
     public function findPastEvent(int $year): array
     {
+        $startOfYear = new \DateTime("$year-01-01");
+        $today = new \DateTime('today');
+
+        return $this->createQueryBuilder('e')
+            ->andWhere('e.dateEvent < :today')
+            ->andWhere('e.dateEvent >= :startOfYear')
+            ->setParameter('today', $today)
+            ->setParameter('startOfYear', $startOfYear)
+            ->orderBy('e.dateEvent', 'DESC')
+            ->getQuery()
+            ->getResult();
     }
 
     /**
