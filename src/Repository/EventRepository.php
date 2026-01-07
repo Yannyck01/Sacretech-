@@ -92,11 +92,18 @@ class EventRepository extends ServiceEntityRepository
     }
 
     /**
-     * @param string $searchedType
      * @return Event[]
      */
     public function findByTypeEvent(string $searchedType): array
     {
+        $qb = $this->createQueryBuilder('e');
+        if ('' !== trim($searchedType)) {
+            $qb->where('e.typeEvent = :searchedType')
+                ->setParameter('searchedType', $searchedType);
+        }
+        $qb->orderBy('e.name', 'ASC');
+        $query = $qb->getQuery();
 
+        return $query->getResult();
     }
 }
