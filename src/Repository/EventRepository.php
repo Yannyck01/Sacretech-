@@ -90,4 +90,13 @@ class EventRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * @param string $searchedType
+     * @return Event[]
+     */
+    public function findByTypeEvent(string $searchedType): array
+    {
+
+    }
 }
