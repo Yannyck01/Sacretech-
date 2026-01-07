@@ -21,13 +21,19 @@ final class EventController extends AbstractController
     public function index(
         EventRepository $eventRepository,
         #[MapQueryParameter] string $search = '',
+        #[MapQueryParameter] ?string $type = null,
     ): Response {
-        $events = $eventRepository->search($search);
-
+        $events = $eventRepository->findAll();
+        if ('' != $search) {
+            $events = $eventRepository->search($search);
+        } elseif (null != $type) {
+            $events = $eventRepository->findByType($type);
+        }
 
         return $this->render('event/index.html.twig', [
             'events' => $events,
             'search' => $search,
+            'type' => $type,
         ]);
     }
 

@@ -94,7 +94,7 @@ class EventRepository extends ServiceEntityRepository
     /**
      * @return Event[]
      */
-    public function findByTypeEvent(string $searchedType): array
+    public function findByType(string $searchedType): array
     {
         $qb = $this->createQueryBuilder('e');
         if ('' !== trim($searchedType)) {
