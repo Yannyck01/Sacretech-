@@ -98,7 +98,7 @@ class EventRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('e');
         if ('' !== trim($searchedType)) {
-            $qb->where('e.typeEvent = :searchedType')
+            $qb->where('UPPER(e.typeEvent) = UPPER(:searchedType)')
                 ->setParameter('searchedType', $searchedType);
         }
         $qb->orderBy('e.name', 'ASC');
