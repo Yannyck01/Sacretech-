@@ -60,6 +60,12 @@ class Member implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(mappedBy: 'member', targetEntity: Registration::class, orphanRemoval: true)]
     private Collection $registrations;
 
+    #[ORM\OneToMany(mappedBy: 'author', targetEntity: ForumTopic::class)]
+    private Collection $forumTopics;
+
+    #[ORM\OneToMany(mappedBy: 'author', targetEntity: ForumPost::class)]
+    private Collection $forumPosts;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -238,6 +244,8 @@ class Member implements UserInterface, PasswordAuthenticatedUserInterface
     public function __construct()
     {
         $this->registrations = new ArrayCollection();
+        $this->forumTopics = new ArrayCollection();
+        $this->forumPosts = new ArrayCollection();
     }
 
     /**
@@ -246,5 +254,65 @@ class Member implements UserInterface, PasswordAuthenticatedUserInterface
     public function getRegistrations(): Collection
     {
         return $this->registrations;
+    }
+
+    /**
+     * @return Collection<int, ForumTopic>
+     */
+    public function getForumTopics(): Collection
+    {
+        return $this->forumTopics;
+    }
+
+    public function addForumTopic(ForumTopic $forumTopic): static
+    {
+        if (!$this->forumTopics->contains($forumTopic)) {
+            $this->forumTopics->add($forumTopic);
+            $forumTopic->setAuthor($this);
+        }
+
+        return $this;
+    }
+
+    public function removeForumTopic(ForumTopic $forumTopic): static
+    {
+        if ($this->forumTopics->removeElement($forumTopic)) {
+            // set the owning side to null (unless already changed)
+            if ($forumTopic->getAuthor() === $this) {
+                $forumTopic->setAuthor(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, ForumPost>
+     */
+    public function getForumPosts(): Collection
+    {
+        return $this->forumPosts;
+    }
+
+    public function addForumPost(ForumPost $forumPost): static
+    {
+        if (!$this->forumPosts->contains($forumPost)) {
+            $this->forumPosts->add($forumPost);
+            $forumPost->setAuthor($this);
+        }
+
+        return $this;
+    }
+
+    public function removeForumPost(ForumPost $forumPost): static
+    {
+        if ($this->forumPosts->removeElement($forumPost)) {
+            // set the owning side to null (unless already changed)
+            if ($forumPost->getAuthor() === $this) {
+                $forumPost->setAuthor(null);
+            }
+        }
+
+        return $this;
     }
 }
