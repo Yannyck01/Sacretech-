@@ -60,10 +60,18 @@ class EventRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    /*
+    /**
      * @return Event[]
      */
     public function findPastEvent(int $year): array
     {
+    }
+
+    /**
+     * @return Event[]
+     */
+    public function findUpcomingEvent(): array
+    {
+
     }
 }
