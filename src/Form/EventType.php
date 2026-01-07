@@ -16,6 +16,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\TimeType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use function Zenstruck\Foundry\factory;
 
 class EventType extends AbstractType
 {
@@ -76,6 +77,7 @@ class EventType extends AbstractType
                 'choice_label' => 'name',
                 'label' => 'Sponsor(s)',
                 'multiple' => true,
+                'expanded' => true,
                 'required' => false,
                 'query_builder' => function (EntityRepository $entityRepository) {
                     return $entityRepository->createQueryBuilder('c')
