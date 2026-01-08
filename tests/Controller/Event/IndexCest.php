@@ -54,8 +54,10 @@ final class IndexCest
 
     public function searchFormCanBeFilledAndSent(ControllerTester $I): void
     {
-        $I->amOnPage('/event?search=qui');
+        $I->amOnPage('/event');
         $I->seeResponseCodeIsSuccessful();
+        $I->fillField('search', 'qui');
+        $I->click('Rechercher');
         $I->seeCurrentRouteIs('app_event');
         $I->seeCurrentUrlMatches('/search=qui/');
     }
