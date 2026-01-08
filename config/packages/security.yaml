@@ -46,6 +46,7 @@ security:
     # Note: Only the *first* access control that matches will be used
     access_control:
         - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/event/create, roles: ROLE_ORGANISER }
         # - { path: ^/profile, roles: ROLE_USER }
 
 when@test:
