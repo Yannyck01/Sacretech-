@@ -26,4 +26,28 @@ final class IndexCest
         $I->click('Voir les détails', '.card');
         $I->seeResponseCodeIsSuccessful();
     }
+
+    public function sponsorsAreCorrectlySortedAlphabetically(ControllerTester $I): void
+    {
+        SponsorFactory::createSequence([
+            ['name' => 'Coca Cola'],
+            ['name' => 'Apple'],
+            ['name' => 'Tesla'],
+        ]);
+
+        $I->amOnPage('/sponsor');
+
+        $sponsorNames = array_map(
+            fn ($s) => trim($s),
+            $I->grabMultiple('h3.card-title')
+        );
+
+        $expectedOrder = [
+            'Apple',
+            'Coca Cola',
+            'Tesla',
+        ];
+
+        $I->assertEquals($expectedOrder, $sponsorNames);
+    }
 }
