@@ -23,17 +23,14 @@ final class EventController extends AbstractController
         #[MapQueryParameter] string $search = '',
         #[MapQueryParameter] ?string $type = null,
     ): Response {
-        $events = $eventRepository->findAll();
-        if ('' != $search) {
-            $events = $eventRepository->search($search);
-        } elseif (null != $type) {
-            $events = $eventRepository->findByType($type);
-        }
+        $upcomingEvents = $eventRepository->findByFilters($search, $type);
+        $pastEvents = $eventRepository->findByFilters($search, $type, false);
 
         return $this->render('event/index.html.twig', [
-            'events' => $events,
             'search' => $search,
             'type' => $type,
+            'upcomingevents' => $upcomingEvents,
+            'pastevents' => $pastEvents,
         ]);
     }
 
