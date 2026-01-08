@@ -26,7 +26,7 @@ class EventRepository extends ServiceEntityRepository
         }
         $qb->setParameter('now', new \DateTime());
         if (!empty($search)) {
-            $qb->andWhere('e.title LIKE :search OR e.description LIKE :search')
+            $qb->andWhere('e.name LIKE :search')
                 ->setParameter('search', '%'.$search.'%');
         }
         if ($type) {
