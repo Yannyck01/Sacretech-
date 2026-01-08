@@ -16,12 +16,13 @@ final class CreateCest
             'roles' => ['ROLE_ORGANISER'],
         ]);
 
-        $I->amLoggedInAs($organiser->object());
+        $I->amLoggedInAs($organiser);
         $I->amOnPage('/event/create');
         $I->seeResponseCodeIsSuccessful();
         $I->seeInTitle("Création d'un événement");
         $I->see("Création d'un événement", 'h1');
     }
+
 
 
 }
