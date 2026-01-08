@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Event;
 
-use App\Entity\Event;
 use App\Factory\EventFactory;
 use App\Tests\Support\ControllerTester;
 
@@ -62,5 +61,19 @@ final class IndexCest
         $I->seeCurrentUrlMatches('/search=qui/');
     }
 
+    public function searchResultRestrictsEventList(ControllerTester $I): void
+    {
+        $event1 = EventFactory::new()->create(['name' => 'Somnus qui']);
+        $event2 = EventFactory::new()->create(['name' => 'Linusqui']);
 
+        $I->amOnPage('/event?search=qui');
+        $I->seeResponseCodeIsSuccessful();
+
+        $namesList = $I->grabMultiple('.card-title');
+
+        $I->assertTrue(in_array($event1->getName(), $namesList), 'Event 1 attendu présent');
+        $I->assertTrue(in_array($event2->getName(), $namesList), 'Event 2 attendu présent');
+
+        $I->seeInField('search', 'qui');
+    }
 }
