@@ -10,16 +10,26 @@
 {% block main %}
     <div class="container my-5 pt-5">
         <h1 class="event-page-title">{{ block('title') }}</h1>
-        {% if is_granted('ROLE_ORGANISER') %}
-            <div class="d-flex justify-content-end mb-5">
-                <a href="{{ path('app_event_create') }}" class="btn btn-edit">
-                    <span class="material-symbols-outlined" style="vertical-align: middle;">add</span> Ajouter un événement
-                </a>
-            </div>
-        {% endif %}
+            <div class="d-flex justify-content-between mb-5">
+                <div class="d-flex gap-3">
+                    <a href="{{ path('app_event', {type: 'meetup'}) }}" class="btn btn-edit">
+                        Meetups
+                    </a>
+                    <a href="{{ path('app_event', {type: 'apero'}) }}" class="btn btn-edit">
+                        Apéros
+                    </a>
+                </div>
 
-        <h2>À venir</h2>
-        <div class="row">
+                {% if is_granted('ROLE_ORGANISER') %}
+                        <a href="{{ path('app_event_create') }}" class="btn btn-edit">
+                            <span class="material-symbols-outlined" style="vertical-align: middle;">add</span> Ajouter un événement
+                        </a>
+                {% endif %}
+            </div>
+
+
+        <h2 class="mb-5">À venir</h2>
+        <div class="row mb-5">
         {% for event in upcomingevents %}
             <div class="col-md-4 col-lg-4 mb-4">
                 <div class="card h-100 shadow-theme hover-card border-0 p-3">
@@ -53,7 +63,7 @@
         {% endfor %}
     </div>
 
-        <h2>Passés</h2>
+        <h2 class="mb-5">Passés</h2>
         <div class="row">
             {% for event in pastevents %}
                 <div class="col-md-4 col-lg-4 mb-4">
