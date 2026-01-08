@@ -20,9 +20,9 @@ class EventRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('e');
         if ($isUpcoming) {
-            $qb->andWhere('e.date >= :now');
+            $qb->andWhere('e.dateEvent >= :now');
         } else {
-            $qb->andWhere('e.date < :now');
+            $qb->andWhere('e.dateEvent < :now');
         }
         $qb->setParameter('now', new \DateTime());
         if (!empty($search)) {
@@ -33,7 +33,7 @@ class EventRepository extends ServiceEntityRepository
             $qb->andWhere('e.type = :type')
                 ->setParameter('type', $type);
         }
-        $qb->orderBy('e.date', $isUpcoming ? 'ASC' : 'DESC');
+        $qb->orderBy('e.dateEvent', $isUpcoming ? 'ASC' : 'DESC');
 
         return $qb->getQuery()->getResult();
     }
