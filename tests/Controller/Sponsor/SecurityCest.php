@@ -34,4 +34,16 @@ final class SecurityCest
         $I->amOnPage('/admin');
         $I->seeResponseCodeIs(403);
     }
+
+    public function simpleUserIsRestricted(ControllerTester $I): void
+    {
+        $user = MemberFactory::createOne(['roles' => ['ROLE_USER']])->_real();
+        $I->amLoggedInAs($user);
+
+        $I->amOnPage('/sponsor/new');
+        $I->seeResponseCodeIs(403);
+
+        $I->amOnPage('/admin');
+        $I->seeResponseCodeIs(403);
+    }
 }
