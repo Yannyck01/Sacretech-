@@ -16,47 +16,25 @@ class EventRepository extends ServiceEntityRepository
         parent::__construct($registry, Event::class);
     }
 
-    //    /**
-    //     * @return Event[] Returns an array of Event objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('e')
-    //            ->andWhere('e.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('e.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Event
-    //    {
-    //        return $this->createQueryBuilder('e')
-    //            ->andWhere('e.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
-
-    public function search(string $search): array
+    public function findByFilters(string $search = '', ?string $type = null, bool $isUpcoming = true): array
     {
         $qb = $this->createQueryBuilder('e');
-
-        if ('' !== trim($search)) {
-            $qb->where(
-                $qb->expr()->orX(
-                    $qb->expr()->like('e.name', ':text'),
-                )
-            )
-                ->setParameter('text', '%'.$search.'%');
+        if ($isUpcoming) {
+            $qb->andWhere('e.dateEvent >= :now');
+        } else {
+            $qb->andWhere('e.dateEvent < :now');
         }
+        $qb->setParameter('now', new \DateTime());
+        if (!empty($search)) {
+            $qb->andWhere('e.name LIKE :search')
+                ->setParameter('search', '%'.$search.'%');
+        }
+        if ($type) {
+            $qb->andWhere('e.typeEvent = :type')
+                ->setParameter('type', $type);
+        }
+        $qb->orderBy('e.dateEvent', $isUpcoming ? 'ASC' : 'DESC');
 
-        return $qb
-            ->orderBy('e.name', 'ASC')
-            ->getQuery()
-            ->getResult();
+        return $qb->getQuery()->getResult();
     }
 }
