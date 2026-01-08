@@ -28,4 +28,14 @@ final class UpdateCest
         $I->seeInTitle("Édition de l'événement ".$event->getName());
         $I->see("Édition de l'événement ".$event->getName(), 'h1');
     }
+
+    public function accessIsRestrictedToAuthenticatedUsers(ControllerTester $I): void
+    {
+        $event = EventFactory::createOne([
+            'name' => 'GameJam',
+        ]);
+
+        $I->amOnPage('/event/'.$event->getId().'/update');
+        $I->seeInCurrentUrl('/login');
+    }
 }
