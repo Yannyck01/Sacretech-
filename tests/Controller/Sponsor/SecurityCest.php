@@ -22,4 +22,16 @@ final class SecurityCest
         $I->amOnPage('/sponsor/new');
         $I->seeResponseCodeIsSuccessful();
     }
+
+    public function organiserCanAccessSponsorCrudButNotDashboard(ControllerTester $I): void
+    {
+        $organiser = MemberFactory::createOne(['roles' => ['ROLE_ORGANISER']])->_real();
+        $I->amLoggedInAs($organiser);
+
+        $I->amOnPage('/sponsor/new');
+        $I->seeResponseCodeIsSuccessful();
+
+        $I->amOnPage('/admin');
+        $I->seeResponseCodeIs(403);
+    }
 }
