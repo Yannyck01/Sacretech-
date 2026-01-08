@@ -30,7 +30,7 @@ class EventRepository extends ServiceEntityRepository
                 ->setParameter('search', '%'.$search.'%');
         }
         if ($type) {
-            $qb->andWhere('e.type = :type')
+            $qb->andWhere('e.typeEvent = :type')
                 ->setParameter('type', $type);
         }
         $qb->orderBy('e.dateEvent', $isUpcoming ? 'ASC' : 'DESC');
