@@ -38,7 +38,7 @@ final class EventFactory extends PersistentProxyObjectFactory
         return [
             'address' => self::faker()->streetAddress(),
             'city' => self::faker()->city(),
-            'dateEvent' => self::faker()->dateTime(),
+            'dateEvent' => self::faker()->dateTimeInInterval('-1 year', '+2 year'),
             'maxNPeople' => self::faker()->randomNumber(),
             'name' => self::faker()->text(30),
             'postalCode' => self::faker()->numerify('#####'),
