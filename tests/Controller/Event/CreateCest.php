@@ -23,6 +23,13 @@ final class CreateCest
         $I->see("Création d'un événement", 'h1');
     }
 
+    public function accessIsRestrictedToAuthenticatedUsers(ControllerTester $I): void
+    {
+        $I->amOnPage('/event/create');
+        $I->seeInCurrentUrl('/login');
+    }
+
+
 
 
 }
