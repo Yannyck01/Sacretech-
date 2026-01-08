@@ -4,18 +4,28 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Event;
 
+use App\Factory\EventFactory;
+use App\Factory\MemberFactory;
 use App\Tests\Support\ControllerTester;
 
 final class UpdateCest
 {
-    public function _before(ControllerTester $I): void
+    public function formShowsEventDataBeforeUpdating(ControllerTester $I): void
     {
-        // Code here will be executed before each test function.
-    }
+        $organiser = MemberFactory::createOne([
+            'email' => 'organiser@example.com',
+            'roles' => ['ROLE_ORGANISER'],
+        ]);
 
-    // All `public` methods will be executed as tests.
-    public function tryToTest(ControllerTester $I): void
-    {
-        // Write your test content here.
+        $I->amLoggedInAs($organiser);
+
+        $event = EventFactory::createOne([
+            'name' => 'La GameJam',
+        ]);
+
+        $I->amOnPage('/event/'.$event->getId().'/update');
+        $I->seeResponseCodeIsSuccessful();
+        $I->seeInTitle("Édition de l'événement ".$event->getName());
+        $I->see("Édition de l'événement ".$event->getName(), 'h1');
     }
 }
