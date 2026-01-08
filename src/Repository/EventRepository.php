@@ -16,94 +16,25 @@ class EventRepository extends ServiceEntityRepository
         parent::__construct($registry, Event::class);
     }
 
-    //    /**
-    //     * @return Event[] Returns an array of Event objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('e')
-    //            ->andWhere('e.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('e.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Event
-    //    {
-    //        return $this->createQueryBuilder('e')
-    //            ->andWhere('e.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
-
-    public function search(string $search): array
+    public function findByFilters(string $search = '', ?string $type = null, bool $isUpcoming = true): array
     {
         $qb = $this->createQueryBuilder('e');
-
-        if ('' !== trim($search)) {
-            $qb->where(
-                $qb->expr()->orX(
-                    $qb->expr()->like('e.name', ':text'),
-                )
-            )
-                ->setParameter('text', '%'.$search.'%');
+        if ($isUpcoming) {
+            $qb->andWhere('e.date >= :now');
+        } else {
+            $qb->andWhere('e.date < :now');
         }
-
-        return $qb
-            ->orderBy('e.name', 'ASC')
-            ->getQuery()
-            ->getResult();
-    }
-
-    /**
-     * @return Event[]
-     */
-    public function findPastEvent(int $year): array
-    {
-        $startOfYear = new \DateTime("$year-01-01");
-        $today = new \DateTime('today');
-
-        return $this->createQueryBuilder('e')
-            ->andWhere('e.dateEvent < :today')
-            ->andWhere('e.dateEvent >= :startOfYear')
-            ->setParameter('today', $today)
-            ->setParameter('startOfYear', $startOfYear)
-            ->orderBy('e.dateEvent', 'DESC')
-            ->getQuery()
-            ->getResult();
-    }
-
-    /**
-     * @return Event[]
-     */
-    public function findUpcomingEvent(): array
-    {
-        return $this->createQueryBuilder('e')
-            ->andWhere('e.dateEvent >= :today')
-            ->setParameter('today', new \DateTime('today'))
-            ->orderBy('e.dateEvent', 'ASC')
-            ->getQuery()
-            ->getResult();
-    }
-
-    /**
-     * @return Event[]
-     */
-    public function findByType(string $searchedType): array
-    {
-        $qb = $this->createQueryBuilder('e');
-        if ('' !== trim($searchedType)) {
-            $qb->where('UPPER(e.typeEvent) = UPPER(:searchedType)')
-                ->setParameter('searchedType', $searchedType);
+        $qb->setParameter('now', new \DateTime());
+        if (!empty($search)) {
+            $qb->andWhere('e.title LIKE :search OR e.description LIKE :search')
+                ->setParameter('search', '%'.$search.'%');
         }
-        $qb->orderBy('e.name', 'ASC');
-        $query = $qb->getQuery();
+        if ($type) {
+            $qb->andWhere('e.type = :type')
+                ->setParameter('type', $type);
+        }
+        $qb->orderBy('e.date', $isUpcoming ? 'ASC' : 'DESC');
 
-        return $query->getResult();
+        return $qb->getQuery()->getResult();
     }
 }
