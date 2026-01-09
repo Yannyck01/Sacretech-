@@ -5,7 +5,7 @@ namespace App\Controller;
 use App\Entity\Event;
 use App\Entity\Registration;
 use App\Form\EventType;
-use App\Repository\EventRepository; // AJOUT
+use App\Repository\EventRepository;
 use App\Repository\RegistrationRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -14,6 +14,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+
 
 final class EventController extends AbstractController
 {
@@ -125,6 +127,7 @@ final class EventController extends AbstractController
         return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
     }
 
+    #[IsGranted('ROLE_ORGANISER')]
     #[Route('/event/{id}/update',
         requirements: ['id' => '\d+'])]
     public function update(
@@ -149,6 +152,7 @@ final class EventController extends AbstractController
         );
     }
 
+    #[IsGranted('ROLE_ORGANISER')]
     #[Route('/event/create')]
     public function create(
         Request $request,
@@ -173,6 +177,7 @@ final class EventController extends AbstractController
         );
     }
 
+    #[IsGranted('ROLE_ORGANISER')]
     #[Route('/event/{id}/delete',
         requirements: ['id' => '\d+'])]
     public function delete(
