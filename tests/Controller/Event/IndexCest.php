@@ -27,27 +27,25 @@ final class IndexCest
         $I->seeCurrentRouteIs('app_event_show');
     }
 
-    public function eventSorted(ControllerTester $I): void
+    public function eventSortedByDate(ControllerTester $I): void
     {
         EventFactory::createSequence([
-            ['name' => 'Omega Event'],
-            ['name' => 'Alpha Event'],
-            ['name' => 'Delta Event'],
-            ['name' => 'Beta Event'],
-            ['name' => 'Gamma Event'],
+            ['name' => 'Futur Loin', 'dateEvent' => new \DateTime('+1 month')],
+            ['name' => 'Passé Vieux', 'dateEvent' => new \DateTime('-1 year')],
+            ['name' => 'Futur Proche', 'dateEvent' => new \DateTime('+2 days')],
+            ['name' => 'Passé Récent', 'dateEvent' => new \DateTime('-1 day')],
         ]);
 
         $expectedList = [
-            'Alpha Event',
-            'Beta Event',
-            'Delta Event',
-            'Gamma Event',
-            'Omega Event',
+            'Futur Proche',
+            'Futur Loin',
+            'Passé Récent',
+            'Passé Vieux',
         ];
 
         $I->amOnPage('/event');
         $I->seeResponseCodeIsSuccessful();
-        $actualList = $I->grabMultiple('.card-title');
+        $actualList = array_map('trim', $I->grabMultiple('.card-title'));
         $I->assertEquals($expectedList, $actualList);
     }
 
