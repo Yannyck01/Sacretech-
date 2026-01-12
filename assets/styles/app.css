@@ -1220,7 +1220,7 @@ footer {
     box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
     z-index: 9999;
     overflow: hidden;
-    display: flex;
+    display: none; /* le JS (display: flex quand ouvert) */
     flex-direction: column;
     font-family: Arial, sans-serif;
 }
