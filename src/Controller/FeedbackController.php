@@ -48,8 +48,10 @@ final class FeedbackController extends AbstractController
             $em->persist($feedback);
             $em->flush();
 
-            $this->addFlash('success', 'Votre avis a été enregistré.');
+            // On prépare le message ici
+            $this->addFlash('success', 'Votre avis a bien été mis à jour !');
 
+            // On redirige vers la page de l'événement (là où il y a la liste)
             return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
         }
 
