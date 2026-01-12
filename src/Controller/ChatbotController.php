@@ -21,6 +21,33 @@ class ChatbotController extends AbstractController
 
         $url = 'https://generativelanguage.googleapis.com/v1/models/gemini-2.0-flash:generateContent?key=' . $apiKey;
 
-        return $this->json($maReponse); // renvoi la reponse en brut ( en json )
+        try {
+            $response = $httpClient->request('POST', $url, [
+                'json' => [
+                    'contents' => [
+                        [
+                            'parts' => [
+                                ['text' => "Tu es l'assistant de Sacrée Tech. Réponds en 2 phrases max. Question : " . $userMessage]
+                            ]
+                        ]
+                    ]
+                ]
+            ]);
+
+            $result = $response->toArray();
+
+            // 2. Extraction de la réponse
+            if (isset($result['candidates'][0]['content']['parts'][0]['text'])) {
+                $aiText = $result['candidates'][0]['content']['parts'][0]['text'];
+            } else {
+                $aiText = "Je n'ai pas pu générer de réponse, mais je suis là pour vous aider !";
+            }
+
+            return new JsonResponse(['response' => $aiText]);
+
+        } catch (\Exception $e) {
+            // En cas d'erreur, on affiche le message pour comprendre ce qui bloque
+            return new JsonResponse(['response' => "Désolé, j'ai une erreur : " . $e->getMessage()]);
+        }
     }
 }
