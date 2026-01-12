@@ -120,6 +120,7 @@ final class FeedbackController extends AbstractController
     public function list(Event $event, FeedbackRepository $repo): Response
     {
         $feedbacks = $repo->findFeedbacksByEvent($event);
+        $averageGrade = $repo->getAverageGradeByEvent($event);
 
         return $this->render('feedback/list.html.twig', [
             'event' => $event,
