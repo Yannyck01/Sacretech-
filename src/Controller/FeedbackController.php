@@ -35,7 +35,12 @@ final class FeedbackController extends AbstractController
         // On cherche si un avis existe déjà pour cette inscription
         $feedback = $feedbackRepo->findOneBy(['registration' => $registration]);
 
-        if (!$feedback) {
+        if ($feedback) {
+            // On affiche l'info uniquement si l'utilisateur arrive sur la page (GET)
+            if ($request->isMethod('GET')) {
+                $this->addFlash('info', 'Vous modifiez votre avis existant.');
+            }
+        } else {
             $feedback = new Feedback();
             $feedback->setRegistration($registration);
         }
