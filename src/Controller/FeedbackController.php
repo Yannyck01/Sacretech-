@@ -27,7 +27,7 @@ final class FeedbackController extends AbstractController
         $registration = $regRepo->findOneBy(['event' => $event]);
 
         if (!$registration) {
-            $this->addFlash('error', 'Aucune inscription trouvée pour cet événement en base de données.');
+            $this->addFlash('error', 'Vous devez être inscrit pour laisser un avis.');
 
             return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
         }
