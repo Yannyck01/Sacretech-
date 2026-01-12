@@ -1,10 +1,7 @@
 <?php
 
-// src/Controller/ChatbotController.php
-
 namespace App\Controller;
 
-use App\Service\ChatbotLogic;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
