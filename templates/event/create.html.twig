@@ -37,6 +37,37 @@
                     </div>
                 </div>
             </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-lg {{ form.vars.value.id ? 'btn-warning' : 'btn-success' }}">
+                    {{ form.vars.value.id ? 'Mettre à jour' : 'Envoyer' }}
+                </button>
+                <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-lg btn-outline-secondary">Annuler</a>
+            </div>
+
+            {{ form_end(form) }}
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // On cherche l'élément de l'alerte
+            const flashAlert = document.getElementById('flash-alert');
+
+            if (flashAlert) {
+                // On attend 7000 millisecondes (7 secondes)
+                setTimeout(function() {
+                    // On vérifie si Bootstrap est chargé pour utiliser son API de fermeture
+                    if (typeof bootstrap !== 'undefined') {
+                        const bsAlert = new bootstrap.Alert(flashAlert);
+                        bsAlert.close();
+                    } else {
+                        // Fallback si Bootstrap JS n'est pas prêt : simple disparition
+                        flashAlert.style.opacity = '0';
+                        setTimeout(() => flashAlert.remove(), 500);
+                    }
+                }, 7000);
+            }
+        });
+    </script>
 {% endblock %}
