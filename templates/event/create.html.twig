@@ -15,15 +15,25 @@
 {% endblock %}
 
 {% block main %}
-    <div class="container mt-5">
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                <div class="card shadow-sm">
-                    <div class="card-header text-white" style="background-color: var(--primary-red);">
-                        <h1 class="h3 mb-0">Création d'un événement</h1>
-                    </div>
-                    <div class="card-body">
-                        {{ include('event/_form.html.twig', {'form': form, 'submit_label': 'Créer un événement'}, with_context = false) }}
+    <div class="container mt-4">
+
+        {# Flash popup #}
+        <div id="flash-wrapper">
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ label == 'info' ? 'warning' : 'success' }} alert-dismissible fade show shadow-sm border-0 mb-4"
+                         role="alert"
+                         id="flash-alert">
+                        <div class="d-flex align-items-center">
+                            <span class="material-symbols-outlined me-2">
+                                {{ label == 'info' ? 'edit_note' : 'check_circle' }}
+                            </span>
+                            <div>
+                                <strong>Info :</strong> {{ message }}
+                            </div>
+                        </div>
+                        {# bouton croix pour fermer le pop-up #}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 </div>
             </div>
