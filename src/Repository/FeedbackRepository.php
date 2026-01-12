@@ -16,7 +16,21 @@ class FeedbackRepository extends ServiceEntityRepository
         parent::__construct($registry, Feedback::class);
     }
 
-    public function findFeedbacksByEvent($event): array
+    public function getAverageGradeByEvent(Event $event): ?float
+    {
+        return $this->createQueryBuilder('f')
+            ->select('AVG(f.grade)')
+            ->join('f.registration', 'r')
+            ->where('r.event = :event')
+            ->setParameter('event', $event)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    /**
+     * Récupère tous les feedbacks d'un événement.
+     */
+    public function findFeedbacksByEvent(Event $event): array
     {
         return $this->createQueryBuilder('f')
             ->join('f.registration', 'r')
