@@ -1,26 +1,51 @@
-<div class="feedback-list">
-    {% if feedbacks is empty %}
-        <div class="alert alert-light text-center border">Aucun avis pour le moment.</div>
-    {% else %}
-        <div class="row">
-            {% for feedback in feedbacks %}
-                <div class="col-md-6 mb-4">
-                    <div class="card shadow h-100 border-0">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between mb-2">
-                                <h6 class="fw-bold">{{ feedback.registration.member.email|split('@')[0]|capitalize }}</h6>
-                                <small class="text-muted">{{ feedback.date|date('d/m/Y') }}</small>
-                            </div>
-                            <div class="mb-2">
-                                {% for i in 1..5 %}
-                                    <span style="color: {{ i <= feedback.grade ? '#ffc107' : '#e4e5e9' }}; font-size: 1.2rem;">★</span>
-                                {% endfor %}
-                            </div>
-                            <p class="card-text text-muted">"{{ feedback.comment }}"</p>
-                        </div>
-                    </div>
+{# templates/feedback/list.html.twig #}
+
+<div class="feedback-container">
+    {% if average %}
+        <div class="mb-5 p-4 border-0 shadow-sm rounded bg-white text-center">
+            <h5 class="text-muted fw-normal mb-2">Note moyenne</h5>
+            <div class="d-flex justify-content-center align-items-center gap-3">
+                <div>
+                    {% for i in 1..5 %}
+                        <span style="color: {{ i <= average|round ? '#ffc107' : '#e4e5e9' }}; font-size: 2rem;">★</span>
+                    {% endfor %}
                 </div>
-            {% endfor %}
+                <div class="h3 mb-0 fw-bold">{{ average }}/5</div>
+            </div>
         </div>
     {% endif %}
+
+    <div class="row">
+        {% for feedback in feedbacks %}
+            <div class="col-md-6 mb-4">
+                <div class="card shadow h-100 border-0">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between mb-2">
+                            <h6 class="fw-bold">{{ feedback.registration.member.email|split('@')[0]|capitalize }}</h6>
+                            <small class="text-muted">{{ feedback.date|date('d/m/Y') }}</small>
+                        </div>
+
+                        <div class="mb-2">
+                            {% for i in 1..5 %}
+                                <span style="color: {{ i <= feedback.grade ? '#ffc107' : '#e4e5e9' }}; font-size: 1.2rem;">★</span>
+                            {% endfor %}
+                        </div>
+
+                        <p class="card-text text-muted flex-grow-1">"{{ feedback.comment }}"</p>
+
+                        {% if app.user and feedback.registration.member == app.user %}
+                            <div class="mt-3 pt-3 border-top d-flex justify-content-end gap-2">
+                                <a href="{{ path('app_feedback_edit', {id: feedback.id}) }}" class="btn btn-sm btn-outline-warning">Modifier</a>
+
+                                <form method="post" action="{{ path('app_feedback_delete', {id: feedback.id}) }}" onsubmit="return confirm('Supprimer ?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ feedback.id) }}">
+                                    <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                                </form>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
 </div>
