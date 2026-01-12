@@ -1213,6 +1213,7 @@ footer {
     right: 20px;
     width: 350px;
     max-width: 90vw;
+    height: 450px;
     background: white;
     border: 1px solid var(--primary-red);
     border-radius: 12px;
