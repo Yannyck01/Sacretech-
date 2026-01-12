@@ -69,6 +69,7 @@ final class FeedbackController extends AbstractController
         return $this->render('feedback/create.html.twig', [
             'event' => $event,
             'form' => $form->createView(),
+            'feedback' => $feedback,
         ]);
     }
 
