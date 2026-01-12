@@ -64,3 +64,13 @@ function addButtons(buttons) {
     });
     container.scrollTop = container.scrollHeight;
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    const alerts = document.querySelectorAll('.alert-dismissible');
+    alerts.forEach(alert => {
+        setTimeout(() => {
+            alert.classList.remove('show');
+            setTimeout(() => alert.remove(), 500);
+        }, 5000);
+    });
+});
