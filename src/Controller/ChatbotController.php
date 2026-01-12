@@ -12,8 +12,8 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class ChatbotController extends AbstractController
 {
-    #[Route('/api/chat', name: 'app_api_chat', methods: ['POST'])]
-    public function ask(Request $request, ChatbotLogic $botLogic): JsonResponse
+    #[Route('/chatbot/ask', name: 'app_chatbot_ask', methods: ['POST'])]
+    public function ask(Request $request, HttpClientInterface $httpClient): JsonResponse
     {
         $contenuBrut = $request->getContent();
         $donnees = json_decode($contenuBrut, true);
