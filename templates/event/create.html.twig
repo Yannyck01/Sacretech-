@@ -1,6 +1,8 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Création d'un événement{% endblock %}
+{% block title %}
+    {% if form.vars.value.id %}Modifier mon avis{% else %}Donner un avis{% endif %}
+{% endblock %}
 
 
 {% block main %}
