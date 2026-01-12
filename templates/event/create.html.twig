@@ -4,6 +4,15 @@
     {% if form.vars.value.id %}Modifier mon avis{% else %}Donner un avis{% endif %}
 {% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        /* Animation de fondu pour l'alerte */
+        .alert {
+            transition: opacity 0.5s ease-out;
+        }
+    </style>
+{% endblock %}
 
 {% block main %}
     <div class="container mt-5">
