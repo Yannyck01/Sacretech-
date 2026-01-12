@@ -73,7 +73,50 @@ final class FeedbackController extends AbstractController
         ]);
     }
 
-    // Utilisé par le render(controller(...)) dans show.html.twig
+    #[Route('/feedback/{id}/edit', name: 'app_feedback_edit', methods: ['GET', 'POST'])]
+    public function edit(Feedback $feedback, Request $request, EntityManagerInterface $em): Response
+    {
+        // Sécurité : on vérifie que le membre de l'inscription est bien l'utilisateur connecté
+        if ($feedback->getRegistration()->getMember() !== $this->getUser()) {
+            throw $this->createAccessDeniedException("Vous n'avez pas le droit de modifier cet avis.");
+        }
+
+        $form = $this->createForm(FeedbackType::class, $feedback);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+            $this->addFlash('success', 'Avis mis à jour.');
+
+            return $this->redirectToRoute('app_event_show', [
+                'id' => $feedback->getRegistration()->getEvent()->getId(),
+            ]);
+        }
+
+        return $this->render('feedback/create.html.twig', [
+            'event' => $feedback->getRegistration()->getEvent(),
+            'form' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/feedback/{id}/delete', name: 'app_feedback_delete', methods: ['POST'])]
+    public function delete(Feedback $feedback, Request $request, EntityManagerInterface $em): Response
+    {
+        if ($feedback->getRegistration()->getMember() !== $this->getUser()) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if ($this->isCsrfTokenValid('delete'.$feedback->getId(), $request->request->get('_token'))) {
+            $em->remove($feedback);
+            $em->flush();
+            $this->addFlash('success', 'Avis supprimé.');
+        }
+
+        return $this->redirectToRoute('app_event_show', [
+            'id' => $feedback->getRegistration()->getEvent()->getId(),
+        ]);
+    }
+
     public function list(Event $event, FeedbackRepository $repo): Response
     {
         $feedbacks = $repo->findFeedbacksByEvent($event);
