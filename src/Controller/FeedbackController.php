@@ -23,8 +23,14 @@ final class FeedbackController extends AbstractController
         FeedbackRepository $feedbackRepo,
         EntityManagerInterface $em,
     ): Response {
-        // On récupère la ligne que j'ai créée en SQL ---
-        $registration = $regRepo->findOneBy(['event' => $event]);
+        if (!$this->getUser()) {
+            return $this->render('feedback/error.html.twig', ['event' => $event]);
+        }
+
+        $registration = $regRepo->findOneBy([
+            'event' => $event,
+            'member' => $this->getUser(),
+        ]);
 
         if (!$registration) {
             $this->addFlash('error', 'Vous devez être inscrit pour laisser un avis.');
