@@ -122,7 +122,9 @@ final class FeedbackController extends AbstractController
         $feedbacks = $repo->findFeedbacksByEvent($event);
 
         return $this->render('feedback/list.html.twig', [
+            'event' => $event,
             'feedbacks' => $feedbacks,
+            'average' => $averageGrade ? round($averageGrade, 1) : null,
         ]);
     }
 }
