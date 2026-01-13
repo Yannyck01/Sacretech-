@@ -1,5 +1,3 @@
-{# templates/feedback/list.html.twig #}
-
 <div class="feedback-container">
     {% if average %}
         <div class="mb-5 p-4 border-0 shadow-sm rounded bg-white text-center">
@@ -21,7 +19,9 @@
                 <div class="card shadow h-100 border-0">
                     <div class="card-body d-flex flex-column">
                         <div class="d-flex justify-content-between mb-2">
-                            <h6 class="fw-bold">{{ feedback.registration.member.email|split('@')[0]|capitalize }}</h6>
+                            <h6 class="fw-bold">
+                                {{ feedback.registration.member.email|split('@')[0]|capitalize }}
+                            </h6>
                             <small class="text-muted">{{ feedback.date|date('d/m/Y') }}</small>
                         </div>
 
@@ -35,9 +35,11 @@
 
                         {% if app.user and feedback.registration.member == app.user %}
                             <div class="mt-3 pt-3 border-top d-flex justify-content-end gap-2">
-                                <a href="{{ path('app_feedback_edit', {id: feedback.id}) }}" class="btn btn-sm btn-outline-warning">Modifier</a>
+                                <a href="{{ path('app_create_feedback', {id: event.id}) }}" class="btn btn-sm btn-outline-warning">
+                                    Modifier
+                                </a>
 
-                                <form method="post" action="{{ path('app_feedback_delete', {id: feedback.id}) }}" onsubmit="return confirm('Supprimer ?');">
+                                <form method="post" action="{{ path('app_feedback_delete', {id: feedback.id}) }}" onsubmit="return confirm('Supprimer cet avis ?');">
                                     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ feedback.id) }}">
                                     <button class="btn btn-sm btn-outline-danger">Supprimer</button>
                                 </form>
