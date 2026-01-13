@@ -89,4 +89,11 @@ final class IndexCest
         $I->amOnPage('/member/'.$m2->getId().'/change-password');
         $I->seeResponseCodeIs(403);
     }
+
+    public function anonymousCannotAccessDelete(ControllerTester $I): void
+    {
+        $member = MemberFactory::createOne();
+        $I->amOnPage('/member/'.$member->getId().'/delete');
+        $I->seeInCurrentUrl('/login');
+    }
 }
