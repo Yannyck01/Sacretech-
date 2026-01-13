@@ -25,8 +25,8 @@ class Registration
     #[ORM\Column]
     private bool $present = false;
 
-    #[ORM\OneToMany(mappedBy: 'registration', targetEntity: Feedback::class, orphanRemoval: true)]
-    private Collection $views;
+    #[ORM\OneToOne(mappedBy: 'registration', targetEntity: Feedback::class, cascade: ['persist', 'remove'])]
+    private ?Feedback $feedback = null;
 
     public function __construct()
     {
