@@ -16,4 +16,13 @@ final class IndexCest
         $I->seeInCurrentUrl('/login');
     }
 
+    public function memberCanSeeHisOwnProfile(ControllerTester $I): void
+    {
+        $member = MemberFactory::new()->create(['firstName' => 'Maud', 'lastName' => 'Kauffmann']);
+        $I->amLoggedInAs($member);
+        $I->amOnPage('/member/'.$member->getId());
+        $I->seeResponseCodeIsSuccessful();
+        $I->see('Maud');
+        $I->see('Kauffmann');
+    }
 }
