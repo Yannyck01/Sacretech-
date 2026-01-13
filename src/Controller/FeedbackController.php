@@ -71,4 +71,24 @@ final class FeedbackController extends AbstractController
             'feedbacks' => $feedbacks,
         ]);
     }
+
+    #[Route('/feedback/{id}/delete', name: 'app_delete_feedback', methods: ['POST'])]
+    public function delete(Feedback $feedback, Request $request, EntityManagerInterface $em): Response
+    {
+        if ($feedback->getRegistration()->getMember() !== $this->getUser()) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if ($this->isCsrfTokenValid('delete'.$feedback->getId(), $request->request->get('_token'))) {
+            $eventId = $feedback->getRegistration()->getEvent()->getId();
+            $em->remove($feedback);
+            $em->flush();
+
+            $this->addFlash('success', 'Votre avis a été supprimé.');
+
+            return $this->redirectToRoute('app_event_show', ['id' => $eventId]);
+        }
+
+        return $this->redirectToRoute('app_home');
+    }
 }
