@@ -75,14 +75,11 @@ class ChatbotLogic
             ];
         }
 
-        if (str_contains($message, 'inscription') || str_contains($message, 'inscrire')) {
-            return [
-                'reply' => 'Vous pouvez vous inscrire à notre événement phare ici :',
-                'buttons' => [
-                    ['label' => "S'inscrire à l'événement", 'url' => $this->urlGenerator->generate('app_event')],
-                ],
-            ];
-        }
+        return [
+            'reply' => implode(' ', $replies) ?: 'Que souhaitez-vous faire ?',
+            'buttons' => array_values(array_unique($buttons, SORT_REGULAR)),
+        ];
+    }
 
     private function match(string $msg, array $keywords): bool
     {
