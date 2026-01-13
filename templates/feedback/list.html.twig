@@ -16,7 +16,23 @@
                                     <span style="color: {{ i <= feedback.grade ? '#ffc107' : '#e4e5e9' }}; font-size: 1.2rem;">★</span>
                                 {% endfor %}
                             </div>
-                            <p class="card-text text-muted">"{{ feedback.comment }}"</p>
+                            <p class="card-text text-muted flex-grow-1">"{{ feedback.comment }}"</p>
+
+                            {# Actions : Modifier / Supprimer #}
+                            {% if app.user and feedback.registration.member == app.user %}
+                                <div class="d-flex justify-content-end gap-2 mt-3 pt-3 border-top">
+                                    <a href="{{ path('app_create_feedback', {id: feedback.registration.event.id}) }}" class="btn btn-sm btn-outline-primary rounded-pill d-flex align-items-center">
+                                        <span class="material-symbols-outlined me-1" style="font-size: 16px;">edit</span> Modifier
+                                    </a>
+
+                                    <form method="post" action="{{ path('app_delete_feedback', {id: feedback.id}) }}" onsubmit="return confirm('Voulez-vous vraiment supprimer cet avis ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ feedback.id) }}">
+                                        <button class="btn btn-sm btn-outline-danger rounded-pill d-flex align-items-center">
+                                            <span class="material-symbols-outlined me-1" style="font-size: 16px;">delete</span> Supprimer
+                                        </button>
+                                    </form>
+                                </div>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
