@@ -38,4 +38,21 @@ final class UpdateCest
         $I->amOnPage('/event/'.$event->getId().'/update');
         $I->seeInCurrentUrl('/login');
     }
+
+    public function accessIsRestrictedToOrganisers(ControllerTester $I): void
+    {
+        $event = EventFactory::createOne([
+            'name' => 'Test Event',
+        ]);
+
+        $user = MemberFactory::createOne([
+            'email' => 'user@example.com',
+            'roles' => ['ROLE_USER'],
+        ]);
+
+        $I->amLoggedInAs($user);
+        $I->amOnPage('/event/'.$event->getId().'/update');
+        $I->seeResponseCodeIs(403);
+    }
+
 }
