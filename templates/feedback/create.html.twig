@@ -1,9 +1,7 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Donner un avis{% endblock %}
-
-{% block stylesheets %}
-    {{ parent() }}
+{% block title %}
+    {% if form.vars.value.id %}Modifier mon avis{% else %}Donner un avis{% endif %}
 {% endblock %}
 
 {% block main %}
