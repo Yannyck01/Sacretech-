@@ -107,11 +107,13 @@
                             </p>
 
                             <p class="event-date">
-                                <span class="material-symbols-outlined" style="vertical-align: middle;">calendar_month</span>{{ event.dateEvent|date('d/m/Y') }}
+                                <span class="material-symbols-outlined" style="vertical-align: middle;">calendar_month</span>
+                                {{ event.dateEvent|date('d/m/Y') }}
                             </p>
 
                             <p>
-                                <span class="material-symbols-outlined" style="vertical-align: middle;">schedule</span>{{ event.startTime|date('H:i') }}
+                                <span class="material-symbols-outlined" style="vertical-align: middle;">schedule</span>
+                                {{ event.startTime|date('H:i') }}
                             </p>
 
                             <div class="mt-auto text-center">
