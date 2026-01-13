@@ -39,4 +39,21 @@ final class DeleteCest
         $I->seeInCurrentUrl('/login');
     }
 
+    public function accessIsRestrictedToOrganisers(ControllerTester $I): void
+    {
+        $event = EventFactory::createOne([
+            'name' => 'Soirée Test',
+        ]);
+
+        $user = MemberFactory::createOne([
+            'email' => 'user@example.com',
+            'roles' => ['ROLE_USER'],
+        ]);
+
+        $I->amLoggedInAs($user);
+        $I->amOnPage('/event/'.$event->getId().'/delete');
+        $I->seeResponseCodeIs(403);
+    }
+
+
 }
