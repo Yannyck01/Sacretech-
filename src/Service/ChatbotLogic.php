@@ -84,14 +84,12 @@ class ChatbotLogic
             ];
         }
 
-        if (str_contains($message, 'connexion') || str_contains($message, 'connecter')) {
-            return [
-                'reply' => 'Gestion de votre compte :',
-                'buttons' => [
-                    ['label' => 'Se connecter', 'url' => $this->urlGenerator->generate('app_login')],
-                    ['label' => 'Se déconnecter', 'url' => $this->urlGenerator->generate('app_logout')],
-                ],
-            ];
+    private function match(string $msg, array $keywords): bool
+    {
+        foreach ($keywords as $k) {
+            if (str_contains($msg, $k)) {
+                return true;
+            }
         }
 
         return [
