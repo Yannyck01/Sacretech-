@@ -1203,19 +1203,17 @@ footer {
 
 #chat-window {
     position: fixed;
-    bottom: 90px;
+    bottom: 80px;
     right: 20px;
-    width: 350px;
-    max-width: 90vw;
+    width: 300px;
+    height: 400px;
     background: white;
-    border: 1px solid var(--primary-red);
-    border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
-    z-index: 9999;
-    overflow: hidden;
-    display: flex;
+    border: 1px solid #ddd;
+    border-radius: 10px;
     flex-direction: column;
-    font-family: Arial, sans-serif;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 #chat-header {
