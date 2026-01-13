@@ -21,12 +21,49 @@ class ChatbotLogic
 
         if (str_contains($message, 'mot de passe') || str_contains($message, 'mdp')) {
             if (!$userId) {
-                return [
-                    'reply' => 'Vous devez être connecté pour modifier votre profil.',
-                    'buttons' => [['label' => 'Se connecter', 'url' => $this->urlGenerator->generate('app_login')]],
-                ];
+                $replies[] = "Connectez-vous pour gérer votre profil.";
+                $buttons[] = ['label' => 'Se connecter', 'url' => $this->urlGenerator->generate('app_login')];
+            } else {
+                $replies[] = "Gestion de votre compte (ID: $userId) :";
+                $buttons[] = ['label' => 'Mon profil', 'url' => $this->urlGenerator->generate('app_member_show', ['id' => $userId])];
+                $buttons[] = ['label' => 'Modifier MDP', 'url' => $this->urlGenerator->generate('app_member_edit', ['id' => $userId])];
             }
+        }
 
+        if ($this->match($message, ['inscription', 'inscrire', 'participer', 'rejoindre'])) {
+            $replies[] = "Consultez nos événements pour vous inscrire.";
+            $buttons[] = ['label' => "Événements", 'url' => $this->urlGenerator->generate('app_event')];
+        }
+
+        if ($this->match($message, ['désinscrire', 'desinscription', 'annuler'])) {
+            $replies[] = "Pour annuler, allez sur la page de l'événement.";
+            $buttons[] = ['label' => "Mes événements", 'url' => $this->urlGenerator->generate('app_event')];
+        }
+
+        if ($this->match($message, ['apéro', 'apero', 'boire', 'verre'])) {
+            $replies[] = "Voici les prochains apéros :";
+            $buttons[] = ['label' => 'Voir les Apéros', 'url' => $this->urlGenerator->generate('app_event', ['type' => 'Apéro'])];
+        }
+
+        if ($this->match($message, ['meetup', 'meetups', 'conférence', 'tech'])) {
+            $replies[] = "Voici nos Meetups techniques :";
+            $buttons[] = ['label' => 'Voir les Meetups', 'url' => $this->urlGenerator->generate('app_event', ['type' => 'Meetup'])];
+        }
+
+        if ($this->match($message, ['connexion', 'connecter'])) {
+            $buttons[] = ['label' => 'Connexion', 'url' => $this->urlGenerator->generate('app_login')];
+        }
+
+        if ($this->match($message, ['déconnexion', 'deconnecter'])) {
+            $buttons[] = ['label' => 'Déconnexion', 'url' => $this->urlGenerator->generate('app_logout')];
+        }
+
+        if ($this->match($message, ['avis', 'feedback', 'noter'])) {
+            $replies[] = "Laissez un avis sur nos événements passés.";
+            $buttons[] = ['label' => 'Événements', 'url' => $this->urlGenerator->generate('app_event')];
+        }
+
+        if (empty($replies) && empty($buttons)) {
             return [
                 'reply' => "Voici les liens pour votre profil (ID: $userId) :",
                 'buttons' => [
