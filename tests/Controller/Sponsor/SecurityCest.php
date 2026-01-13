@@ -13,7 +13,7 @@ final class SecurityCest
     public function adminCanAccessEverything(ControllerTester $I): void
     {
         $sponsor = SponsorFactory::createOne();
-        $admin = MemberFactory::createOne(['roles' => ['ROLE_ADMIN']])->_real();
+        $admin = MemberFactory::createOne(['roles' => ['ROLE_ADMIN']]);
         $I->amLoggedInAs($admin);
 
         $I->amOnPage('/admin');
@@ -25,7 +25,7 @@ final class SecurityCest
 
     public function organiserCanAccessSponsorCrudButNotDashboard(ControllerTester $I): void
     {
-        $organiser = MemberFactory::createOne(['roles' => ['ROLE_ORGANISER']])->_real();
+        $organiser = MemberFactory::createOne(['roles' => ['ROLE_ORGANISER']]);
         $I->amLoggedInAs($organiser);
 
         $I->amOnPage('/sponsor/new');
@@ -37,7 +37,7 @@ final class SecurityCest
 
     public function simpleUserIsRestricted(ControllerTester $I): void
     {
-        $user = MemberFactory::createOne(['roles' => ['ROLE_USER']])->_real();
+        $user = MemberFactory::createOne(['roles' => ['ROLE_USER']]);
         $I->amLoggedInAs($user);
 
         $I->amOnPage('/sponsor/new');
