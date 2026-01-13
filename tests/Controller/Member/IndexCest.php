@@ -31,6 +31,7 @@ final class IndexCest
         $m1 = MemberFactory::createOne();
         $m2 = MemberFactory::createOne();
         $I->amLoggedInAs($m1);
+        $I->amOnPage('/member/'.$m2->getId());
         $I->seeResponseCodeIs(403);
     }
 }
