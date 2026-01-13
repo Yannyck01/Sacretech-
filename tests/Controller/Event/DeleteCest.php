@@ -31,7 +31,7 @@ final class DeleteCest
 
     public function accessIsRestrictedToAuthenticatedUsers(ControllerTester $I): void
     {
-        $event = EventFactory::new()->create([
+        $event = EventFactory::createOne([
             'name' => 'Soirée Test',
         ]);
 
