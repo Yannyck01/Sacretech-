@@ -1254,7 +1254,7 @@ footer {
 
 .bot-msg {
     align-self: flex-start;
-    background-color: #e9ecef;
+    background: #f1f1f1;
     color: #333;
     border-radius: 18px 18px 18px 0;
 }
