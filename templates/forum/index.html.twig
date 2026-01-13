@@ -22,7 +22,8 @@
                             {{ topic.createdAt ? topic.createdAt|date('d/m/Y H:i') : '' }}
                             </p>
                             <p class="mb-1">{{ topic.content|slice(0, 100) }}...</p>
-                            <p class="fw-bold m-3">Par
+                            <p class="fw-bold m-3">
+                                <span class="material-symbols-outlined" style="vertical-align: middle;">article_person</span>
                                 <span class="text-uppercase">{{ topic.author.lastname }}</span>
                                 <span>{{ topic.author.firstname }}</span>
                             </p>
