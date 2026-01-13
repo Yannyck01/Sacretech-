@@ -1192,19 +1192,13 @@ footer {
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    font-size: 30px;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    z-index: 9999;
-    transition: transform 0.3s ease;
-}
-
-#chat-btn:hover {
-    transform: scale(1.1);
-    background-color: var(--primary-red-hover);
+    font-size: 24px;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 #chat-window {
