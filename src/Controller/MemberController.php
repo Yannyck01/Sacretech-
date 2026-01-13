@@ -66,6 +66,10 @@ final class MemberController extends AbstractController
     #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function show(Member $member, RegistrationRepository $registrationRepository): Response
     {
+        if ($this->getUser()->getId() !== $member->getId()) {
+            throw $this->createAccessDeniedException();
+        }
+
         $upcomingRegistrations = $registrationRepository->findUpcomingByMember($member);
         $pastRegistrations = $registrationRepository->findPastByMemberAndYear($member, (int) date('Y'));
 
