@@ -1225,7 +1225,7 @@ footer {
 }
 
 #chat-messages {
-    height: 320px;
+    flex-grow: 1;
     overflow-y: auto;
     padding: 15px;
     display: flex;
