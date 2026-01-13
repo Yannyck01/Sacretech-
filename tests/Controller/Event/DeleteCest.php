@@ -28,4 +28,15 @@ final class DeleteCest
         $I->see('Voulez-vous supprimer', 'h1');
         $I->see('Soirée Test', 'h1');
     }
+
+    public function accessIsRestrictedToAuthenticatedUsers(ControllerTester $I): void
+    {
+        $event = EventFactory::new()->create([
+            'name' => 'Soirée Test',
+        ]);
+
+        $I->amOnPage('/event/'.$event->getId().'/delete');
+        $I->seeInCurrentUrl('/login');
+    }
+
 }
