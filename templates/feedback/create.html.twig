@@ -24,11 +24,11 @@
             {{ form_errors(form.grade) }}
         </div>
 
-        <div class="mb-3">
-            {{ form_label(form.comment) }}
-            {{ form_widget(form.comment, {'attr': {'class': 'form-control', 'rows': '5'}}) }}
-            {{ form_errors(form.comment) }}
-        </div>
+            <div class="mb-4">
+                {{ form_label(form.comment, 'Votre commentaire', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                {{ form_widget(form.comment) }}
+                {{ form_errors(form.comment) }}
+            </div>
 
         <button type="submit" class="btn btn-success">Envoyer</button>
         <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-secondary">Annuler</a>
