@@ -24,7 +24,7 @@ export default class extends Controller {
                 month: "Mois",
                 week: "Semaine",
                 day: "Jour",
-                list: "Liste"
+                list: "Liste",
             },
             editable: false,
             events: this.urlValue,
