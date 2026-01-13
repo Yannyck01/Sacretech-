@@ -63,6 +63,7 @@ final class MemberController extends AbstractController
 
     // Détails d'un membre
     #[Route('/member/{id}', name: 'app_member_show')]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function show(Member $member, RegistrationRepository $registrationRepository): Response
     {
         $upcomingRegistrations = $registrationRepository->findUpcomingByMember($member);

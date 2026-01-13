@@ -9,9 +9,10 @@ use App\Tests\Support\ControllerTester;
 
 final class IndexCest
 {
-    public function indexRedirectsAnonymousToLogin(ControllerTester $I): void
+    public function anonymousIsRedirectedToLoginOnProfile(ControllerTester $I): void
     {
-        $I->amOnPage('/member');
+        $member = MemberFactory::createOne();
+        $I->amOnPage('/member/'.$member->getId());
         $I->seeInCurrentUrl('/login');
     }
 
