@@ -35,6 +35,29 @@
                         {# bouton croix pour fermer le pop-up #}
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+
+        <div class="card shadow-sm border-0 p-4">
+            <h1 class="h3 mb-4">
+                {% if form.vars.value.id %}
+                    Modifier mon avis sur <strong>{{ event.name }}</strong>
+                {% else %}
+                    Donner un avis sur <strong>{{ event.name }}</strong>
+                {% endif %}
+            </h1>
+
+            {{ form_start(form) }}
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">Note</label>
+                <div class="rating-group">
+                    {% for star in form.grade|reverse %}
+                        <input type="radio" id="{{ star.vars.id }}" name="{{ star.vars.full_name }}"
+                               value="{{ star.vars.value }}" {% if star.vars.checked %}checked{% endif %}>
+                        <label for="{{ star.vars.id }}">★</label>
+                    {% endfor %}
                 </div>
             </div>
 
