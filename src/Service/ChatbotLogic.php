@@ -16,8 +16,10 @@ class ChatbotLogic
 
     public function analyze(string $message, ?UserInterface $user): array
     {
-        $message = strtolower($message);
+        $message = mb_strtolower($message);
         $userId = $user ? $user->getId() : null;
+        $replies = [];
+        $buttons = [];
 
         if (str_contains($message, 'mot de passe') || str_contains($message, 'mdp')) {
             if (!$userId) {
