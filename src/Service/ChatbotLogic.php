@@ -2,16 +2,17 @@
 
 namespace App\Service;
 
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class ChatbotLogic
 {
-    private $urlGenerator;
+    private $client;
+    private $apiKey;
 
-    public function __construct(UrlGeneratorInterface $urlGenerator)
+    public function __construct(HttpClientInterface $client, string $geminiApiKey)
     {
-        $this->urlGenerator = $urlGenerator;
+        $this->client = $client;
+        $this->apiKey = $geminiApiKey;
     }
 
     public function getResponse(string $question): string
@@ -27,8 +28,6 @@ class ChatbotLogic
                         ],
                     ],
                 ],
-            ];
-        }
             ],
         ]);
 
