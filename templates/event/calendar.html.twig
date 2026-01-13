@@ -12,7 +12,10 @@
 
     <div class="row">
         <div class="col-12">
-            <div data-controller="calendar" data-calendar-url-value="{{ path('app_event_api_list') }}"></div>
+            <div data-controller="calendar" 
+                 data-calendar-url-value="{{ path('app_event_api_list') }}"
+                 style="min-height: 800px;">
+            </div>
         </div>
     </div>
 {% endblock %}
