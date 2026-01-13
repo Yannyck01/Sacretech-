@@ -32,12 +32,12 @@
                 <a href="{{ path('app_event_update', {id: event.id}) }}" class="btn btn-edit me-2">
                     <span class="material-symbols-outlined me-1" style="vertical-align: middle;">edit</span> Modifier
                 </a>
-
                 <a href="{{ path('app_event_delete', {id: event.id}) }}" class="btn btn-edit me-2">
                     <span class="material-symbols-outlined me-1" style="vertical-align: middle;">delete</span> Supprimer
                 </a>
             {% endif %}
         </div>
+
         <div class="row align-items-center mt-5 justify-content-center">
             <div class="col-lg-4 d-flex flex-column align-items-center mb-5 mb-lg-0">
                 <div class="event-icon-container">
@@ -71,8 +71,8 @@
                 </div>
             </div>
         </div>
-        <div class="text-center mt-5">
 
+        <div class="text-center mt-5">
             {% if app.user %}
                 {% if isRegistered %}
                     <a href="{{ path('app_event_unregister', {id: event.id}) }}" class="btn btn-warning btn-lg">Se désinscrire</a>
@@ -86,8 +86,6 @@
                 </a>
             {% endif %}
 
-
-            {# Message si l'événement est complet et que l'utilisateur a cliqué sur S'inscrire #}
             {% if isFullAttempt %}
                 <p class="text-danger mt-3">L’événement est complet.</p>
             {% endif %}
