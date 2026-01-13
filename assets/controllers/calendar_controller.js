@@ -7,7 +7,7 @@ import interactionPlugin from "@fullcalendar/interaction";
 export default class extends Controller {
     static values = {
         url: String,
-    }
+    };
 
     connect() {
         this.calendar = new Calendar(this.element, {
