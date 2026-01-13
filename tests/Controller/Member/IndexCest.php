@@ -34,4 +34,11 @@ final class IndexCest
         $I->amOnPage('/member/'.$m2->getId());
         $I->seeResponseCodeIs(403);
     }
+
+    public function anonymousCannotAccessEdit(ControllerTester $I): void
+    {
+        $member = MemberFactory::createOne();
+        $I->amOnPage('/member/'.$member->getId().'/edit');
+        $I->seeInCurrentUrl('/login');
+    }
 }
