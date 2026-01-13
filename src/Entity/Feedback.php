@@ -5,8 +5,6 @@ namespace App\Entity;
 use App\Repository\FeedbackRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Doctrine\Common\Collections\Collection;
-use Doctrine\Common\Collections\ArrayCollection;
 
 #[ORM\Entity(repositoryClass: FeedbackRepository::class)]
 class Feedback
@@ -26,8 +24,8 @@ class Feedback
     private ?string $comment = null;
 
     #[ORM\ManyToOne(targetEntity: Registration::class, inversedBy: 'views')]
-    #[ORM\JoinColumn(name: 'event_id', referencedColumnName: 'event_id')]
-    #[ORM\JoinColumn(name: 'member_id', referencedColumnName: 'member_id')]
+    #[ORM\JoinColumn(name: 'member_id', referencedColumnName: 'member_id', nullable: false)]
+    #[ORM\JoinColumn(name: 'event_id', referencedColumnName: 'event_id', nullable: false)]
     private ?Registration $registration = null;
 
     public function getId(): ?int
@@ -40,7 +38,7 @@ class Feedback
         return $this->date;
     }
 
-    public function setDate(\DateTime $date): static
+    public function setDate(\DateTime $date): self
     {
         $this->date = $date;
 
@@ -52,7 +50,7 @@ class Feedback
         return $this->grade;
     }
 
-    public function setGrade(int $grade): static
+    public function setGrade(int $grade): self
     {
         $this->grade = $grade;
 
@@ -64,7 +62,7 @@ class Feedback
         return $this->comment;
     }
 
-    public function setComment(string $comment): static
+    public function setComment(string $comment): self
     {
         $this->comment = $comment;
 
@@ -76,11 +74,10 @@ class Feedback
         return $this->registration;
     }
 
-    public function setRegistration(?Registration $registration): static
+    public function setRegistration(?Registration $registration): self
     {
         $this->registration = $registration;
 
         return $this;
     }
-
 }
