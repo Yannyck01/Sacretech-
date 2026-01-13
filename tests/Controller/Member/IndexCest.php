@@ -52,4 +52,13 @@ final class IndexCest
         $I->click('Modifier');
         $I->seeCurrentRouteIs('app_member_show', ['id' => $member->getId()]);
     }
+
+    public function memberCannotEditAnotherProfile(ControllerTester $I): void
+    {
+        $m1 = MemberFactory::createOne();
+        $m2 = MemberFactory::createOne();
+        $I->amLoggedInAs($m1);
+        $I->amOnPage('/member/'.$m2->getId().'/edit');
+        $I->seeResponseCodeIs(403);
+    }
 }
