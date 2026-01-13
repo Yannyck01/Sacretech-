@@ -23,6 +23,7 @@ final class FeedbackController extends AbstractController
         FeedbackRepository $feedbackRepo,
         EntityManagerInterface $em,
     ): Response {
+
         if (!$this->getUser()) {
             return $this->render('feedback/error.html.twig', ['event' => $event]);
         }
@@ -34,17 +35,16 @@ final class FeedbackController extends AbstractController
 
         if (!$registration) {
             $this->addFlash('error', 'Vous devez être inscrit pour laisser un avis.');
-
             return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
         }
 
-        // On cherche si un avis existe déjà pour cette inscription
+        // --- RECHERCHE DE L'AVIS EXISTANT POUR ÉVITER LES DOUBLONS ---
         $feedback = $feedbackRepo->findOneBy(['registration' => $registration]);
 
         if ($feedback) {
-            // On affiche l'info uniquement si l'utilisateur arrive sur la page (GET)
             if ($request->isMethod('GET')) {
                 $this->addFlash('info', 'Vous modifiez votre avis existant.');
+                $request->getSession()->save();
             }
         } else {
             $feedback = new Feedback();
@@ -56,13 +56,13 @@ final class FeedbackController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $feedback->setDate(new \DateTime());
+
             $em->persist($feedback);
             $em->flush();
 
-            // On prépare le message ici
-            $this->addFlash('success', 'Votre avis a bien été mis à jour !');
+            $this->addFlash('success', 'Votre avis a été mis à jour !');
+            $request->getSession()->save();
 
-            // On redirige vers la page de l'événement (là où il y a la liste)
             return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
         }
 
@@ -70,32 +70,6 @@ final class FeedbackController extends AbstractController
             'event' => $event,
             'form' => $form->createView(),
             'feedback' => $feedback,
-        ]);
-    }
-
-    #[Route('/feedback/{id}/edit', name: 'app_feedback_edit', methods: ['GET', 'POST'])]
-    public function edit(Feedback $feedback, Request $request, EntityManagerInterface $em): Response
-    {
-        // Sécurité : on vérifie que le membre de l'inscription est bien l'utilisateur connecté
-        if ($feedback->getRegistration()->getMember() !== $this->getUser()) {
-            throw $this->createAccessDeniedException("Vous n'avez pas le droit de modifier cet avis.");
-        }
-
-        $form = $this->createForm(FeedbackType::class, $feedback);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $em->flush();
-            $this->addFlash('success', 'Avis mis à jour.');
-
-            return $this->redirectToRoute('app_event_show', [
-                'id' => $feedback->getRegistration()->getEvent()->getId(),
-            ]);
-        }
-
-        return $this->render('feedback/create.html.twig', [
-            'event' => $feedback->getRegistration()->getEvent(),
-            'form' => $form->createView(),
         ]);
     }
 
@@ -107,13 +81,19 @@ final class FeedbackController extends AbstractController
         }
 
         if ($this->isCsrfTokenValid('delete'.$feedback->getId(), $request->request->get('_token'))) {
+            $eventId = $feedback->getRegistration()->getEvent()->getId();
+
             $em->remove($feedback);
             $em->flush();
+
             $this->addFlash('success', 'Avis supprimé.');
+            $request->getSession()->save();
+
+            return $this->redirectToRoute('app_event_show', ['id' => $eventId]);
         }
 
         return $this->redirectToRoute('app_event_show', [
-            'id' => $feedback->getRegistration()->getEvent()->getId(),
+            'id' => $feedback->getRegistration()->getEvent()->getId()
         ]);
     }
 
