@@ -1221,14 +1221,6 @@ footer {
     color: white;
     padding: 12px 15px;
     font-weight: bold;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-#chat-header span {
-    font-size: 1.2rem;
-    cursor: pointer;
 }
 
 #chat-messages {
