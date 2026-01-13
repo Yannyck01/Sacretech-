@@ -17,15 +17,16 @@
                     </span>
                     </div>
                 </div>
-                <div class="mt-5">
-                    {% if is_granted('ROLE_ORGANISER') %}
-                        <a href="{{ path('app_member_edit', {'id': event.id}) }}" class="btn-logout-profile">
-                            <span class="material-symbols-outlined" style="vertical-align: middle;">edit</span> Modifier l'événement
-                        </a>
-                        <a href="{{ path('app_member_delete', {'id': event.id}) }}" class="btn-logout-profile">
-                            <span class="material-symbols-outlined" style="vertical-align: middle;">delete</span> Supprimer l'événement
-                        </a>
-                    {% endif %}
+                <div class="row mb-5 justify-content-between">
+                    <div class="col-md-12 d-flex justify-content-end align-items-center">
+                        {% if is_granted('ROLE_ORGANISER') %}
+                            <a href="{{ path('app_event_update', {id: event.id}) }}" class="btn btn-edit me-2">
+                                <span class="material-symbols-outlined me-1" style="vertical-align: middle;">edit</span> Modifier
+                            </a>
+
+
+                        {% endif %}
+                    </div>
                 </div>
             </div>
             <div class="col-lg-4 mb-5 mb-lg-0">
