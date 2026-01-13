@@ -19,6 +19,13 @@ export default class extends Controller {
                 center: "title",
                 right: "dayGridMonth,timeGridWeek",
             },
+            buttonText: {
+                today: "Aujourd'hui",
+                month: "Mois",
+                week: "Semaine",
+                day: "Jour",
+                list: "Liste"
+            },
             editable: false,
             events: this.urlValue,
         });
