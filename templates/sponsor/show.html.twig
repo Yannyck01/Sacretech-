@@ -12,16 +12,16 @@
             <div class="col-md-12 d-flex justify-content-end align-items-center">
                 {% if is_granted('ROLE_ORGANISER') %}
                     <a href="{{ path('app_sponsor_edit', {id: sponsor.id}) }}" class="btn btn-edit me-2">
-                        <i class="fas fa-edit me-2"></i> Modifier
+                        <i class="fas fa-edit"></i>Modifier
                     </a>
 
                     <a href="{{ path('app_sponsor_delete', {id: sponsor.id}) }}" class="btn btn-edit me-2">
-                        <i class="fas fa-trash me-2"></i> Supprimer
+                        <i class="fas fa-trash"></i>Supprimer
                     </a>
                 {% endif %}
 
                 <a href="{{ path('app_sponsor') }}" class="btn btn-secondary ms-2">
-                    <i class="fas fa-arrow-left me-2"></i> Retour
+                    <i class="fas fa-arrow-left"></i>Retour
                 </a>
             </div>
         </div>
