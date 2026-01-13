@@ -31,9 +31,7 @@ class Registration
     public function __construct()
     {
         $this->registeredAt = new \DateTime();
-        $this->views = new ArrayCollection();
     }
-
 
     public function getMember(): ?Member
     {
