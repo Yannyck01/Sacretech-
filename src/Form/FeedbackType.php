@@ -22,14 +22,9 @@ class FeedbackType extends AbstractType
                     '3' => 3,
                     '4' => 4,
                     '5' => 5,
-                    '4' => 4,
-                    '3' => 3,
-                    '2' => 2,
-                    '1' => 1,
                 ],
                 'expanded' => true,
                 'multiple' => false,
-                'label' => false,
             ])
             ->add('comment', TextareaType::class, [
                 'label' => 'Votre avis',
