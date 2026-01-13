@@ -39,7 +39,8 @@
                             <h3 class="card-title text-primary-red mb-2">{{ sponsor.name }}</h3>
                             {% if sponsor.city %}
                                 <p class="text-muted mb-4">
-                                    <i class="fas fa-map-marker-alt me-2"></i>{{ sponsor.city }}
+                                    <span class="material-symbols-outlined" style="vertical-align: middle;">distance</span>
+                                    {{ sponsor.city }}
                                 </p>
                             {% endif %}
 
