@@ -96,4 +96,13 @@ final class IndexCest
         $I->amOnPage('/member/'.$member->getId().'/delete');
         $I->seeInCurrentUrl('/login');
     }
+
+    public function memberCanDeleteHisOwnProfile(ControllerTester $I): void
+    {
+        $member = MemberFactory::createOne();
+        $I->amLoggedInAs($member);
+        $I->amOnPage('/member/'.$member->getId().'/delete');
+        $I->click('Supprimer');
+        $I->seeCurrentRouteIs('app_member_index');
+    }
 }
