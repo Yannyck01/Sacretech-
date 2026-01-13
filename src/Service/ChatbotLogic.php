@@ -14,50 +14,27 @@ class ChatbotLogic
         $this->urlGenerator = $urlGenerator;
     }
 
-    public function analyze(string $message, ?UserInterface $user): array
+    public function getResponse(string $question): string
     {
-        $message = strtolower($message);
-        $userId = $user ? $user->getId() : null;
+        $url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key='.$this->apiKey;
 
-        if (str_contains($message, 'mot de passe') || str_contains($message, 'mdp')) {
-            if (!$userId) {
-                return [
-                    'reply' => 'Vous devez être connecté pour modifier votre profil.',
-                    'buttons' => [['label' => 'Se connecter', 'url' => $this->urlGenerator->generate('app_login')]],
-                ];
-            }
-
-            return [
-                'reply' => "Voici les liens pour votre profil (ID: $userId) :",
-                'buttons' => [
-                    ['label' => 'Modifier mon mot de passe', 'url' => $this->urlGenerator->generate('app_member_edit', ['id' => $userId])],
-                    ['label' => 'Voir mon profil', 'url' => $this->urlGenerator->generate('app_member_show', ['id' => $userId])],
+        $response = $this->client->request('POST', $url, [
+            'json' => [
+                'contents' => [
+                    [
+                        'parts' => [
+                            ['text' => "Tu es l'assistant de la SAE SacreTech. Réponds de façon courte et polie. Ton but est d'aider les utilisateurs sur les événements tech. Voici la question : ".$question],
+                        ],
+                    ],
                 ],
             ];
         }
+            ],
+        ]);
 
-        if (str_contains($message, 'inscription') || str_contains($message, 'inscrire')) {
-            return [
-                'reply' => 'Vous pouvez vous inscrire à notre événement phare ici :',
-                'buttons' => [
-                    ['label' => "S'inscrire à l'événement", 'url' => $this->urlGenerator->generate('app_event')],
-                ],
-            ];
-        }
+        $data = $response->toArray();
 
-        if (str_contains($message, 'connexion') || str_contains($message, 'connecter')) {
-            return [
-                'reply' => 'Gestion de votre compte :',
-                'buttons' => [
-                    ['label' => 'Se connecter', 'url' => $this->urlGenerator->generate('app_login')],
-                    ['label' => 'Se déconnecter', 'url' => $this->urlGenerator->generate('app_logout')],
-                ],
-            ];
-        }
-
-        return [
-            'reply' => "Désolé, je ne comprends pas. Tapez 'mdp', 'inscription' ou 'connexion'.",
-            'buttons' => [],
-        ];
+        return $data['candidates'][0]['content']['parts'][0]['text'] ?? 'Désolé, je ne peux pas répondre pour le moment.';
     }
 }
+
