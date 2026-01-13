@@ -3,9 +3,22 @@
 {% block title %}{{ event.name }}{% endblock %}
 
 {% block main %}
-    <div class="container my-5 pt-5">
+    <a href="{{ path('app_sponsor') }}" class="btn btn-secondary me-3">
+        <span class="material-symbols-outlined me-1" style="vertical-align: middle;">undo</span>Retour
+    </a>
+    <div class="container my-5">
         <h1 class="event-page-title">{{ event.name }}</h1>
+        <div class="col-md-12 d-flex justify-content-end align-items-center">
+            {% if is_granted('ROLE_ORGANISER') %}
+                <a href="{{ path('app_event_update', {id: event.id}) }}" class="btn btn-edit me-2">
+                    <span class="material-symbols-outlined me-1" style="vertical-align: middle;">edit</span> Modifier
+                </a>
 
+                <a href="{{ path('app_event_delete', {id: event.id}) }}" class="btn btn-edit me-2">
+                    <span class="material-symbols-outlined me-1" style="vertical-align: middle;">delete</span> Supprimer
+                </a>
+            {% endif %}
+        </div>
         <div class="row align-items-center mt-5 justify-content-center">
             <div class="col-lg-4 d-flex flex-column align-items-center mb-5 mb-lg-0">
                 <div class="event-icon-container">
@@ -15,16 +28,6 @@
                         {% if event.typeEvent.value == 'Apéro' %}celebration{% else %}event{% endif %}
                     </span>
                     </div>
-                </div>
-                <div class="mt-5">
-                    {% if is_granted('ROLE_ORGANISER') %}
-                        <a href="{{ path('app_member_edit', {'id': event.id}) }}" class="btn-logout-profile">
-                            <span class="material-symbols-outlined" style="vertical-align: middle;">edit</span> Modifier l'événement
-                        </a>
-                        <a href="{{ path('app_member_delete', {'id': event.id}) }}" class="btn-logout-profile">
-                            <span class="material-symbols-outlined" style="vertical-align: middle;">delete</span> Supprimer l'événement
-                        </a>
-                    {% endif %}
                 </div>
             </div>
             <div class="col-lg-4 mb-5 mb-lg-0">
