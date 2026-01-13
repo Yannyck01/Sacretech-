@@ -1,7 +1,5 @@
 <?php
 
-// src/Controller/ChatbotController.php
-
 namespace App\Controller;
 
 use App\Service\ChatbotLogic;
