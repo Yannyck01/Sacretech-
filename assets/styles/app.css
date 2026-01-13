@@ -1246,7 +1246,10 @@ footer {
     align-self: flex-end;
     background-color: var(--primary-red);
     color: white;
-    border-radius: 18px 18px 0 18px;
+    padding: 10px 14px;
+    border-radius: 15px 15px 0 15px;
+    max-width: 85%;
+    font-size: 0.95rem;
 }
 
 .bot-msg {
