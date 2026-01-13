@@ -33,7 +33,11 @@ class FeedbackType extends AbstractType
             ])
             ->add('comment', TextareaType::class, [
                 'label' => 'Votre avis',
-                'attr' => ['class' => 'form-control', 'rows' => 3]
+                'attr' => [
+                    'class' => 'form-control',
+                    'rows' => 3,
+                    'placeholder' => 'Partagez votre expérience sur cet événement...'
+                ]
             ])
         ;
     }
