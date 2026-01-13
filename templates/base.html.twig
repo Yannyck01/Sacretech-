@@ -52,7 +52,23 @@
     </nav>
 
     <main class="container-lg mt-3 mb-5">
-        {% block main %}{% endblock %}
+        <div class="flash-messages">
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ label == 'error' ? 'danger' : (label == 'info' ? 'warning' : 'success') }} alert-dismissible fade show shadow-sm" role="alert">
+                        <div class="d-flex align-items-center">
+                        <span class="material-symbols-outlined me-2">
+                            {{ label == 'success' ? 'check_circle' : (label == 'info' ? 'edit_note' : 'error') }}
+                        </span>
+                            <div>{{ message }}</div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+        {% block main %}
+        {% endblock %}
     </main>
 
     <footer class="container-lg p-3 text-center border-top mt-5">
