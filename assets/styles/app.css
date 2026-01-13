@@ -1255,16 +1255,16 @@ footer {
 }
 
 .option-btn {
-    margin-top: 5px;
-    background: white;
-    border: 1px solid var(--primary-red);
-    color: var(--primary-red);
-    padding: 6px 12px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 0.9em;
-    transition: all 0.2s;
     align-self: flex-start;
+    border: 1px solid var(--primary-red);
+    background: white;
+    color: var(--primary-red);
+    border-radius: 20px;
+    margin-top: 5px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    font-size: 0.9rem;
 }
 
 .option-btn:hover {
