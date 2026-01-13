@@ -7,7 +7,9 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1>Forum de discussion</h1>
             {% if is_granted('ROLE_USER') %}
-                <a href="{{ path('app_forum_new') }}" class="btn btn-primary">Nouveau sujet</a>
+                <a href="{{ path('app_event_create') }}" class="btn btn-edit">
+                    <span class="material-symbols-outlined" style="vertical-align: middle;">add</span> Nouveau sujet
+                </a>
             {% endif %}
         </div>
 
