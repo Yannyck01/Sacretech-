@@ -16,8 +16,11 @@
                 <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card h-100 shadow-theme hover-card border-0">
                         <div class="card-body text-center p-4 d-flex flex-column">
-                            <h3 class="card-title text-primary-red mb-2">{{ topic.title }}</h3>
-                            <p>{{ topic.createdAt ? topic.createdAt|date('d/m/Y H:i') : '' }}</p>
+                            <h3 class="card-title text-primary-red mb-3">{{ topic.title }}</h3>
+                            <p>
+                            <span class="material-symbols-outlined" style="vertical-align: middle;">calendar_month</span>
+                            {{ topic.createdAt ? topic.createdAt|date('d/m/Y H:i') : '' }}
+                            </p>
                             <p class="mb-1">{{ topic.content|slice(0, 100) }}...</p>
                             <p>Par {{ topic.author.email }}</p>
                             <div class="mt-auto">
