@@ -40,6 +40,9 @@
             <a href="{{ path('app_member_edit', {'id': member.id}) }}" class="btn-logout-profile">
                 <span class="material-symbols-outlined" style="vertical-align: middle;">edit</span> Modifier le profil
             </a>
+            <a href="{{ path('app_member_change_password', {'id': member.id}) }}" class="btn-logout-profile">
+                <span class="material-symbols-outlined" style="vertical-align: middle;">lock</span> Modifier le mot de passe
+            </a>
             <a href="{{ path('app_member_delete', {'id': member.id}) }}" class="btn-logout-profile">
                 <span class="material-symbols-outlined" style="vertical-align: middle;">delete</span> Supprimer le profil
             </a>
