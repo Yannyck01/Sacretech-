@@ -22,8 +22,11 @@
                             {{ topic.createdAt ? topic.createdAt|date('d/m/Y H:i') : '' }}
                             </p>
                             <p class="mb-1">{{ topic.content|slice(0, 100) }}...</p>
-                            <p>Par {{ topic.author.email }}</p>
-                            <div class="mt-auto">
+                            <p class="fw-bold m-3">Par
+                                <span class="text-uppercase">{{ topic.author.lastname }}</span>
+                                <span>{{ topic.author.firstname }}</span>
+                            </p>
+                            <div class="mt-3">
                                 <a href="{{ path('app_forum_show', {id: topic.id}) }}" class="btn btn-outline-danger rounded-pill px-4">
                                     Voir les détails
                                 </a>
