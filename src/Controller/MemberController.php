@@ -30,7 +30,7 @@ final class MemberController extends AbstractController
 
     // Création d'un nouveau membre
     #[Route('/member/new', name: 'app_member_new')]
-    public function new(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
+    public function new(Member $member, Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {
         $member = new Member();
         $form = $this->createForm(MemberType::class, $member);
@@ -63,8 +63,13 @@ final class MemberController extends AbstractController
 
     // Détails d'un membre
     #[Route('/member/{id}', name: 'app_member_show')]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function show(Member $member, RegistrationRepository $registrationRepository): Response
     {
+        if ($this->getUser()->getId() !== $member->getId()) {
+            throw $this->createAccessDeniedException();
+        }
+
         $upcomingRegistrations = $registrationRepository->findUpcomingByMember($member);
         $pastRegistrations = $registrationRepository->findPastByMemberAndYear($member, (int) date('Y'));
 
@@ -77,8 +82,13 @@ final class MemberController extends AbstractController
 
     // Édition d'un membre existant
     #[Route('/member/{id}/edit', name: 'app_member_edit', requirements: ['id' => Requirement::DIGITS])]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function edit(Request $request, Member $member, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {
+        if ($this->getUser()->getId() !== $member->getId()) {
+            throw $this->createAccessDeniedException();
+        }
+
         $form = $this->createForm(MemberType::class, $member);
         $form->remove('plainPassword');
         $form->handleRequest($request);
@@ -102,19 +112,24 @@ final class MemberController extends AbstractController
         ]);
     }
 
-    #[Route('/member/{id}/change-password', name: 'app_member_change_password', methods: ['GET', 'POST'], requirements: ['id' => Requirement::DIGITS])]
+    #[Route('/member/{id}/change-password', name: 'app_member_change_password', requirements: ['id' => Requirement::DIGITS], methods: ['GET', 'POST'])]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function changePassword(Request $request, Member $member, UserPasswordHasherInterface $userPasswordHasher, EntityManagerInterface $entityManager): Response
     {
+        if ($this->getUser()->getId() !== $member->getId()) {
+            throw $this->createAccessDeniedException();
+        }
+
         $form = $this->createForm(\App\Form\ChangePasswordType::class);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $newPassword = $form->get('newPassword')->getData();
-            
+
             $member->setPassword(
                 $userPasswordHasher->hashPassword($member, $newPassword)
             );
-            
+
             $entityManager->flush();
 
             $this->addFlash('success', 'Mot de passe modifié avec succès.');
@@ -128,9 +143,14 @@ final class MemberController extends AbstractController
         ]);
     }
 
-    #[Route('/member/{id}/delete', name: 'app_member_delete', methods: ['GET', 'POST'], requirements: ['id' => Requirement::DIGITS])]
+    #[Route('/member/{id}/delete', name: 'app_member_delete', requirements: ['id' => Requirement::DIGITS], methods: ['GET', 'POST'])]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function delete(Member $member, Request $request, EntityManagerInterface $entityManager): Response
     {
+        if ($this->getUser()->getId() !== $member->getId()) {
+            throw $this->createAccessDeniedException();
+        }
+
         $form = $this->createFormBuilder()
             ->add('delete', SubmitType::class, ['label' => 'Supprimer'])
             ->add('cancel', SubmitType::class, ['label' => 'Annuler'])
