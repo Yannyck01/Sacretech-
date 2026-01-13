@@ -110,11 +110,11 @@ final class MemberController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $newPassword = $form->get('newPassword')->getData();
-            
+
             $member->setPassword(
                 $userPasswordHasher->hashPassword($member, $newPassword)
             );
-            
+
             $entityManager->flush();
 
             $this->addFlash('success', 'Mot de passe modifié avec succès.');
