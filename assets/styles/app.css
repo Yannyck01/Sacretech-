@@ -1248,7 +1248,10 @@ footer {
     align-self: flex-start;
     background: #f1f1f1;
     color: #333;
-    border-radius: 18px 18px 18px 0;
+    padding: 10px 14px;
+    border-radius: 15px 15px 15px 0;
+    max-width: 85%;
+    font-size: 0.95rem;
 }
 
 .option-btn {
