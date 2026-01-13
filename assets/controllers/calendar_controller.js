@@ -5,6 +5,10 @@ import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
 
 export default class extends Controller {
+    static values = {
+        url: String,
+    }
+
     connect() {
         this.calendar = new Calendar(this.element, {
             plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
@@ -16,6 +20,7 @@ export default class extends Controller {
                 right: "dayGridMonth,timeGridWeek",
             },
             editable: false,
+            events: this.urlValue,
         });
 
         this.calendar.render();

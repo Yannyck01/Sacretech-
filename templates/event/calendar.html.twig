@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Calendrier des Événements{% endblock %}
+
+{% block main %}
+    <div class="row mb-3">
+        <div class="col-12 text-center">
+            <h1>Calendrier des événements</h1>
+            <a href="{{ path('app_event') }}" class="btn btn-secondary mt-2">Retour à la liste</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div data-controller="calendar" data-calendar-url-value="{{ path('app_event_api_list') }}"></div>
+        </div>
+    </div>
+{% endblock %}
