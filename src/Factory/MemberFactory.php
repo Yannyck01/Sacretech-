@@ -32,7 +32,7 @@ final class MemberFactory extends PersistentObjectFactory
         $firstName = $faker->firstName();
         $lastName = $faker->lastName();
         $email = 'user-' . $faker->unique()->numerify('###') . '@example.com';
-        $plainPassword = 'test';
+        $plainPassword = 'test01';
 
         $postal = $faker->optional()->numerify('#####');
 

@@ -80,14 +80,10 @@ final class MemberController extends AbstractController
     public function edit(Request $request, Member $member, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {
         $form = $this->createForm(MemberType::class, $member);
+        $form->remove('plainPassword');
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $plainPassword = $form->get('plainPassword')->getData();
-            if ($plainPassword) {
-                $member->setPassword($userPasswordHasher->hashPassword($member, $plainPassword));
-            }
-
             $profilePictureFile = $form->get('profilePictureFile')->getData();
 
             if ($profilePictureFile) {
@@ -101,6 +97,32 @@ final class MemberController extends AbstractController
         }
 
         return $this->render('member/edit.html.twig', [
+            'member' => $member,
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('/member/{id}/change-password', name: 'app_member_change_password', methods: ['GET', 'POST'], requirements: ['id' => Requirement::DIGITS])]
+    public function changePassword(Request $request, Member $member, UserPasswordHasherInterface $userPasswordHasher, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(\App\Form\ChangePasswordType::class);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $newPassword = $form->get('newPassword')->getData();
+            
+            $member->setPassword(
+                $userPasswordHasher->hashPassword($member, $newPassword)
+            );
+            
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Mot de passe modifié avec succès.');
+
+            return $this->redirectToRoute('app_member_show', ['id' => $member->getId()]);
+        }
+
+        return $this->render('member/change_password.html.twig', [
             'member' => $member,
             'form' => $form,
         ]);

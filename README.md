@@ -120,9 +120,10 @@ DATABASE_URL="mysql://mon_utilisateur:mon_motdepasse@127.0.0.1:3306/mon_utilisat
 
 -   **Administrateur** :
     -   Email : `root@example.com`
-    -   Mot de passe : `test`
+    -   Mot de passe : `test01`
 -   **Utilisateur** :
     -   Email : `user@example.com`
-    -   Mot de passe : `test`
-    - 
+    -   Mot de passe : `test01`
+    -
+
 ---
