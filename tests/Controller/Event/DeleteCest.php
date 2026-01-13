@@ -12,14 +12,14 @@ final class DeleteCest
 {
     public function formShowsEventDataBeforeDeleting(ControllerTester $I): void
     {
-        $admin = MemberFactory::new()->create([
+        $admin = MemberFactory::createOne([
             'email' => 'admin@example.com',
             'roles' => ['ROLE_ORGANISER'],
         ]);
 
         $I->amLoggedInAs($admin);
 
-        $event = EventFactory::new()->create([
+        $event = EventFactory::createOne([
             'name' => 'Soirée Test',
         ]);
 
