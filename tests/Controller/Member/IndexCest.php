@@ -22,4 +22,17 @@ final class IndexCest
         $I->amOnPage('/member');
         $I->seeResponseCodeIs(403);
     }
+
+    public function memberAccessibleForAdmin(ControllerTester $I): void
+    {
+        MemberFactory::createMany(3);
+
+        $admin = MemberFactory::new()->create(['roles' => ['ROLE_ADMIN']]);
+        $I->amLoggedInAs($admin);
+
+        $I->amOnPage('/member');
+        $I->seeResponseCodeIsSuccessful();
+        $I->see('Liste des membres');
+    }
+
 }
