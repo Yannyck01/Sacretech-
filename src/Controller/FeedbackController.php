@@ -23,16 +23,17 @@ final class FeedbackController extends AbstractController
         FeedbackRepository $feedbackRepo,
         EntityManagerInterface $em,
     ): Response {
-        // On récupère la ligne que j'ai créée en SQL ---
-        $registration = $regRepo->findOneBy(['event' => $event]);
+        $registration = $regRepo->findOneBy([
+            'event' => $event,
+            'member' => $this->getUser(),
+        ]);
 
         if (!$registration) {
-            $this->addFlash('error', 'Aucune inscription trouvée pour cet événement en base de données.');
+            $this->addFlash('danger', 'Vous devez être inscrit pour laisser un avis.');
 
             return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
         }
 
-        // On cherche si un avis existe déjà pour cette inscription
         $feedback = $feedbackRepo->findOneBy(['registration' => $registration]);
 
         if (!$feedback) {
@@ -59,7 +60,6 @@ final class FeedbackController extends AbstractController
         ]);
     }
 
-    // Utilisé par le render(controller(...)) dans show.html.twig
     public function list(Event $event, FeedbackRepository $repo): Response
     {
         $feedbacks = $repo->findFeedbacksByEvent($event);
