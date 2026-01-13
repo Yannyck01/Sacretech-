@@ -25,4 +25,12 @@ final class IndexCest
         $I->see('Maud');
         $I->see('Kauffmann');
     }
+
+    public function memberCannotSeeAnotherProfile(ControllerTester $I): void
+    {
+        $m1 = MemberFactory::createOne();
+        $m2 = MemberFactory::createOne();
+        $I->amLoggedInAs($m1);
+        $I->seeResponseCodeIs(403);
+    }
 }
