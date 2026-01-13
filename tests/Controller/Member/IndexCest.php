@@ -61,4 +61,11 @@ final class IndexCest
         $I->amOnPage('/member/'.$m2->getId().'/edit');
         $I->seeResponseCodeIs(403);
     }
+
+    public function anonymousCannotAccessChangePassword(ControllerTester $I): void
+    {
+        $member = MemberFactory::createOne();
+        $I->amOnPage('/member/'.$member->getId().'/change-password');
+        $I->seeInCurrentUrl('/login');
+    }
 }
