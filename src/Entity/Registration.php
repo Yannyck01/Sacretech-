@@ -86,17 +86,14 @@ class Registration
         return $this;
     }
 
-    /**
-     * @return Collection<int, Feedback>
-     */
-    public function getViews(): Collection
+    public function getFeedback(): ?Feedback
     {
-        return $this->views;
+        return $this->feedback;
     }
 
-    public function setViews(Collection $views): static
+    public function setFeedback(?Feedback $feedback): static
     {
-        $this->views = $views;
+        $this->feedback = $feedback;
 
         return $this;
     }
