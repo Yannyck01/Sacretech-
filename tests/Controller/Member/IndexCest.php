@@ -41,4 +41,15 @@ final class IndexCest
         $I->amOnPage('/member/'.$member->getId().'/edit');
         $I->seeInCurrentUrl('/login');
     }
+
+    public function memberCanEditHisOwnProfile(ControllerTester $I): void
+    {
+        $member = MemberFactory::createOne();
+        $I->amLoggedInAs($member);
+        $I->amOnPage('/member/'.$member->getId().'/edit');
+        $I->seeResponseCodeIsSuccessful();
+        $I->fillField('member[firstName]', 'NewMaud');
+        $I->click('Modifier');
+        $I->seeCurrentRouteIs('app_member_show', ['id' => $member->getId()]);
+    }
 }
