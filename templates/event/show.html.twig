@@ -95,27 +95,36 @@
 
         <div class="container mt-5 pt-5 border-top text-center">
             <h2 class="mb-4 text-center">Ce que les participants en pensent</h2>
-        {% if app.user %}
-            {% if isRegistered %}
-                <a href="{{ path('app_create_feedback', {id: event.id}) }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
-                    <span class="material-symbols-outlined align-middle me-1">rate_review</span>
-                    Donner un avis
-                </a>
+
+            {% if app.user %}
+                {% if isRegistered %}
+                    {% set hasFeedback = false %}
+                    {% for reg in event.registrations %}
+                        {% if reg.member == app.user and reg.feedback is not null %}
+                            {% set hasFeedback = true %}
+                        {% endif %}
+                    {% endfor %}
+
+                    <a href="{{ path('app_create_feedback', {id: event.id}) }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
+                        <span class="material-symbols-outlined align-middle me-1">rate_review</span>
+                        {{ hasFeedback ? 'Modifier mon avis' : 'Donner un avis' }}
+                    </a>
+                {% else %}
+                    <button class="btn btn-secondary rounded-pill px-4 shadow-sm" disabled title="Inscrivez-vous pour donner un avis">
+                        <span class="material-symbols-outlined align-middle me-1">lock</span>
+                        Réservé aux inscrits
+                    </button>
+                {% endif %}
             {% else %}
-                <button class="btn btn-danger rounded-pill px-4 shadow-sm" style="pointer-events: none;">
+                <a href="{{ path('app_login') }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
                     <span class="material-symbols-outlined align-middle me-1">rate_review</span>
-                    Vous devez être inscrit à l'événement pour donner un avis
-                </button>
+                    Connectez-vous pour donner un avis
+                </a>
             {% endif %}
-        {% else %}
-            <a href="{{ path('app_login') }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
-                <span class="material-symbols-outlined align-middle me-1">rate_review</span>
-                Connectez-vous pour donner un avis
-            </a>
-        {% endif %}
-            <div class="container mt-5 pt-7"></div>
-            {# On passe l'objet 'event' au contrôleur list #}
-            {{ render(controller('App\\Controller\\FeedbackController::list', { 'event': event })) }}
+
+            <div class="container mt-5">
+                {{ render(controller('App\\Controller\\FeedbackController::list', { 'event': event })) }}
+            </div>
         </div>
     </div>
 {% endblock %}
