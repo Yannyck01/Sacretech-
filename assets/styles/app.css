@@ -1230,17 +1230,8 @@ footer {
     padding: 15px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    background-color: #f8f9fa;
-}
-
-.user-msg,
-.bot-msg {
-    max-width: 80%;
-    padding: 10px 14px;
-    font-size: 0.95rem;
-    line-height: 1.4;
-    white-space: pre-line;
+    gap: 12px;
+    background-color: #fcfcfc;
 }
 
 .user-msg {
