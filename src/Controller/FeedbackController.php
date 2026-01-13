@@ -52,7 +52,7 @@ final class FeedbackController extends AbstractController
             $em->persist($feedback);
             $em->flush();
 
-            $this->addFlash('success', 'Votre avis a été enregistré.');
+            $this->addFlash('success', $flashMessage);
 
             return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
         }
