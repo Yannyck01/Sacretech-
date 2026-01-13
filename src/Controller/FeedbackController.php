@@ -39,6 +39,9 @@ final class FeedbackController extends AbstractController
         if (!$feedback) {
             $feedback = new Feedback();
             $feedback->setRegistration($registration);
+            $flashMessage = 'Votre avis a été enregistré.';
+        } else {
+            $flashMessage = 'Votre avis a été mis à jour.';
         }
 
         $form = $this->createForm(FeedbackType::class, $feedback);
