@@ -243,4 +243,23 @@ class Event
 
         return $this;
     }
+
+    public function getAverageGrade(): ?float
+    {
+        $total = 0;
+        $count = 0;
+
+        foreach ($this->getRegistrations() as $registration) {
+            if ($registration->getFeedback()) {
+                $total += $registration->getFeedback()->getGrade();
+                ++$count;
+            }
+        }
+
+        if (0 === $count) {
+            return null;
+        }
+
+        return round($total / $count, 1);
+    }
 }
