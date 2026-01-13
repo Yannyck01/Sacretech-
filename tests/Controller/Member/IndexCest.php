@@ -18,7 +18,7 @@ final class IndexCest
 
     public function memberCanSeeHisOwnProfile(ControllerTester $I): void
     {
-        $member = MemberFactory::new()->create(['firstName' => 'Maud', 'lastName' => 'Kauffmann']);
+        $member = MemberFactory::createOne(['firstName' => 'Maud', 'lastName' => 'Kauffmann']);
         $I->amLoggedInAs($member);
         $I->amOnPage('/member/'.$member->getId());
         $I->seeResponseCodeIsSuccessful();
