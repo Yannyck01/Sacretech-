@@ -10,23 +10,22 @@
 {% block main %}
     <div class="container my-5 pt-5">
         <h1 class="event-page-title">{{ block('title') }}</h1>
-            <div class="d-flex justify-content-between mb-5">
-                <div class="d-flex gap-3">
-                    <a href="{{ path('app_event', {type: 'meetup'}) }}" class="btn btn-edit">
-                        Meetups
-                    </a>
-                    <a href="{{ path('app_event', {type: 'apero'}) }}" class="btn btn-edit">
-                        Apéros
-                    </a>
-                </div>
-
-                {% if is_granted('ROLE_ORGANISER') %}
-                        <a href="{{ path('app_event_create') }}" class="btn btn-edit">
-                            <span class="material-symbols-outlined" style="vertical-align: middle;">add</span> Ajouter un événement
-                        </a>
-                {% endif %}
+        <div class="d-flex justify-content-between mb-5">
+            <div class="d-flex gap-3">
+                <a href="{{ path('app_event', {type: 'meetup'}) }}" class="btn btn-edit">
+                    Meetups
+                </a>
+                <a href="{{ path('app_event', {type: 'apero'}) }}" class="btn btn-edit">
+                    Apéros
+                </a>
             </div>
 
+            {% if is_granted('ROLE_ORGANISER') %}
+                <a href="{{ path('app_event_create') }}" class="btn btn-edit">
+                    <span class="material-symbols-outlined" style="vertical-align: middle;">add</span> Ajouter un événement
+                </a>
+            {% endif %}
+        </div>
 
         <h2 class="mb-5">À venir</h2>
         <div class="row mb-5">
