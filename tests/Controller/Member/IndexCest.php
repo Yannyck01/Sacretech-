@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Member;
 
+use App\Factory\MemberFactory;
 use App\Tests\Support\ControllerTester;
 
 final class IndexCest
@@ -12,5 +13,13 @@ final class IndexCest
     {
         $I->amOnPage('/member');
         $I->seeInCurrentUrl('/login');
+    }
+
+    public function memberForbiddenForNonAdmin(ControllerTester $I): void
+    {
+        $user = MemberFactory::createOne(['roles' => ['ROLE_USER']]);
+        $I->amLoggedInAs($user);
+        $I->amOnPage('/member');
+        $I->seeResponseCodeIs(403);
     }
 }
