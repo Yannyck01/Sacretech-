@@ -11,18 +11,34 @@
             {% endif %}
         </div>
 
-        <div class="list-group">
+        <div class="row">
             {% for topic in topics %}
-                <a href="{{ path('app_forum_show', {'id': topic.id}) }}" class="list-group-item list-group-item-action" aria-current="true">
-                    <div class="d-flex w-100 justify-content-between">
-                        <h5 class="mb-1">{{ topic.title }}</h5>
-                        <small>{{ topic.createdAt ? topic.createdAt|date('d/m/Y H:i') : '' }}</small>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-theme hover-card border-0">
+                        <div class="card-body text-center p-4 d-flex flex-column">
+                            <h3 class="card-title text-primary-red mb-3">{{ topic.title }}</h3>
+                            <p>
+                            <span class="material-symbols-outlined" style="vertical-align: middle;">calendar_month</span>
+                            {{ topic.createdAt ? topic.createdAt|date('d/m/Y H:i') : '' }}
+                            </p>
+                            <p class="mb-1">{{ topic.content|slice(0, 100) }}...</p>
+                            <p class="fw-bold m-3">
+                                <span class="material-symbols-outlined" style="vertical-align: middle;">article_person</span>
+                                <span class="text-uppercase">{{ topic.author.lastname }}</span>
+                                <span>{{ topic.author.firstname }}</span>
+                            </p>
+                            <div class="mt-3">
+                                <a href="{{ path('app_forum_show', {id: topic.id}) }}" class="btn btn-outline-danger rounded-pill px-4">
+                                    Voir les détails
+                                </a>
+                            </div>
+                        </div>
                     </div>
-                    <p class="mb-1">{{ topic.content|slice(0, 100) }}...</p>
-                    <small>Par {{ topic.author.email }}</small>
-                </a>
+                </div>
             {% else %}
-                <div class="alert alert-info">Aucun sujet pour le moment. Soyez le premier à en créer un !</div>
+                <div class="col-12 text-center">
+                    <p class="lead text-muted">Aucun sujet pour le moment. Soyez le premier à en créer un </p>
+                </div>
             {% endfor %}
         </div>
     </div>

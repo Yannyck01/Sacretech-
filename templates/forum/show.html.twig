@@ -8,8 +8,18 @@
 
         <div class="card mb-4">
             <div class="card-header d-flex justify-content-between">
-                <h1 class="h3 mb-0">{{ topic.title }}</h1>
-                <small class="text-muted">Le {{ topic.createdAt|date('d/m/Y à H:i') }} par {{ topic.author.email }}</small>
+                <h1 class="text-primary-red h3 mb-0">{{ topic.title }}</h1>
+                <div class="small">
+                    <p class="mb-1 d-flex align-items-center justify-content-center">
+                        Le {{ topic.createdAt ? topic.createdAt|date('d/m/Y H:i') : '' }},
+                    </p>
+
+                    <p class="mb-0 d-flex align-items-center justify-content-center">
+                        <span class="me-1">Par</span>
+                        <span class="text-uppercase"> {{ topic.author.lastname }}</span>
+                        <span class="ms-1">{{ topic.author.firstname }}</span>
+                    </p>
+                </div>
             </div>
             <div class="card-body">
                 <p class="card-text">{{ topic.content|nl2br }}</p>
@@ -24,7 +34,10 @@
                 <div class="card mb-3">
                     <div class="card-body">
                         <p class="card-text">{{ post.content|nl2br }}</p>
-                        <p class="card-text"><small class="text-muted">Répondu par {{ post.author.email }} le {{ post.createdAt|date('d/m/Y à H:i') }}</small></p>
+                        <p class="card-text"><small class="text-muted">Répondu par
+                                <span class="text-uppercase">{{ topic.author.lastname }}</span>
+                                <span>{{ topic.author.firstname }}</span>
+                                le {{ post.createdAt|date('d/m/Y à H:i') }}</small></p>
                     </div>
                 </div>
             {% else %}
