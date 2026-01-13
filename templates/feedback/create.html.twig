@@ -29,8 +29,13 @@
                 {{ form_errors(form.comment) }}
             </div>
 
-        <button type="submit" class="btn btn-success">Envoyer</button>
-        <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-secondary">Annuler</a>
-        {{ form_end(form) }}
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">
+                    {{ form.vars.value.id ? 'Mettre à jour' : 'Envoyer mon avis' }}
+                </button>
+                <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+            {{ form_end(form) }}
+        </div>
     </div>
 {% endblock %}
