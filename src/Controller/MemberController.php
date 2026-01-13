@@ -106,6 +106,32 @@ final class MemberController extends AbstractController
         ]);
     }
 
+    #[Route('/member/{id}/change-password', name: 'app_member_change_password', methods: ['GET', 'POST'], requirements: ['id' => Requirement::DIGITS])]
+    public function changePassword(Request $request, Member $member, UserPasswordHasherInterface $userPasswordHasher, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(\App\Form\ChangePasswordType::class);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $newPassword = $form->get('newPassword')->getData();
+            
+            $member->setPassword(
+                $userPasswordHasher->hashPassword($member, $newPassword)
+            );
+            
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Mot de passe modifié avec succès.');
+
+            return $this->redirectToRoute('app_member_show', ['id' => $member->getId()]);
+        }
+
+        return $this->render('member/change_password.html.twig', [
+            'member' => $member,
+            'form' => $form,
+        ]);
+    }
+
     #[Route('/member/{id}/delete', name: 'app_member_delete', methods: ['GET', 'POST'], requirements: ['id' => Requirement::DIGITS])]
     public function delete(Member $member, Request $request, EntityManagerInterface $entityManager): Response
     {
