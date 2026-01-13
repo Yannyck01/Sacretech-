@@ -80,14 +80,10 @@ final class MemberController extends AbstractController
     public function edit(Request $request, Member $member, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {
         $form = $this->createForm(MemberType::class, $member);
+        $form->remove('plainPassword');
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $plainPassword = $form->get('plainPassword')->getData();
-            if ($plainPassword) {
-                $member->setPassword($userPasswordHasher->hashPassword($member, $plainPassword));
-            }
-
             $profilePictureFile = $form->get('profilePictureFile')->getData();
 
             if ($profilePictureFile) {
