@@ -2,12 +2,16 @@
 
 {% block title %}Sponsor - {{ sponsor.name }}{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/sponsor/sponsor.css') }}">
+{% endblock %}
+
 {% block main %}
     <a href="{{ path('app_sponsor') }}" class="btn btn-secondary me-3">
-        <span class="material-symbols-outlined me-1" style="vertical-align: middle;">undo</span>Retour
+        <span class="material-symbols-outlined me-1 material-icon">undo</span>Retour
     </a>
     <div class="container my-5">
-
         <h1 class="event-page-title">
             {{ sponsor.name }}
         </h1>
@@ -16,11 +20,11 @@
             <div class="col-md-12 d-flex justify-content-end align-items-center">
                 {% if is_granted('ROLE_ORGANISER') %}
                     <a href="{{ path('app_sponsor_edit', {id: sponsor.id}) }}" class="btn btn-edit me-2">
-                        <span class="material-symbols-outlined me-1" style="vertical-align: middle;">edit</span> Modifier
+                        <span class="material-symbols-outlined me-1 material-icon">edit</span> Modifier
                     </a>
 
                     <a href="{{ path('app_sponsor_delete', {id: sponsor.id}) }}" class="btn btn-edit me-2">
-                        <span class="material-symbols-outlined me-1" style="vertical-align: middle;">delete</span> Supprimer
+                        <span class="material-symbols-outlined me-1 material-icon">delete</span> Supprimer
                     </a>
                 {% endif %}
             </div>
@@ -29,21 +33,15 @@
         <div class="d-flex justify-content-center mb-5">
             <div class="event-icon-container">
                 <div class="event-icon-shadow"></div>
-                <div class="event-icon-box" style="background-color: white; overflow: hidden; border: 1px solid #eee;">
+                <div class="event-icon-box sponsor-logo-view-box">
                     {% if sponsor.logo %}
-                        <img
-                            src="{{ path('app_sponsor_logo', {id: sponsor.id}) }}"
-                            alt="Logo de {{ sponsor.name }}"
-                            class="img-fluid"
-                            style="max-height: 80%; max-width: 80%; object-fit: contain;"
-                        >
+                        <img src="{{ path('app_sponsor_logo', {id: sponsor.id}) }}"
+                             alt="Logo de {{ sponsor.name }}"
+                             class="img-fluid sponsor-logo-img">
                     {% else %}
-                        <img
-                            src="{{ asset('img/default.png') }}"
-                            alt="Logo par défaut"
-                            class="img-fluid"
-                            style="max-height: 80%; max-width: 80%; object-fit: contain;"
-                        >
+                        <img src="{{ asset('img/default.png') }}"
+                             alt="Logo par défaut"
+                             class="img-fluid sponsor-logo-img">
                     {% endif %}
                 </div>
             </div>
@@ -53,7 +51,7 @@
             <div class="col-12">
                 <div class="p-4 bg-light rounded shadow-sm border-start border-4 border-danger h-100">
                     <h3 class="text-primary-red mb-3">À propos</h3>
-                    <p class="lead mb-0" style="white-space: pre-line;">
+                    <p class="lead mb-0 description-text">
                         {{ sponsor.description ?? 'Aucune description disponible pour ce sponsor.' }}
                     </p>
                 </div>
