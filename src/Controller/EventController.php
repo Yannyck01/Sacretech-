@@ -223,10 +223,10 @@ final class EventController extends AbstractController
                 'start' => $event->getDateEvent()->format('Y-m-d') . 'T' . $event->getStartTime()->format('H:i:s'),
                 'end' => $event->getEndTime() ? $event->getDateEvent()->format('Y-m-d') . 'T' . $event->getEndTime()->format('H:i:s') : null,
                 'url' => $this->generateUrl('app_event_show', ['id' => $event->getId()]),
-                'backgroundColor' => match($event->getTypeEvent()->value ?? '') {
-                    'apero' => '#f39c12',
-                    'meetup' => '#3498db',
-                    default => '#95a5a6'
+                'classNames' => match($event->getTypeEvent()->value ?? '') {
+                    'apero' => ['event-apero'],
+                    'meetup' => ['event-meetup'],
+                    default => ['event-default']
                 },
                 'borderColor' => 'transparent'
             ];

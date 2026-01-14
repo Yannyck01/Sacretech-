@@ -1374,3 +1374,26 @@ a.fc-daygrid-day-number:hover {
 .fc .fc-day-today {
     background-color: rgba(204, 1, 0, 0.05) !important;
 }
+
+/* Styles des événements du calendrier */
+.fc-event.event-apero {
+    background-color: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+    color: #ffffff !important; /* Texte blanc sur rouge */
+}
+.fc-event.event-meetup {
+    background-color: var(--dark-red-bg) !important;
+    border-color: var(--dark-red-bg) !important;
+    color: #ffffff !important; /* Texte blanc sur rouge sombre */
+}
+.fc-event.event-default {
+    background-color: #6c757d !important;
+    border-color: #6c757d !important;
+    color: #ffffff !important;
+}
+
+/* Force le texte blanc pour la lisibilité sur fond coloré */
+.fc-event .fc-event-main {
+    color: inherit !important;
+}
+
