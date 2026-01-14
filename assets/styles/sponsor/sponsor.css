@@ -1,0 +1,100 @@
+.material-icon {
+    vertical-align: middle;
+}
+
+.logo-container-list {
+    width: 150px;
+    height: 150px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.sponsor-logo-fit {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+}
+
+.description-text {
+    white-space: pre-line;
+}
+
+.sponsor-logo-wrapper {
+    background-color: white;
+    border: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.description-text {
+    white-space: pre-line;
+}
+
+.logo-container-list {
+    width: 150px;
+    height: 150px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+}
+
+
+.sponsor-logo-view-box {
+    background-color: white !important;
+    overflow: hidden;
+    border: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sponsor-logo-img {
+    max-height: 80%;
+    max-width: 80%;
+    object-fit: contain;
+}
+
+/*Carousel & Événements (Bas de page Show)*/
+.btn-xs-custom {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+.icon-responsive {
+    font-size: 2rem;
+}
+
+@media (min-width: 768px) {
+    .icon-responsive {
+        font-size: 3rem;
+    }
+}

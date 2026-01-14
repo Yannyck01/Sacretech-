@@ -2,6 +2,11 @@
 
 {% block title %}Nos Sponsors{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/sponsor/sponsor.css') }}">
+{% endblock %}
+
 {% block main %}
     <div class="container my-5 pt-5">
         <h1 class="event-page-title">Nos Sponsors</h1>
@@ -9,44 +14,43 @@
         {% if is_granted('ROLE_ORGANISER') %}
             <div class="d-flex justify-content-end mb-5">
                 <a href="{{ path('app_sponsor_new') }}" class="btn btn-edit">
-                    <span class="material-symbols-outlined" style="vertical-align: middle;">add</span> Ajouter un sponsor
+                    <span class="material-symbols-outlined material-icon">add</span> Ajouter un sponsor
                 </a>
             </div>
         {% endif %}
+
         <div class="row">
             {% for sponsor in sponsors %}
                 <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card h-100 shadow-theme hover-card border-0">
                         <div class="card-body text-center p-4 d-flex flex-column">
-                            <div class="mb-4 mx-auto d-flex align-items-center justify-content-center" style="width: 150px; height: 150px; background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+
+                            <div class="logo-container-list mb-4 mx-auto">
                                 {% if sponsor.logo %}
-                                    <img
-                                        src="{{ path('app_sponsor_logo', {id: sponsor.id}) }}"
-                                        alt="Logo de {{ sponsor.name }}"
-                                        class="img-fluid p-2"
-                                        style="max-height: 100%; max-width: 100%; object-fit: contain;"
-                                    >
+                                    <img src="{{ path('app_sponsor_logo', {id: sponsor.id}) }}"
+                                         alt="Logo de {{ sponsor.name }}"
+                                         class="img-fluid p-2 sponsor-logo-fit">
                                 {% else %}
-                                    <img
-                                        src="{{ asset('img/default.png') }}"
-                                        alt="Logo par défaut"
-                                        class="img-fluid p-2"
-                                        style="max-height: 100%; max-width: 100%; object-fit: contain;"
-                                    >
+                                    <img src="{{ asset('img/default.png') }}"
+                                         alt="Logo par défaut"
+                                         class="img-fluid p-2 sponsor-logo-fit">
                                 {% endif %}
                             </div>
 
                             <h3 class="card-title text-primary-red mb-2">{{ sponsor.name }}</h3>
+
                             {% if sponsor.city %}
                                 <p class="text-muted mb-4">
-                                    <span class="material-symbols-outlined" style="vertical-align: middle;">distance</span>
+                                    <span class="material-symbols-outlined material-icon"
+                                        >distance</span>
                                     {{ sponsor.city }}
                                 </p>
                             {% endif %}
 
                             <div class="mt-auto">
-                                <a href="{{ path('app_sponsor_show', {id: sponsor.id}) }}" class="btn btn-outline-danger rounded-pill px-4">
-                                    Voir les détails
+                                <a href="{{ path('app_sponsor_show', {id: sponsor.id}) }}"
+                                   class="btn btn-outline-danger rounded-pill px-4"
+                                    >Voir les détails
                                 </a>
                             </div>
                         </div>
