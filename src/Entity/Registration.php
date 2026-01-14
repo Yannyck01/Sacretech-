@@ -9,14 +9,17 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: RegistrationRepository::class)]
 class Registration
 {
-    #[ORM\ManyToOne(targetEntity: Member::class, inversedBy: 'registrations')]
     #[ORM\Id]
-    #[ORM\JoinColumn(name: 'member_id', referencedColumnName: 'id', nullable: false)]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\ManyToOne(targetEntity: Member::class, inversedBy: 'registrations')]
+    #[ORM\JoinColumn(nullable: false)]
     private ?Member $member = null;
 
     #[ORM\ManyToOne(targetEntity: Event::class, inversedBy: 'registrations')]
-    #[ORM\Id]
-    #[ORM\JoinColumn(name: 'event_id', referencedColumnName: 'id', nullable: false)]
+    #[ORM\JoinColumn(nullable: false)]
     private ?Event $event = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
@@ -31,6 +34,11 @@ class Registration
     public function __construct()
     {
         $this->registeredAt = new \DateTime();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
     }
 
     public function getMember(): ?Member
