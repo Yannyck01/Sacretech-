@@ -63,9 +63,15 @@ final class FeedbackController extends AbstractController
         ]);
     }
 
+    #[Route('/event/{id}/feedbacks/list', name: 'app_feedback_list')]
     public function list(Event $event, FeedbackRepository $repo): Response
     {
-        $feedbacks = $repo->findFeedbacksByEvent($event);
+        $feedbacks = $repo->createQueryBuilder('f')
+            ->join('f.registration', 'r')
+            ->where('r.event = :event')
+            ->setParameter('event', $event)
+            ->getQuery()
+            ->getResult();
 
         return $this->render('feedback/list.html.twig', [
             'feedbacks' => $feedbacks,
