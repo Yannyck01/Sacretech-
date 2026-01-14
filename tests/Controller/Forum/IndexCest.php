@@ -24,6 +24,7 @@ final class IndexCest
             ['title' => 'Très Récent',     'createdAt' => new \DateTimeImmutable('now')],
             ['title' => 'Ancien Proche',   'createdAt' => new \DateTimeImmutable('-1 week')],
         ]);
+
         $expectedList = [
             'Très Récent',
             'Récent',
@@ -33,8 +34,7 @@ final class IndexCest
 
         $I->amOnPage('/forum/');
         $I->seeResponseCodeIsSuccessful();
-        $actualList = array_map('trim', $I->grabMultiple('.topic-title'));
+        $actualList = array_map('trim', $I->grabMultiple('.card-title'));
         $I->assertEquals($expectedList, $actualList);
     }
-
 }
