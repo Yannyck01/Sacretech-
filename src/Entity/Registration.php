@@ -5,21 +5,18 @@ namespace App\Entity;
 use App\Repository\RegistrationRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
 
 #[ORM\Entity(repositoryClass: RegistrationRepository::class)]
 class Registration
 {
-
     #[ORM\ManyToOne(targetEntity: Member::class, inversedBy: 'registrations')]
     #[ORM\Id]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(name: 'member_id', referencedColumnName: 'id', nullable: false)]
     private ?Member $member = null;
 
     #[ORM\ManyToOne(targetEntity: Event::class, inversedBy: 'registrations')]
     #[ORM\Id]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(name: 'event_id', referencedColumnName: 'id', nullable: false)]
     private ?Event $event = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
@@ -28,15 +25,13 @@ class Registration
     #[ORM\Column]
     private bool $present = false;
 
-    #[ORM\OneToMany(mappedBy: 'registration', targetEntity: Feedback::class, orphanRemoval: true)]
-    private Collection $views;
+    #[ORM\OneToOne(mappedBy: 'registration', targetEntity: Feedback::class, cascade: ['persist', 'remove'])]
+    private ?Feedback $feedback = null;
 
     public function __construct()
     {
         $this->registeredAt = new \DateTime();
-        $this->views = new ArrayCollection();
     }
-
 
     public function getMember(): ?Member
     {
@@ -86,17 +81,14 @@ class Registration
         return $this;
     }
 
-    /**
-     * @return Collection<int, Feedback>
-     */
-    public function getViews(): Collection
+    public function getFeedback(): ?Feedback
     {
-        return $this->views;
+        return $this->feedback;
     }
 
-    public function setViews(Collection $views): static
+    public function setFeedback(?Feedback $feedback): static
     {
-        $this->views = $views;
+        $this->feedback = $feedback;
 
         return $this;
     }
