@@ -24,7 +24,6 @@ final class IndexCest
             ['title' => 'Très Récent',     'createdAt' => new \DateTimeImmutable('now')],
             ['title' => 'Ancien Proche',   'createdAt' => new \DateTimeImmutable('-1 week')],
         ]);
-
         $expectedList = [
             'Très Récent',
             'Récent',
