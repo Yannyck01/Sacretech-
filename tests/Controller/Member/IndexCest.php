@@ -68,4 +68,41 @@ final class IndexCest
         $I->amOnPage('/member/'.$member->getId().'/change-password');
         $I->seeInCurrentUrl('/login');
     }
+
+    public function memberCanChangeHisPassword(ControllerTester $I): void
+    {
+        $member = MemberFactory::createOne();
+        $I->amLoggedInAs($member);
+        $I->amOnPage('/member/'.$member->getId().'/change-password');
+        $I->fillField('change_password[currentPassword]', 'test01');
+        $I->fillField('change_password[newPassword][first]', 'newpass123');
+        $I->fillField('change_password[newPassword][second]', 'newpass123');
+        $I->click('Enregistrer le nouveau mot de passe');
+        $I->seeCurrentRouteIs('app_member_show', ['id' => $member->getId()]);
+    }
+
+    public function memberCannotChangeAnotherPassword(ControllerTester $I): void
+    {
+        $m1 = MemberFactory::createOne();
+        $m2 = MemberFactory::createOne();
+        $I->amLoggedInAs($m1);
+        $I->amOnPage('/member/'.$m2->getId().'/change-password');
+        $I->seeResponseCodeIs(403);
+    }
+
+    public function anonymousCannotAccessDelete(ControllerTester $I): void
+    {
+        $member = MemberFactory::createOne();
+        $I->amOnPage('/member/'.$member->getId().'/delete');
+        $I->seeInCurrentUrl('/login');
+    }
+
+    public function memberCanDeleteHisOwnProfile(ControllerTester $I): void
+    {
+        $member = MemberFactory::createOne();
+        $I->amLoggedInAs($member);
+        $I->amOnPage('/member/'.$member->getId().'/delete');
+        $I->click('Supprimer');
+        $I->seeCurrentRouteIs('app_member_index');
+    }
 }
