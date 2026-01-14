@@ -24,8 +24,7 @@ class Feedback
     private ?string $comment = null;
 
     #[ORM\OneToOne(targetEntity: Registration::class, inversedBy: 'feedback')]
-    #[ORM\JoinColumn(name: 'member_id', referencedColumnName: 'member_id', nullable: false)]
-    #[ORM\JoinColumn(name: 'event_id', referencedColumnName: 'event_id', nullable: false)]
+    #[ORM\JoinColumn(nullable: false)]
     private ?Registration $registration = null;
 
     public function getId(): ?int
