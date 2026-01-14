@@ -1305,20 +1305,8 @@ footer {
     font-size: 0.85rem;
 }
 
-/* --- FullCalendar Customization --- */
-:root {
-    --fc-button-bg-color: var(--primary-red);
-    --fc-button-border-color: var(--primary-red);
-    --fc-button-hover-bg-color: var(--primary-red-hover);
-    --fc-button-hover-border-color: var(--primary-red-hover);
-    --fc-button-active-bg-color: var(--dark-red-bg);
-    --fc-button-active-border-color: var(--dark-red-bg);
-    --fc-today-bg-color: rgba(204, 1, 0, 0.05);
-    --fc-event-border-color: transparent;
-}
-
 #calendar-container {
-    background: #ffffff;
+    background: var(--bg-body);
     border-radius: 15px;
     padding: 20px;
     box-shadow: var(--box-shadow-theme);
@@ -1354,6 +1342,8 @@ footer {
     cursor: pointer;
     transition: transform 0.2s;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: var(--text-main) !important;
+    text-decoration: none !important;
 }
 
 .fc-event:hover {
@@ -1365,4 +1355,22 @@ a.fc-col-header-cell-cushion:hover,
 a.fc-daygrid-day-number:hover {
     text-decoration: none;
     color: var(--primary-red);
+}
+
+/* Overrides directs pour utiliser les variables du theme */
+.fc .fc-button-primary {
+    background-color: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+}
+.fc .fc-button-primary:hover {
+    background-color: var(--primary-red-hover) !important;
+    border-color: var(--primary-red-hover) !important;
+}
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+    background-color: var(--dark-red-bg) !important;
+    border-color: var(--dark-red-bg) !important;
+}
+.fc .fc-day-today {
+    background-color: rgba(204, 1, 0, 0.05) !important;
 }
