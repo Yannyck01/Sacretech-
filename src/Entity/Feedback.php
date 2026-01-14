@@ -27,56 +27,13 @@ class Feedback
     #[ORM\JoinColumn(nullable: false)]
     private ?Registration $registration = null;
 
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
-
-    public function getDate(): ?\DateTime
-    {
-        return $this->date;
-    }
-
-    public function setDate(\DateTime $date): static
-    {
-        $this->date = $date;
-
-        return $this;
-    }
-
-    public function getGrade(): ?int
-    {
-        return $this->grade;
-    }
-
-    public function setGrade(int $grade): static
-    {
-        $this->grade = $grade;
-
-        return $this;
-    }
-
-    public function getComment(): ?string
-    {
-        return $this->comment;
-    }
-
-    public function setComment(string $comment): static
-    {
-        $this->comment = $comment;
-
-        return $this;
-    }
-
-    public function getRegistration(): ?Registration
-    {
-        return $this->registration;
-    }
-
-    public function setRegistration(?Registration $registration): static
-    {
-        $this->registration = $registration;
-
-        return $this;
-    }
+    public function getId(): ?int { return $this->id; }
+    public function getDate(): ?\DateTime { return $this->date; }
+    public function setDate(\DateTime $date): static { $this->date = $date; return $this; }
+    public function getGrade(): ?int { return $this->grade; }
+    public function setGrade(int $grade): static { $this->grade = $grade; return $this; }
+    public function getComment(): ?string { return $this->comment; }
+    public function setComment(string $comment): static { $this->comment = $comment; return $this; }
+    public function getRegistration(): ?Registration { return $this->registration; }
+    public function setRegistration(?Registration $registration): static { $this->registration = $registration; return $this; }
 }
