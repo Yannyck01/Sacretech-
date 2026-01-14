@@ -1304,3 +1304,65 @@ footer {
 .btn-sm {
     font-size: 0.85rem;
 }
+
+/* --- FullCalendar Customization --- */
+:root {
+    --fc-button-bg-color: var(--primary-red);
+    --fc-button-border-color: var(--primary-red);
+    --fc-button-hover-bg-color: var(--primary-red-hover);
+    --fc-button-hover-border-color: var(--primary-red-hover);
+    --fc-button-active-bg-color: var(--dark-red-bg);
+    --fc-button-active-border-color: var(--dark-red-bg);
+    --fc-today-bg-color: rgba(204, 1, 0, 0.05);
+    --fc-event-border-color: transparent;
+}
+
+#calendar-container {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: var(--box-shadow-theme);
+    margin-bottom: 2rem;
+}
+
+.fc-toolbar-title {
+    color: var(--primary-red);
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.fc-col-header-cell-cushion {
+    color: var(--bg-navbar);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    padding-bottom: 10px !important;
+}
+
+.fc-daygrid-day-number {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 8px 0 0 !important;
+}
+
+.fc-event {
+    border-radius: 5px;
+    border: none;
+    padding: 2px 4px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.fc-event:hover {
+    transform: scale(1.02);
+    filter: brightness(0.95);
+}
+
+a.fc-col-header-cell-cushion:hover,
+a.fc-daygrid-day-number:hover {
+    text-decoration: none;
+    color: var(--primary-red);
+}
