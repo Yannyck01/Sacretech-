@@ -43,8 +43,7 @@
                     week: "Semaine",
                     list: "Liste"
                 },
-                // Récupération des données depuis votre API
-                events: '{{ path('app_event_api_list') }}',
+                events: {{ events_json|raw }},
                 height: 'auto',
                 contentHeight: 800
             });

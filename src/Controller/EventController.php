@@ -211,9 +211,30 @@ final class EventController extends AbstractController
     }
 
     #[Route('/event/calendar', name: 'app_event_calendar')]
-    public function calendar(): Response
+    public function calendar(EventRepository $eventRepository): Response
     {
-        return $this->render('event/calendar.html.twig');
+        $events = $eventRepository->findAll();
+        $calendarEvents = [];
+
+        foreach ($events as $event) {
+            $calendarEvents[] = [
+                'id' => $event->getId(),
+                'title' => $event->getName(),
+                'start' => $event->getDateEvent()->format('Y-m-d') . 'T' . $event->getStartTime()->format('H:i:s'),
+                'end' => $event->getEndTime() ? $event->getDateEvent()->format('Y-m-d') . 'T' . $event->getEndTime()->format('H:i:s') : null,
+                'url' => $this->generateUrl('app_event_show', ['id' => $event->getId()]),
+                'backgroundColor' => match($event->getTypeEvent()->value ?? '') {
+                    'apero' => '#f39c12',
+                    'meetup' => '#3498db',
+                    default => '#95a5a6'
+                },
+                'borderColor' => 'transparent'
+            ];
+        }
+
+        return $this->render('event/calendar.html.twig', [
+            'events_json' => json_encode($calendarEvents),
+        ]);
     }
 
     #[Route('/event/api/list', name: 'app_event_api_list', methods: ['GET'])]
