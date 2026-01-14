@@ -17,7 +17,7 @@ final class ShowCest
 
         $I->amOnPage('/forum/'.$topic->getId());
         $I->seeResponseCodeIsSuccessful();
-        $titles = array_map('trim', $I->grabMultiple('.topic-title'));
+        $titles = array_map('trim', $I->grabMultiple('.card-header h1'));
         $I->assertContains($topic->getTitle(), $titles);
     }
 
