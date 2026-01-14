@@ -58,4 +58,7 @@ return [
     'preact/hooks' => [
         'version' => '10.12.1',
     ],
+    '@fullcalendar/bootstrap5' => [
+        'version' => '6.1.20',
+    ],
 ];

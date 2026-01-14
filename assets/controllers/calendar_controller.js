@@ -3,6 +3,7 @@ import { Calendar } from "@fullcalendar/core";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
+import bootstrap5Plugin from "@fullcalendar/bootstrap5";
 
 export default class extends Controller {
     static values = {
@@ -11,9 +12,14 @@ export default class extends Controller {
 
     connect() {
         this.calendar = new Calendar(this.element, {
-            plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
+            plugins: [
+                dayGridPlugin,
+                timeGridPlugin,
+                interactionPlugin,
+                bootstrap5Plugin,
+            ],
+            themeSystem: "bootstrap5",
             initialView: "dayGridMonth",
-            locale: "fr",
             headerToolbar: {
                 left: "prev,next today",
                 center: "title",

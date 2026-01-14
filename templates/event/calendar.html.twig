@@ -3,9 +3,7 @@
 {% block title %}Calendrier des Événements{% endblock %}
 
 {% block stylesheets %}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.20/index.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.20/index.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/timegrid@6.1.20/index.min.css">
+    {# Pas de CSS externes requis, le script JS global gère tout #}
 {% endblock %}
 
 {% block main %}
@@ -18,10 +16,39 @@
 
     <div class="row">
         <div class="col-12">
-            <div data-controller="calendar" 
-                 data-calendar-url-value="{{ path('app_event_api_list') }}"
-                 style="min-height: 800px;">
-            </div>
+            {# ID simple pour le cibler en JS #}
+            <div id="calendar" style="min-height: 800px;"></div>
         </div>
     </div>
+
+    {# Import du script global FullCalendar v6 #}
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var calendarEl = document.getElementById('calendar');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                locale: 'fr',
+                // Thème standard pour éviter les conflits bootstrap pour l'instant
+                themeSystem: 'standard',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek'
+                },
+                buttonText: {
+                    today: "Aujourd'hui",
+                    month: "Mois",
+                    week: "Semaine",
+                    list: "Liste"
+                },
+                // Récupération des données depuis votre API
+                events: '{{ path('app_event_api_list') }}',
+                height: 'auto',
+                contentHeight: 800
+            });
+            calendar.render();
+        });
+    </script>
 {% endblock %}
