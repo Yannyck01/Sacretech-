@@ -22,4 +22,17 @@ final class NewCest
         $I->amOnPage('/forum/new');
         $I->seeResponseCodeIsSuccessful();
     }
+
+    public function memberCanCreateTopic(ControllerTester $I): void
+    {
+        $member = MemberFactory::createOne();
+        $I->amLoggedInAs($member);
+        $I->amOnPage('/forum/new');
+        $I->fillField('forum_topic[title]', 'Sujet Test');
+        $I->fillField('forum_topic[content]', 'Contenu du sujet');
+        $I->click('Créer');
+        $I->seeResponseCodeIsSuccessful();
+        $titles = array_map('trim', $I->grabMultiple('.card-title'));
+        $I->assertContains('Sujet Test', $titles);
+    }
 }
