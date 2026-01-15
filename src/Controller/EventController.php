@@ -16,7 +16,6 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-
 final class EventController extends AbstractController
 {
     #[Route('/event', name: 'app_event')]
@@ -33,6 +32,7 @@ final class EventController extends AbstractController
             'type' => $type,
             'upcomingevents' => $upcomingEvents,
             'pastevents' => $pastEvents,
+            'events' => $eventRepository->findAll(),
         ]);
     }
 
@@ -220,15 +220,15 @@ final class EventController extends AbstractController
             $calendarEvents[] = [
                 'id' => $event->getId(),
                 'title' => $event->getName(),
-                'start' => $event->getDateEvent()->format('Y-m-d') . 'T' . $event->getStartTime()->format('H:i:s'),
-                'end' => $event->getEndTime() ? $event->getDateEvent()->format('Y-m-d') . 'T' . $event->getEndTime()->format('H:i:s') : null,
+                'start' => $event->getDateEvent()->format('Y-m-d').'T'.$event->getStartTime()->format('H:i:s'),
+                'end' => $event->getEndTime() ? $event->getDateEvent()->format('Y-m-d').'T'.$event->getEndTime()->format('H:i:s') : null,
                 'url' => $this->generateUrl('app_event_show', ['id' => $event->getId()]),
-                'classNames' => match($event->getTypeEvent()->value ?? '') {
+                'classNames' => match ($event->getTypeEvent()->value ?? '') {
                     'apero' => ['event-apero'],
                     'meetup' => ['event-meetup'],
-                    default => ['event-default']
+                    default => ['event-default'],
                 },
-                'borderColor' => 'transparent'
+                'borderColor' => 'transparent',
             ];
         }
 
@@ -247,8 +247,8 @@ final class EventController extends AbstractController
             $calendarEvents[] = [
                 'id' => $event->getId(),
                 'title' => $event->getName(),
-                'start' => $event->getDateEvent()->format('Y-m-d') . 'T' . $event->getStartTime()->format('H:i:s'),
-                'end' => $event->getEndTime() ? $event->getDateEvent()->format('Y-m-d') . 'T' . $event->getEndTime()->format('H:i:s') : null,
+                'start' => $event->getDateEvent()->format('Y-m-d').'T'.$event->getStartTime()->format('H:i:s'),
+                'end' => $event->getEndTime() ? $event->getDateEvent()->format('Y-m-d').'T'.$event->getEndTime()->format('H:i:s') : null,
                 'url' => $this->generateUrl('app_event_show', ['id' => $event->getId()]),
             ];
         }
