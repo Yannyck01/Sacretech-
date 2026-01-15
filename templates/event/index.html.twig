@@ -19,6 +19,10 @@
                 <a href="{{ path('app_event', {type: 'apero'}) }}" class="btn btn-edit">
                     Apéros
                 </a>
+                <a href="{{ path('app_event_calendar') }}" class="btn btn-edit">
+                    <span class="material-symbols-outlined" style="vertical-align: middle;">calendar_month</span>
+                    Calendrier
+                </a>
             </div>
 
             {% if is_granted('ROLE_ORGANISER') %}

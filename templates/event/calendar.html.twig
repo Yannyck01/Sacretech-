@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Calendrier des Événements{% endblock %}
+
+{% block stylesheets %}
+{% endblock %}
+
+{% block main %}
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <h1 class="my-4" style="color: #cc0100; font-weight: 800;">Calendrier des événements</h1>
+            <a href="{{ path('app_event') }}" class="btn btn-outline-dark">
+                <i class="bi bi-arrow-left"></i> Retour à la liste
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div id="calendar-container">
+                <div id="calendar" style="min-height: 800px;"></div>
+            </div>
+        </div>
+    </div>
+
+    {# Import du script global FullCalendar v6 #}
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var calendarEl = document.getElementById('calendar');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                locale: 'fr',
+                themeSystem: 'standard',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek'
+                },
+                buttonText: {
+                    today: "Aujourd'hui",
+                    month: "Mois",
+                    week: "Semaine",
+                    list: "Liste"
+                },
+                events: {{ events_json|raw }},
+                height: 'auto',
+                contentHeight: 800
+            });
+            calendar.render();
+        });
+    </script>
+{% endblock %}

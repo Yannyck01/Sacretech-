@@ -209,4 +209,50 @@ final class EventController extends AbstractController
                 'form' => $form]
         );
     }
+
+    #[Route('/event/calendar', name: 'app_event_calendar')]
+    public function calendar(EventRepository $eventRepository): Response
+    {
+        $events = $eventRepository->findAll();
+        $calendarEvents = [];
+
+        foreach ($events as $event) {
+            $calendarEvents[] = [
+                'id' => $event->getId(),
+                'title' => $event->getName(),
+                'start' => $event->getDateEvent()->format('Y-m-d') . 'T' . $event->getStartTime()->format('H:i:s'),
+                'end' => $event->getEndTime() ? $event->getDateEvent()->format('Y-m-d') . 'T' . $event->getEndTime()->format('H:i:s') : null,
+                'url' => $this->generateUrl('app_event_show', ['id' => $event->getId()]),
+                'classNames' => match($event->getTypeEvent()->value ?? '') {
+                    'apero' => ['event-apero'],
+                    'meetup' => ['event-meetup'],
+                    default => ['event-default']
+                },
+                'borderColor' => 'transparent'
+            ];
+        }
+
+        return $this->render('event/calendar.html.twig', [
+            'events_json' => json_encode($calendarEvents),
+        ]);
+    }
+
+    #[Route('/event/api/list', name: 'app_event_api_list', methods: ['GET'])]
+    public function getEventsJson(EventRepository $eventRepository): Response
+    {
+        $events = $eventRepository->findAll();
+        $calendarEvents = [];
+
+        foreach ($events as $event) {
+            $calendarEvents[] = [
+                'id' => $event->getId(),
+                'title' => $event->getName(),
+                'start' => $event->getDateEvent()->format('Y-m-d') . 'T' . $event->getStartTime()->format('H:i:s'),
+                'end' => $event->getEndTime() ? $event->getDateEvent()->format('Y-m-d') . 'T' . $event->getEndTime()->format('H:i:s') : null,
+                'url' => $this->generateUrl('app_event_show', ['id' => $event->getId()]),
+            ];
+        }
+
+        return $this->json($calendarEvents);
+    }
 }

@@ -1304,3 +1304,96 @@ footer {
 .btn-sm {
     font-size: 0.85rem;
 }
+
+#calendar-container {
+    background: var(--bg-body);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: var(--box-shadow-theme);
+    margin-bottom: 2rem;
+}
+
+.fc-toolbar-title {
+    color: var(--primary-red);
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.fc-col-header-cell-cushion {
+    color: var(--bg-navbar);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    padding-bottom: 10px !important;
+}
+
+.fc-daygrid-day-number {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 8px 0 0 !important;
+}
+
+.fc-event {
+    border-radius: 5px;
+    border: none;
+    padding: 2px 4px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: var(--text-main) !important;
+    text-decoration: none !important;
+}
+
+.fc-event:hover {
+    transform: scale(1.02);
+    filter: brightness(0.95);
+}
+
+a.fc-col-header-cell-cushion:hover,
+a.fc-daygrid-day-number:hover {
+    text-decoration: none;
+    color: var(--primary-red);
+}
+
+/* Overrides directs pour utiliser les variables du theme */
+.fc .fc-button-primary {
+    background-color: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+}
+.fc .fc-button-primary:hover {
+    background-color: var(--primary-red-hover) !important;
+    border-color: var(--primary-red-hover) !important;
+}
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+    background-color: var(--dark-red-bg) !important;
+    border-color: var(--dark-red-bg) !important;
+}
+.fc .fc-day-today {
+    background-color: rgba(204, 1, 0, 0.05) !important;
+}
+
+/* Styles des événements du calendrier */
+.fc-event.event-apero {
+    background-color: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+    color: #ffffff !important; /* Texte blanc sur rouge */
+}
+.fc-event.event-meetup {
+    background-color: var(--dark-red-bg) !important;
+    border-color: var(--dark-red-bg) !important;
+    color: #ffffff !important; /* Texte blanc sur rouge sombre */
+}
+.fc-event.event-default {
+    background-color: #6c757d !important;
+    border-color: #6c757d !important;
+    color: #ffffff !important;
+}
+
+/* Force le texte blanc pour la lisibilité sur fond coloré */
+.fc-event .fc-event-main {
+    color: inherit !important;
+}
+
