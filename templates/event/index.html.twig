@@ -5,7 +5,9 @@
     {% if search %}
         contenant <em class="text-secondary">{{ search }}</em>
     {% endif %}
-
+    {% if type %}
+        de type <em class="text-secondary">{{ type }}</em>
+    {% endif %}
 {% endblock %}
 
 {% block main %}
