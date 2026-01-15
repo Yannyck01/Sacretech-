@@ -45,20 +45,23 @@
             {% endfor %}
         </div>
 
-        {% if is_granted('ROLE_USER') %}
-            <div class="card bg-light">
-                <div class="card-body">
-                    <h4 class="card-title">Répondre</h4>
-                    {{ form_start(form) }}
+        <div class="container mt-5 pt-5 border-top text-center">
+            {% if is_granted('ROLE_USER') %}
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h4 class="card-title">Répondre</h4>
+                        {{ form_start(form) }}
                         {{ form_widget(form) }}
                         <button class="btn btn-primary mt-3">Envoyer</button>
-                    {{ form_end(form) }}
+                        {{ form_end(form) }}
+                    </div>
                 </div>
-            </div>
-        {% else %}
-            <div class="alert alert-warning">
-                Vous devez être connecté pour répondre à ce sujet. <a href="{{ path('app_login') }}">Connexion</a>
-            </div>
-        {% endif %}
+            {% else %}
+                <a href="{{ path('app_login') }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
+                    <span class="material-symbols-outlined align-middle me-1">rate_review</span>
+                    Connectez-vous pour répondre à la discussion.
+                </a>
+            {% endif %}
+        </div>
     </div>
 {% endblock %}
