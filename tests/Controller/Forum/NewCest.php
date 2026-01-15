@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Forum;
 
+use App\Factory\MemberFactory;
 use App\Tests\Support\ControllerTester;
 
 final class NewCest
@@ -12,5 +13,13 @@ final class NewCest
     {
         $I->amOnPage('/forum/new');
         $I->seeInCurrentUrl('/login');
+    }
+
+    public function memberCanAccessNewTopicForm(ControllerTester $I): void
+    {
+        $member = MemberFactory::createOne();
+        $I->amLoggedInAs($member);
+        $I->amOnPage('/forum/new');
+        $I->seeResponseCodeIsSuccessful();
     }
 }
