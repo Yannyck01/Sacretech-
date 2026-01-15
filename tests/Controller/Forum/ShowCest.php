@@ -6,6 +6,7 @@ namespace App\Tests\Controller\Forum;
 
 use App\Factory\ForumPostFactory;
 use App\Factory\ForumTopicFactory;
+use App\Factory\MemberFactory;
 use App\Tests\Support\ControllerTester;
 
 final class ShowCest
@@ -49,4 +50,16 @@ final class ShowCest
         $I->assertEquals($expectedList, $actualList);
     }
 
+    public function memberCanPostReply(ControllerTester $I): void
+    {
+        $member = MemberFactory::createOne();
+        $topic = ForumTopicFactory::createOne();
+        $I->amLoggedInAs($member);
+        $I->amOnPage('/forum/'.$topic->getId());
+        $I->fillField('forum_post[content]', 'Réponse test');
+        $I->click('Envoyer');
+        $I->seeResponseCodeIsSuccessful();
+        $texts = array_map('trim', $I->grabMultiple('.card-text'));
+        $I->assertContains('Réponse test', $texts);
+    }
 }
