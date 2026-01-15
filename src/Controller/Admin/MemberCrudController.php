@@ -9,6 +9,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ArrayField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
@@ -51,7 +52,13 @@ class MemberCrudController extends AbstractCrudController
         yield TextField::new('email', 'Email');
         yield TextField::new('firstName', 'Prénom');
         yield TextField::new('lastName', 'Nom');
-        yield ArrayField::new('roles', 'Rôles');
+        yield ChoiceField::new('roles', 'Rôles')
+            ->setChoices([
+                'Utilisateur' => 'ROLE_USER',
+                'Organisateur' => 'ROLE_ORGANISER',
+                'Administrateur' => 'ROLE_ADMIN',
+            ])
+            ->allowMultipleChoices();
         yield TextField::new('password', 'Mot de passe')
             ->setFormType(PasswordType::class)
             ->onlyOnForms()
