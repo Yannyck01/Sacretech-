@@ -1375,7 +1375,7 @@ a.fc-daygrid-day-number:hover {
     background-color: rgba(204, 1, 0, 0.05) !important;
 }
 
-/* Styles des événements du calendrier */
+/* Styles des ï¿½vï¿½nements du calendrier */
 .fc-event.event-apero {
     background-color: var(--primary-red) !important;
     border-color: var(--primary-red) !important;
@@ -1392,8 +1392,49 @@ a.fc-daygrid-day-number:hover {
     color: #ffffff !important;
 }
 
-/* Force le texte blanc pour la lisibilité sur fond coloré */
+/* Force le texte blanc pour la lisibilitï¿½ sur fond colorï¿½ */
 .fc-event .fc-event-main {
     color: inherit !important;
 }
 
+/* Fix Search Button Hover Color */
+.navbar .btn-outline-success {
+    color: var(--primary-red);
+    border-color: var(--primary-red);
+    transition: all 0.3s ease;
+}
+
+.navbar .btn-outline-success:hover {
+    background-color: var(--primary-red-hover);
+    color: #ffffff;
+    border-color: var(--primary-red-hover);
+}
+
+/* Fix Connexion Button Hover Color */
+.btn-connexion {
+    background-color: var(--primary-red);
+    color: #ffffff;
+    border: 1px solid var(--primary-red);
+    border-radius: 20px;
+    padding: 0.5rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.btn-connexion:hover {
+    background-color: var(--primary-red-hover);
+    color: #ffffff;
+    border-color: var(--primary-red-hover);
+}
+
+/* Force Primary Button Theme Override */
+.btn-primary {
+    background-color: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background-color: var(--primary-red-hover) !important;
+    border-color: var(--primary-red-hover) !important;
+    color: #ffffff !important;
+}
