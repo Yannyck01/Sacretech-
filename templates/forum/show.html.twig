@@ -3,9 +3,10 @@
 {% block title %}{{ topic.title }}{% endblock %}
 
 {% block main %}
+    <a href="{{ path('app_event') }}" class="btn btn-secondary me-3">
+        <span class="material-symbols-outlined me-1" style="vertical-align: middle;">undo</span>Retour
+    </a>
     <div class="container mt-4">
-        <a href="{{ path('app_forum_index') }}" class="btn btn-secondary mb-3">Retour</a>
-
         <div class="card mb-4">
             <div class="card-header d-flex justify-content-between">
                 <h1 class="text-primary-red h3 mb-0">{{ topic.title }}</h1>
