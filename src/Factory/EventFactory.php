@@ -52,7 +52,6 @@ final class EventFactory extends PersistentProxyObjectFactory
             ['rue' => '2 Chaussée du Port', 'cp' => '51000', 'ville' => 'Châlons-en-Champagne'],
             ['rue' => '152 Avenue Jean Jaurès', 'cp' => '51100', 'ville' => 'Reims'],
             ['rue' => '24 Rue de Talleyrand', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => '2 Allée de la Forêt de la Reine', 'cp' => '51100', 'ville' => 'Reims'],
             ['rue' => '35 Rue du Commerce', 'cp' => '51100', 'ville' => 'Reims'],
             ['rue' => '7 Place de la Libération', 'cp' => '51200', 'ville' => 'Épernay'],
             ['rue' => '115 Rue du Barbâtre', 'cp' => '51100', 'ville' => 'Reims'],
