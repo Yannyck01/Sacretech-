@@ -4,56 +4,56 @@
 
 {% block main %}
     <div class="container my-5">
-
-        <h1 class="mb-4">Carte des événements</h1>
-
-        <div class="row">
-            <div class="col-lg-8">
-
+        <h1 class="mb-4 text-center">Carte des événements</h1>
+        <div class="row align-items-start">
+            <div class="col-lg-8 mb-4 mb-lg-0">
                 {% if selectedEvent %}
-                    <h3>{{ selectedEvent.name }}</h3>
-                    <p class="text-muted">
+                    <h3 class="mb-2">{{ selectedEvent.name }}</h3>
+                    <p class="text-muted mb-3">
                         {{ selectedEvent.address }}, {{ selectedEvent.postalCode }} {{ selectedEvent.city }}
                     </p>
 
-                    <!-- GRANDE CARTE POUR UN SEUL EVENT -->
-                    <iframe
-                        width="100%"
-                        height="600"
-                        style="border:0;"
-                        loading="lazy"
-                        allowfullscreen
-                        referrerpolicy="no-referrer-when-downgrade"
-                        src="https://www.google.com/maps?q={{ selectedEvent.address|url_encode }}+{{ selectedEvent.postalCode|url_encode }}+{{ selectedEvent.city|url_encode }}&output=embed">
-                    </iframe>
+                    <div style="width: 100%; height: 600px; border-radius: 20px; overflow: hidden;">
+                        <iframe
+                            width="100%"
+                            height="100%"
+                            style="border:0;"
+                            loading="lazy"
+                            allowfullscreen
+                            referrerpolicy="no-referrer-when-downgrade"
+                            src="https://www.google.com/maps?q={{ selectedEvent.address|url_encode }}+{{ selectedEvent.postalCode|url_encode }}+{{ selectedEvent.city|url_encode }}&output=embed">
+                        </iframe>
+                    </div>
 
-                    <a href="https://www.google.com/maps/search/?api=1&query={{ selectedEvent.address|url_encode }}+{{ selectedEvent.postalCode|url_encode }}+{{ selectedEvent.city|url_encode }}"
+                    <a href="https://www.google.com/maps/search/?api=1&query={{ selectedEvent.address|url_encode }}+{{ selectedEvent.postalCode }}+{{ selectedEvent.city }}"
                        target="_blank"
                        class="btn btn-primary mt-3">
                         Voir sur Google Maps
                     </a>
+                {% else %}
+                    <p class="text-muted">Sélectionnez un événement dans la liste pour afficher la carte.</p>
                 {% endif %}
             </div>
 
-            <div class="col-lg-4">
-                <h3 class="mb-3">Liste des événements</h3>
+            <div class="col-lg-4 pt-lg-2">
+                <h3 class="mb-3 mt-3">Liste des événements</h3>
 
-                {% for event in events %}
-                    <div class="mb-3 p-3 border rounded shadow-sm">
+                <div style="height: 600px; overflow-y: auto; padding-right: 5px;">
+                    {% for event in events %}
+                        <div class="mb-4 p-3 border rounded shadow-sm {% if selectedEvent and selectedEvent.id == event.id %}border-primary{% endif %}">
+                            <h5 class="mb-2">{{ event.name }}</h5>
+                            <p class="text-muted mb-2">
+                                {{ event.address }}, {{ event.postalCode }} {{ event.city }}
+                            </p>
 
-                        <h5>{{ event.name }}</h5>
-                        <p class="text-muted">
-                            {{ event.address }}, {{ event.postalCode }} {{ event.city }}
-                        </p>
-
-                        <a href="{{ path('app_event_map', {id: event.id}) }}"
-                           class="btn btn-secondary btn-sm">
-                            Afficher sur la carte
-                        </a>
-                    </div>
-                {% endfor %}
+                            <a href="{{ path('app_event_map', {id: event.id}) }}"
+                               class="btn btn-secondary btn-sm">
+                                Afficher sur la carte
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
             </div>
         </div>
-
     </div>
 {% endblock %}

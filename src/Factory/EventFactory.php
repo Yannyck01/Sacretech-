@@ -36,10 +36,8 @@ final class EventFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         $adresses = [
-            ['rue' => '10 Chemin des Rouais', 'cp' => '51100', 'ville' => 'Reims'],
             ['rue' => '9 Place de l\'Hôtel de Ville', 'cp' => '51100', 'ville' => 'Reims'],
             ['rue' => '17 Rue des Crayères', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => '33 Boulevard Louis Roederer', 'cp' => '51100', 'ville' => 'Reims'],
             ['rue' => '73 Avenue de Champagne', 'cp' => '51200', 'ville' => 'Épernay'],
             ['rue' => '1 Place Foch', 'cp' => '51000', 'ville' => 'Châlons-en-Champagne'],
             ['rue' => '52 Rue de Vesle', 'cp' => '51100', 'ville' => 'Reims'],
@@ -53,7 +51,6 @@ final class EventFactory extends PersistentProxyObjectFactory
             ['rue' => '152 Avenue Jean Jaurès', 'cp' => '51100', 'ville' => 'Reims'],
             ['rue' => '24 Rue de Talleyrand', 'cp' => '51100', 'ville' => 'Reims'],
             ['rue' => '35 Rue du Commerce', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => '7 Place de la Libération', 'cp' => '51200', 'ville' => 'Épernay'],
             ['rue' => '115 Rue du Barbâtre', 'cp' => '51100', 'ville' => 'Reims'],
         ];
 
