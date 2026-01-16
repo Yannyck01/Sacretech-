@@ -58,18 +58,18 @@ final class EventFactory extends PersistentProxyObjectFactory
             ['rue' => 'Rue du Barbâtre', 'cp' => '51100', 'ville' => 'Reims'],
         ];
 
-
+        $address = self::faker()->randomElement($adresses);
         $date = self::faker()->dateTimeBetween('now', '+1 year');
         $startTime = self::faker()->dateTimeBetween('16:00:00', '18:00:00');
         $endTime = self::faker()->dateTimeBetween('21:00:00', '23:00:00');
 
         return [
-            'address' => self::faker()->streetAddress(),
-            'city' => self::faker()->city(),
+            'address' => rand(1, 150).', '.$address['rue'],
+            'city' => $address['ville'],
             'dateEvent' => $date,
             'maxNPeople' => self::faker()->numberBetween(10, 100),
             'name' => self::faker()->sentence(3),
-            'postalCode' => self::faker()->postcode(),
+            'postalCode' => $address['cp'],
             'startTime' => $startTime,
             'endTime' => $endTime,
             'typeEvent' => self::faker()->randomElement(TypeEvent::cases()),
