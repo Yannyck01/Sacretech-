@@ -47,19 +47,7 @@
                     <div class="card h-100 shadow-theme hover-card border-0 p-3">
                         <span class="badge text-bg-danger ms-auto">{{ event.typeEvent.name }}</span>
                         <div class="card-body p-4 d-flex flex-column">
-                            <h3 class="card-title text-center text-primary-red mb-1">{{ event.name }}</h3>
-
-                            <div class="text-center mb-4">
-                                {% set avg = event.averageGrade %}
-                                {% if avg is not null %}
-                                    <span class="text-warning fw-bold d-flex align-items-center justify-content-center">
-                                        <span class="material-symbols-outlined me-1" style="font-size: 1.1rem;">star</span>
-                                        {{ avg }} <span class="text-muted small ms-1">({{ event.registrations|filter(r => r.feedback is not null)|length }})</span>
-                                    </span>
-                                {% else %}
-                                    <span class="text-muted small italic">Aucun avis</span>
-                                {% endif %}
-                            </div>
+                            <h3 class="card-title text-center text-primary-red mb-5">{{ event.name }}</h3>
 
                             <p>
                                 <span class="material-symbols-outlined" style="vertical-align: middle;">distance</span>
@@ -74,6 +62,13 @@
                             <p>
                                 <span class="material-symbols-outlined" style="vertical-align: middle;">schedule</span>
                                 {{ event.startTime|date('H:i') }}
+                            </p>
+
+                            <p>
+                                {{ event.registrations|length }}
+                                {% if event.maxNPeople is not null %}
+                                    /{{ event.maxNPeople }}
+                                {% endif %}
                             </p>
 
                             <div class="mt-auto text-center">
@@ -100,18 +95,6 @@
                         <div class="card-body p-4 d-flex flex-column">
                             <h3 class="card-title text-center text-primary-red mb-1">{{ event.name }}</h3>
 
-                            <div class="text-center mb-4">
-                                {% set avg = event.averageGrade %}
-                                {% if avg is not null %}
-                                    <span class="text-warning fw-bold d-flex align-items-center justify-content-center">
-                                        <span class="material-symbols-outlined me-1" style="font-size: 1.1rem;">star</span>
-                                        {{ avg }} <span class="text-muted small ms-1">({{ event.registrations|filter(r => r.feedback is not null)|length }})</span>
-                                    </span>
-                                {% else %}
-                                    <span class="text-muted small italic">Aucun avis</span>
-                                {% endif %}
-                            </div>
-
                             <p>
                                 <span class="material-symbols-outlined" style="vertical-align: middle;">distance</span>
                                 {{ event.address }}, {{ event.city }}, {{ event.postalCode }}
@@ -124,6 +107,13 @@
 
                             <p>
                                 <span class="material-symbols-outlined" style="vertical-align: middle;">schedule</span>{{ event.startTime|date('H:i') }}
+                            </p>
+
+                            <p>
+                                {{ event.registrations|length }}
+                                {% if event.maxNPeople is not null %}
+                                    /{{ event.maxNPeople }}
+                                {% endif %}
                             </p>
 
                             <div class="mt-auto text-center">
