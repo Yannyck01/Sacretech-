@@ -34,7 +34,13 @@
                     <p class="mb-2">Heure de fin : {{ event.endTime ? event.endTime|date('H:i') : '--:--' }}</p>
                     <p class="mb-2">Participants : {{ event.registrations|length }}{% if event.maxNPeople is not null %}/{{ event.maxNPeople }}{% endif %}</p>
                     <p class="mb-2">Description : {{ event.description }}</p>
-                    <p class="mb-2">Organisateur : {{ event.organiser }}</p>
+                    <p class="mb-2">Organisateur :
+                    {% if event.organiser is not null %}
+                        {{ event.organiser }}
+                    {% else %}
+                        --
+                    {% endif %}
+                    </p>
                     <p class="mb-2">Sponsors :
                         {% for sponsor in event.sponsors %}
                             <a href="{{ path('app_sponsor_show', {id: sponsor.id}) }}" class="btn btn-edit">
