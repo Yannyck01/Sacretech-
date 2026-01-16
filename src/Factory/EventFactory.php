@@ -36,26 +36,25 @@ final class EventFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         $adresses = [
-            ['rue' => 'Chemin des Rouais', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => 'Place de l\'Hôtel de Ville', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => 'Rue des Crayères', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => 'Boulevard Louis Roederer', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => 'Avenue de Champagne', 'cp' => '51200', 'ville' => 'Épernay'],
-            ['rue' => 'Place Foch', 'cp' => '51000', 'ville' => 'Châlons-en-Champagne'],
-            ['rue' => 'Rue de Vesle', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => 'Avenue de Laon', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => 'Rue de l\'Arbalète', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => 'Place de la République', 'cp' => '51000', 'ville' => 'Châlons-en-Champagne'],
-            ['rue' => 'Boulevard Joffre', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => 'Rue Gambetta', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => 'Place des Droits de l\'Homme', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => 'Chaussée du Port', 'cp' => '51000', 'ville' => 'Châlons-en-Champagne'],
-            ['rue' => 'Avenue Jean Jaurès', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => 'Rue de Talleyrand', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => 'Allée de la Forêt de la Reine', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => 'Rue du Commerce', 'cp' => '51100', 'ville' => 'Reims'],
-            ['rue' => 'Place de la Libération', 'cp' => '51200', 'ville' => 'Épernay'],
-            ['rue' => 'Rue du Barbâtre', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => '10 Chemin des Rouais', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => '9 Place de l\'Hôtel de Ville', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => '17 Rue des Crayères', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => '33 Boulevard Louis Roederer', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => '73 Avenue de Champagne', 'cp' => '51200', 'ville' => 'Épernay'],
+            ['rue' => '1 Place Foch', 'cp' => '51000', 'ville' => 'Châlons-en-Champagne'],
+            ['rue' => '52 Rue de Vesle', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => '450 Avenue de Laon', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => '12 Rue de l\'Arbalète', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => '1 Place de la République', 'cp' => '51000', 'ville' => 'Châlons-en-Champagne'],
+            ['rue' => '43 Boulevard Joffre', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => '86 Rue Gambetta', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => '1 Place des Droits de l\'Homme', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => '2 Chaussée du Port', 'cp' => '51000', 'ville' => 'Châlons-en-Champagne'],
+            ['rue' => '152 Avenue Jean Jaurès', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => '24 Rue de Talleyrand', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => '35 Rue du Commerce', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => '7 Place de la Libération', 'cp' => '51200', 'ville' => 'Épernay'],
+            ['rue' => '115 Rue du Barbâtre', 'cp' => '51100', 'ville' => 'Reims'],
         ];
 
         $events = [
@@ -73,7 +72,7 @@ final class EventFactory extends PersistentProxyObjectFactory
         $endTime = self::faker()->dateTimeBetween('21:00:00', '23:00:00');
 
         return [
-            'address' => rand(1, 150).', '.$address['rue'],
+            'address' => $address['rue'],
             'city' => $address['ville'],
             'dateEvent' => $date,
             'maxNPeople' => self::faker()->numberBetween(10, 100),
@@ -84,7 +83,7 @@ final class EventFactory extends PersistentProxyObjectFactory
             'typeEvent' => self::faker()->randomElement(TypeEvent::cases()),
             'description' => $events[$eventsPicked],
             'sponsors' => SponsorFactory::randomRange(0, 5),
-            ];
+        ];
     }
 
     /**
