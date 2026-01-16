@@ -237,6 +237,22 @@ final class EventController extends AbstractController
         ]);
     }
 
+    #[Route('/event/map/{id}', name: 'app_event_map', defaults: ['id' => null])]
+    public function map(?int $id, EventRepository $eventRepository): Response
+    {
+        $events = $eventRepository->findAll();
+
+        $selectedEvent = $id
+            ? $eventRepository->find($id)
+            : ($events[0] ?? null);
+
+        return $this->render('event/map.html.twig', [
+            'events' => $events,
+            'selectedEvent' => $selectedEvent,
+        ]);
+    }
+
+
     #[Route('/event/api/list', name: 'app_event_api_list', methods: ['GET'])]
     public function getEventsJson(EventRepository $eventRepository): Response
     {

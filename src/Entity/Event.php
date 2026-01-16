@@ -71,11 +71,6 @@ class Event
     #[ORM\ManyToMany(targetEntity: Sponsor::class, inversedBy: 'events')]
     private Collection $sponsors;
 
-    #[ORM\Column(type: 'float', nullable: true)]
-    private ?float $latitude = null;
-    #[ORM\Column(type: 'float', nullable: true)]
-    private ?float $longitude = null;
-
     public function getId(): ?int
     {
         return $this->id;
@@ -247,30 +242,6 @@ class Event
         foreach ($sponsors as $sponsor) {
             $this->addSponsor($sponsor);
         }
-
-        return $this;
-    }
-
-    public function getLatitude(): ?float
-    {
-        return $this->latitude;
-    }
-
-    public function setLatitude(?float $latitude): static
-    {
-        $this->latitude = $latitude;
-
-        return $this;
-    }
-
-    public function getLongitude(): ?float
-    {
-        return $this->longitude;
-    }
-
-    public function setLongitude(?float $longitude): static
-    {
-        $this->longitude = $longitude;
 
         return $this;
     }
