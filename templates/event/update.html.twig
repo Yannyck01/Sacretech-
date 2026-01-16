@@ -4,9 +4,18 @@
 
 {% block main %}
     <h1>Édition de l'événement <em class="text-secondary">{{ event.name }}</em></h1>
-    {{ include('event/_form.html.twig', {
-        'submit_label' : 'Modifier',
-        'form': form,
-    }, with_context = false
-    ) }}
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header text-white" style="background-color: var(--primary-red);">
+                        <h1 class="h3 mb-0">Modification d'un événement</h1>
+                    </div>
+                    <div class="card-body">
+                        {{ include('event/_form.html.twig', {'form': form, 'submit_label': 'Modifier un événement'}, with_context = false) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}
