@@ -37,7 +37,9 @@
                     <p class="mb-2">Organisateur : {{ event.organiser }}</p>
                     <p class="mb-2">Sponsors :
                         {% for sponsor in event.sponsors %}
-                            <span class="badge bg-black">{{ sponsor.name }}</span>
+                            <a href="{{ path('app_sponsor_show', {id: sponsor.id}) }}" class="btn btn-edit">
+                                {{ sponsor.name}}
+                            </a>
                         {% else %}
                             <span class="text-muted">--</span>
                         {% endfor %}
