@@ -72,6 +72,20 @@
             </div>
         </div>
 
+        <div class="mt-5">
+            <h2 class="mb-3 text-center">Emplacement</h2>
+
+            <iframe
+                width="100%"
+                height="350"
+                style="border:0;"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q={{ event.address|url_encode }}+{{ event.postalCode|url_encode }}+{{ event.city|url_encode }}&output=embed">
+            </iframe>
+        </div>
+
         <div class="text-center mt-5">
             {% if app.user %}
                 {% if isRegistered %}
