@@ -48,9 +48,11 @@ class AppAuthentificatorAuthenticator extends AbstractLoginFormAuthenticator
             return new RedirectResponse($targetPath);
         }
 
-        // For example:
+        if ($request->request->has('redirect') && $request->request->get('redirect')) {
+            return new RedirectResponse($request->request->get('redirect'));
+        }
+
         return new RedirectResponse($this->urlGenerator->generate('app_home'));
-        // throw new \Exception('TODO: provide a valid redirect inside '.__FILE__);
     }
 
     protected function getLoginUrl(Request $request): string
