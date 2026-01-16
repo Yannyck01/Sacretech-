@@ -35,6 +35,30 @@ final class EventFactory extends PersistentProxyObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
+        $adresses = [
+            ['rue' => 'Chemin des Rouais', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => 'Place de l\'Hôtel de Ville', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => 'Rue des Crayères', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => 'Boulevard Louis Roederer', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => 'Avenue de Champagne', 'cp' => '51200', 'ville' => 'Épernay'],
+            ['rue' => 'Place Foch', 'cp' => '51000', 'ville' => 'Châlons-en-Champagne'],
+            ['rue' => 'Rue de Vesle', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => 'Avenue de Laon', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => 'Rue de l\'Arbalète', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => 'Place de la République', 'cp' => '51000', 'ville' => 'Châlons-en-Champagne'],
+            ['rue' => 'Boulevard Joffre', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => 'Rue Gambetta', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => 'Place des Droits de l\'Homme', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => 'Chaussée du Port', 'cp' => '51000', 'ville' => 'Châlons-en-Champagne'],
+            ['rue' => 'Avenue Jean Jaurès', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => 'Rue de Talleyrand', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => 'Allée de la Forêt de la Reine', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => 'Rue du Commerce', 'cp' => '51100', 'ville' => 'Reims'],
+            ['rue' => 'Place de la Libération', 'cp' => '51200', 'ville' => 'Épernay'],
+            ['rue' => 'Rue du Barbâtre', 'cp' => '51100', 'ville' => 'Reims'],
+        ];
+
+
         $date = self::faker()->dateTimeBetween('now', '+1 year');
         $startTime = self::faker()->dateTimeBetween('16:00:00', '18:00:00');
         $endTime = self::faker()->dateTimeBetween('21:00:00', '23:00:00');
