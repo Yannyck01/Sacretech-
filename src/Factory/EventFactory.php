@@ -58,6 +58,14 @@ final class EventFactory extends PersistentProxyObjectFactory
             ['rue' => 'Rue du Barbâtre', 'cp' => '51100', 'ville' => 'Reims'],
         ];
 
+        $events = [
+            'Vernissage & Code' => 'Exposition des créations numériques des membres et démonstration de projets artistiques interactifs.',
+            'Atelier Créatif Hebdo' => 'Séance de travail sur les projets en cours de l\'association, mélangeant design graphique et développement.',
+            'AG Champagne Art Dev' => 'Assemblée générale annuelle : bilan des projets culturels et élection du nouveau bureau.',
+            'Table Ronde : Art Numérique' => 'Session de brainstorming sur l\'organisation du prochain festival d\'art numérique à Reims.',
+            'Table Ronde : Tech & Culture' => 'Discussion ouverte sur l\'impact des nouvelles technologies dans le milieu artistique marnais.',
+        ];
+
         $address = self::faker()->randomElement($adresses);
         $date = self::faker()->dateTimeBetween('now', '+1 year');
         $startTime = self::faker()->dateTimeBetween('16:00:00', '18:00:00');
