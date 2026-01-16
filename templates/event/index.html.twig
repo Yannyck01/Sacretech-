@@ -3,7 +3,10 @@
 {% block title %}
     Liste des évènements
     {% if search %}
-        de type <em class="text-secondary">{{ search }}</em>
+        contenant <em class="text-secondary">{{ search }}</em>
+    {% endif %}
+    {% if type %}
+        de type <em class="text-secondary">{{ type }}</em>
     {% endif %}
 {% endblock %}
 
