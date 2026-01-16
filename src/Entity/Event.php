@@ -237,9 +237,11 @@ class Event
         return $this->sponsors;
     }
 
-    public function setSponsors(Collection $sponsors): static
+    public function setSponsors(iterable $sponsors): static
     {
-        $this->sponsors = $sponsors;
+        foreach ($sponsors as $sponsor) {
+            $this->addSponsor($sponsor);
+        }
 
         return $this;
     }
@@ -261,5 +263,14 @@ class Event
         }
 
         return round($total / $count, 1);
+    }
+
+    public function addSponsor(Sponsor $sponsor): static
+    {
+        if (!$this->sponsors->contains($sponsor)) {
+            $this->sponsors->add($sponsor);
+        }
+
+        return $this;
     }
 }
