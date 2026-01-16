@@ -9,23 +9,7 @@
     <div class="container my-5">
         <h1 class="event-page-title">{{ event.name }}</h1>
 
-        {# Bloc Moyenne des notes #}
-        <div class="d-flex justify-content-center align-items-center mb-3">
-            {% set avg = event.averageGrade %}
-            {% if avg is not null %}
-                <div class="text-warning d-flex align-items-center">
-                    {% for i in 1..5 %}
-                        <span class="material-symbols-outlined">
-                            {{ i <= (avg|round(0, 'floor')) ? 'star' : (avg > i - 1 and avg < i ? 'star_half' : 'star_outline') }}
-                        </span>
-                    {% endfor %}
-                    <span class="ms-2 fw-bold text-dark">{{ avg }}/5</span>
-                </div>
-                <span class="text-muted ms-2">({{ event.registrations|filter(r => r.feedback is not null)|length }} avis)</span>
-            {% else %}
-                <span class="text-muted italic">Aucun avis pour le moment</span>
-            {% endif %}
-        </div>
+
 
         <div class="col-md-12 d-flex justify-content-end align-items-center">
             {% if is_granted('ROLE_ORGANISER') %}
@@ -131,6 +115,22 @@
                     Connectez-vous pour donner un avis
                 </a>
             {% endif %}
+
+            {# Bloc Moyenne des notes #}
+            <div class="d-flex justify-content-center align-items-center mb-3">
+                {% set avg = event.averageGrade %}
+                {% if avg is not null %}
+                    <div class="text-warning d-flex align-items-center">
+                        {% for i in 1..5 %}
+                            <span class="material-symbols-outlined">
+                            {{ i <= (avg|round(0, 'floor')) ? 'star' : (avg > i - 1 and avg < i ? 'star_half' : 'star_outline') }}
+                        </span>
+                        {% endfor %}
+                        <span class="ms-2 fw-bold text-dark">{{ avg }}/5</span>
+                    </div>
+                    <span class="text-muted ms-2">({{ event.registrations|filter(r => r.feedback is not null)|length }} avis)</span>
+                {% endif %}
+            </div>
 
             <div class="container mt-5">
                 {{ render(controller('App\\Controller\\FeedbackController::list', { 'event': event })) }}

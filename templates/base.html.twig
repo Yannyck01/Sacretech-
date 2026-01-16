@@ -54,7 +54,7 @@
                         </li>
                     {% else %}
                         <li class="nav-item">
-                            <a class="btn btn-primary" href="{{ path('app_login') }}">Connexion</a>
+                            <a class="btn btn-primary" href="{{ path('app_login', { redirect: app.request.uri }) }}">Connexion</a>
                         </li>
                     {% endif %}
                 </ul>
