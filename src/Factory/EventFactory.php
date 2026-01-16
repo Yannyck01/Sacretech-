@@ -66,6 +66,7 @@ final class EventFactory extends PersistentProxyObjectFactory
             'Table Ronde : Tech & Culture' => 'Discussion ouverte sur l\'impact des nouvelles technologies dans le milieu artistique marnais.',
         ];
 
+        $eventsPicked = self::faker()->randomKey($events);
         $address = self::faker()->randomElement($adresses);
         $date = self::faker()->dateTimeBetween('now', '+1 year');
         $startTime = self::faker()->dateTimeBetween('16:00:00', '18:00:00');
@@ -76,13 +77,13 @@ final class EventFactory extends PersistentProxyObjectFactory
             'city' => $address['ville'],
             'dateEvent' => $date,
             'maxNPeople' => self::faker()->numberBetween(10, 100),
-            'name' => self::faker()->sentence(3),
+            'name' => $eventsPicked,
             'postalCode' => $address['cp'],
             'startTime' => $startTime,
             'endTime' => $endTime,
             'typeEvent' => self::faker()->randomElement(TypeEvent::cases()),
-            'description' => self::faker()->realText(200),
-        ];
+            'description' => $events[$eventsPicked],
+            ];
     }
 
     /**
