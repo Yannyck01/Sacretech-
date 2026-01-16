@@ -3,7 +3,7 @@
 namespace App\Form;
 
 use App\Entity\Event;
-use App\Entity\Organiser;
+use App\Entity\Member;
 use App\Entity\Sponsor;
 use App\Enum\TypeEvent;
 use Doctrine\ORM\EntityRepository;
@@ -16,7 +16,6 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\TimeType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use function Zenstruck\Foundry\factory;
 
 class EventType extends AbstractType
 {
@@ -63,12 +62,17 @@ class EventType extends AbstractType
                 'required' => false,
             ])
             ->add('organiser', EntityType::class, [
-                'class' => Organiser::class,
+                'class' => Member::class,
                 'label' => 'Organisateur',
-                'choice_label' => 'lastName',
+                'placeholder' => 'Choisir un organisateur',
+                'choice_label' => function (Member $member) {
+                    return $member->getFirstName().' '.$member->getLastName();
+                },
                 'required' => false,
                 'query_builder' => function (EntityRepository $entityRepository) {
                     return $entityRepository->createQueryBuilder('c')
+                        ->where('c.roles LIKE :role')
+                        ->setParameter('role', '%"ROLE_ORGANISER"%')
                         ->orderBy('c.lastName', 'ASC');
                 },
             ])
