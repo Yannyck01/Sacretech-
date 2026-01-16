@@ -35,15 +35,21 @@ final class EventFactory extends PersistentProxyObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
+        $date = self::faker()->dateTimeBetween('now', '+1 year');
+        $startTime = self::faker()->dateTimeBetween('16:00:00', '18:00:00');
+        $endTime = self::faker()->dateTimeBetween('21:00:00', '23:00:00');
+
         return [
             'address' => self::faker()->streetAddress(),
             'city' => self::faker()->city(),
-            'dateEvent' => self::faker()->dateTimeInInterval('-1 year', '+2 year'),
-            'maxNPeople' => self::faker()->randomNumber(),
-            'name' => self::faker()->text(30),
-            'postalCode' => self::faker()->numerify('#####'),
-            'startTime' => self::faker()->dateTime(),
+            'dateEvent' => $date,
+            'maxNPeople' => self::faker()->numberBetween(10, 100),
+            'name' => self::faker()->sentence(3),
+            'postalCode' => self::faker()->postcode(),
+            'startTime' => $startTime,
+            'endTime' => $endTime,
             'typeEvent' => self::faker()->randomElement(TypeEvent::cases()),
+            'description' => self::faker()->realText(200),
         ];
     }
 
