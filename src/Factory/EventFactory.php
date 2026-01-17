@@ -67,12 +67,13 @@ final class EventFactory extends PersistentProxyObjectFactory
         $date = self::faker()->dateTimeBetween('now', '+1 year');
         $startTime = self::faker()->dateTimeBetween('16:00:00', '18:00:00');
         $endTime = self::faker()->dateTimeBetween('21:00:00', '23:00:00');
+        $maxNbPeople = self::faker()->numberBetween(10, 100);
 
         return [
             'address' => $address['rue'],
             'city' => $address['ville'],
             'dateEvent' => $date,
-            'maxNPeople' => self::faker()->numberBetween(10, 100),
+            'maxNPeople' => $maxNbPeople,
             'name' => $eventsPicked,
             'postalCode' => $address['cp'],
             'startTime' => $startTime,
@@ -80,7 +81,7 @@ final class EventFactory extends PersistentProxyObjectFactory
             'typeEvent' => self::faker()->randomElement(TypeEvent::cases()),
             'description' => $events[$eventsPicked],
             'sponsors' => SponsorFactory::randomRange(0, 5),
-        ];
+            ];
     }
 
     /**
