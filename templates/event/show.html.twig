@@ -16,10 +16,20 @@
         <div class="d-flex justify-content-center align-items-center flex-wrap gap-3 mb-4">
             <h1 class="event-page-title mb-0">{{ event.name }}</h1>
             <span class="badge text-bg-danger"
-                  style="font-size: 1rem; padding: 0.4rem 0.8rem; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; line-height: 1;">
-                {{ event.typeEvent.value }}
-            </span>
+                  style="
+              font-size: 1rem;
+              padding: 0.4rem 0.8rem;
+              border-radius: 10px;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              line-height: 1;
+              text-transform: uppercase;
+          ">
+        {{ event.typeEvent.value }}
+    </span>
         </div>
+
 
         <div class="row mb-5 justify-content-between">
             <div class="col-md-12 d-flex justify-content-end align-items-center">
