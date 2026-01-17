@@ -33,11 +33,6 @@ class Registration
         $this->registeredAt = new \DateTime();
     }
 
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
-
     public function getMember(): ?Member
     {
         return $this->member;
