@@ -22,7 +22,8 @@
                 {{ form_row(form.reason) }}
                 <div class="mt-4">
                     <button class="btn btn-danger rounded-pill px-4">Confirmer le signalement</button>
-                    <a href="{{ path('app_forum_show', {id: post.topic.id}) }}" class="btn btn-link">Retour</a>
+                    <a href="{{ path('app_forum_show', {id: post.topic.id}) }}"
+                       class="btn btn-outline-secondary rounded-pill px-4 ms-2">Retour</a>
                 </div>
                 {{ form_end(form) }}
             </div>
