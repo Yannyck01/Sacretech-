@@ -7,12 +7,17 @@ namespace App\Tests\Controller\Feedback;
 use App\Factory\EventFactory;
 use App\Factory\MemberFactory;
 use App\Factory\RegistrationFactory;
-use App\Factory\FeedbackFactory;
 use App\Factory\SponsorFactory;
 use App\Tests\Support\ControllerTester;
 
 final class CreateCest
 {
+    public function _before(ControllerTester $I): void
+    {
+        MemberFactory::createMany(10);
+        SponsorFactory::createMany(5);
+    }
+
     public function userMustBeRegisteredToAccessForm(ControllerTester $I): void
     {
         SponsorFactory::createMany(5);
@@ -31,6 +36,7 @@ final class CreateCest
         SponsorFactory::createMany(5);
         $member = MemberFactory::createOne();
         $event = EventFactory::createOne(['name' => 'Sortie Ski']);
+        $I->grabService('doctrine')->getManager()->clear();
         RegistrationFactory::createOne(['member' => $member, 'event' => $event]);
 
         $I->amLoggedInAs($member);
@@ -43,7 +49,7 @@ final class CreateCest
         $I->seeResponseCodeIsSuccessful();
         $I->seeInCurrentUrl('/event/'.$event->getId());
 
-        $comments = array_map(function($text) {
+        $comments = array_map(function ($text) {
             return trim($text, " \n\r\t\v\0\"");
         }, $I->grabMultiple('.card-text'));
 
