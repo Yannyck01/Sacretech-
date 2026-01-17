@@ -14,7 +14,7 @@ class ForumReport
     private ?int $id = null;
 
     #[ORM\ManyToOne]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?ForumPost $post = null;
 
     #[ORM\ManyToOne]
