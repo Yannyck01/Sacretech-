@@ -15,7 +15,7 @@ final class IndexCest
 {
     public function _before(ControllerTester $I): void
     {
-        MemberFactory::createMany(10);
+        MemberFactory::createMany(30);
         SponsorFactory::createMany(5);
     }
 
