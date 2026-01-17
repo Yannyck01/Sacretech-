@@ -4,9 +4,9 @@
 
 {% block main %}
     <div class="container mt-4">
-        <div class="row my-5 pt-5">
+        <div class="row mt-5 pt-5 mb-3">
             <h1 class="event-page-title">Forum de discussions</h1>
-            <div class="d-flex justify-content-end mb-5">
+            <div class="d-flex justify-content-end mb-3">
                 {% if is_granted('ROLE_USER') %}
                     <a href="{{ path('app_event_create') }}" class="btn btn-edit">
                         <span class="material-symbols-outlined" style="vertical-align: middle;">add</span> Nouveau sujet
@@ -14,6 +14,7 @@
                 {% endif %}
             </div>
         </div>
+
 
         <div class="row">
             {% for topic in topics %}

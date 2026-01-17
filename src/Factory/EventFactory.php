@@ -80,8 +80,10 @@ final class EventFactory extends PersistentProxyObjectFactory
             'endTime' => $endTime,
             'typeEvent' => self::faker()->randomElement(TypeEvent::cases()),
             'description' => $events[$eventsPicked],
-            'sponsors' => SponsorFactory::randomRange(0, 5),
-            ];
+            'sponsors' => SponsorFactory::repository()->count() < 5
+                ? SponsorFactory::createMany(5)
+                : SponsorFactory::randomRange(0, 5),
+        ];
     }
 
     /**

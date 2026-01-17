@@ -25,7 +25,7 @@ final class DeleteCest
 
         $I->amOnPage('/event/'.$event->getId().'/delete');
         $I->seeInTitle("Suppression de l'événement Soirée Test");
-        $I->see('Voulez-vous supprimer', 'h1');
+        $I->see("Suppression de l'événement :", 'h1');
         $I->see('Soirée Test', 'h1');
     }
 
@@ -54,6 +54,4 @@ final class DeleteCest
         $I->amOnPage('/event/'.$event->getId().'/delete');
         $I->seeResponseCodeIs(403);
     }
-
-
 }
