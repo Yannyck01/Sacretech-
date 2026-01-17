@@ -10,6 +10,10 @@ use App\Tests\Support\ControllerTester;
 
 final class DeleteCest
 {
+    public function _before(ControllerTester $I): void
+    {
+        MemberFactory::createMany(20);
+    }
     public function formShowsEventDataBeforeDeleting(ControllerTester $I): void
     {
         $admin = MemberFactory::createOne([
