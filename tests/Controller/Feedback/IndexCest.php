@@ -5,12 +5,17 @@ declare(strict_types=1);
 namespace App\Tests\Controller\Feedback;
 
 use App\Factory\EventFactory;
+use App\Factory\MemberFactory;
+use App\Factory\RegistrationFactory;
+use App\Factory\FeedbackFactory;
+use App\Factory\SponsorFactory;
 use App\Tests\Support\ControllerTester;
 
 final class IndexCest
 {
     public function listShowsAllFeedbacksForEvent(ControllerTester $I): void
     {
+        SponsorFactory::createMany(5);
         $event = EventFactory::createOne();
 
         $registrations = RegistrationFactory::createMany(2, ['event' => $event]);
