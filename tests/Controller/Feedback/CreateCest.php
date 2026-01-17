@@ -20,8 +20,8 @@ final class CreateCest
 
     public function userMustBeRegisteredToAccessForm(ControllerTester $I): void
     {
-        $member = MemberFactory::createOne();
         $event = EventFactory::createOne();
+        $member = MemberFactory::createOne();
 
         $I->amLoggedInAs($member);
         $I->amOnPage('/event/'.$event->getId().'/feedback');
