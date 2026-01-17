@@ -33,16 +33,15 @@ final class CreateCest
 
     public function memberCanPostNewFeedback(ControllerTester $I): void
     {
-        SponsorFactory::createMany(5);
         $member = MemberFactory::createOne();
-        $event = EventFactory::createOne(['name' => 'Sortie Ski']);
-        $I->grabService('doctrine')->getManager()->clear();
+        $event = EventFactory::createOne(['name' => 'Sortie Ski', 'maxNPeople' => 0]);
+
         RegistrationFactory::createOne(['member' => $member, 'event' => $event]);
 
         $I->amLoggedInAs($member);
         $I->amOnPage('/event/'.$event->getId().'/feedback');
 
-        $I->selectOption('input[name="feedback[grade]"]', '5');
+        $I->selectOption('feedback[grade]', '5');
         $I->fillField('feedback[comment]', 'Cétait incroyable !');
         $I->click('Envoyer');
 
