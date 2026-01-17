@@ -5,10 +5,17 @@ declare(strict_types=1);
 namespace App\Tests\Controller\Event;
 
 use App\Factory\MemberFactory;
+use App\Factory\SponsorFactory;
 use App\Tests\Support\ControllerTester;
 
 final class CreateCest
 {
+    public function _before(ControllerTester $I): void
+    {
+        MemberFactory::createMany(30);
+        SponsorFactory::createMany(5);
+    }
+
     public function formShowsCreateEventPage(ControllerTester $I): void
     {
         $organiser = MemberFactory::createOne([
