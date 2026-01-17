@@ -8,7 +8,7 @@
     </a>
     <div class="container mt-4">
         <div class="card mb-4">
-            <div class="card-header d-flex justify-content-between">
+            <div class="card-header d-flex justify-content-between align-items-center">
                 <h1 class="text-primary-red h3 mb-0">{{ topic.title }}</h1>
                 <div class="small">
                     <p class="mb-1 d-flex align-items-center justify-content-center">
@@ -32,12 +32,25 @@
 
         <div class="mb-5">
             {% for post in topic.posts %}
-                <div class="card mb-3">
+                <div class="card mb-3 shadow-sm border-0">
                     <div class="card-body">
-                        <p class="card-text">{{ post.content|nl2br }}</p>
-                        <p class="card-text"><small class="text-muted">Répondu par
-                                <span class="text-uppercase">{{ topic.author.lastname }}</span>
-                                <span>{{ topic.author.firstname }}</span>
+                        <div class="d-flex justify-content-between align-items-start">
+                            <p class="card-text flex-grow-1">{{ post.content|nl2br }}</p>
+                            {% if is_granted('ROLE_USER') %}
+                                <a href="{{ path('app_report', {id: post.id}) }}"
+                                   class="text-danger ms-2"
+                                   aria-label="Signaler ce message"
+                                   title="Signaler ce message">
+                                    <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">flag</span>
+                                </a
+                                    ><span class="material-symbols-outlined" style="font-size: 20px;">flag</span
+                                ></a>
+                            {% endif %}
+                        </div>
+
+                        <p class="card-text mt-2"><small class="text-muted">Répondu par
+                                <span class="text-uppercase">{{ post.author.lastname }}</span>
+                                <span>{{ post.author.firstname }}</span>
                                 le {{ post.createdAt|date('d/m/Y à H:i') }}</small></p>
                     </div>
                 </div>
@@ -48,7 +61,7 @@
 
         <div class="container mt-5 pt-5 border-top text-center">
             {% if is_granted('ROLE_USER') %}
-                <div class="card bg-light">
+                <div class="card bg-light shadow-sm">
                     <div class="card-body">
                         <h4 class="card-title">Répondre</h4>
                         {{ form_start(form) }}
