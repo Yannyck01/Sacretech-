@@ -35,6 +35,10 @@
                                 <a href="{{ path('app_forum_show', {id: topic.id}) }}" class="btn btn-outline-danger rounded-pill px-4">
                                     Voir la discussion
                                 </a>
+                                <p class="mb-3 text-muted">
+                                    <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 18px;">forum</span>
+                                    {{ topic.posts|length }} {{ topic.posts|length > 1 ? 'réponses' : 'réponse' }}
+                                </p>
                             </div>
                         </div>
                     </div>

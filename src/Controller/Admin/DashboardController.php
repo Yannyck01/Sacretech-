@@ -2,6 +2,7 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\ForumReport;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
@@ -32,5 +33,7 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToCrud('Member', 'fas fa-list', Member::class);
         yield MenuItem::linkToCrud('Event', 'fas fa-calendar', Event::class);
         yield MenuItem::linkToCrud('Sponsor', 'fas fa-hand-holding-usd', Sponsor::class);
+        yield MenuItem::section('Modération');
+        yield MenuItem::linkToCrud('Signalements', 'fas fa-flag', ForumReport::class);
     }
 }

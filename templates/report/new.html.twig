@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Signaler un message{% endblock %}
+
+{% block main %}
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8 mt-5 pt-5">
+                <h1 class="text-primary-red">Signaler un message</h1>
+                <hr>
+
+                <div class="alert alert-light border mb-4">
+                    <p class="mb-0 small text-muted">Vous signalez le message de :
+                        <strong>{{ post.author.firstname }} {{ post.author.lastname }}</strong>
+                    </p>
+                    <blockquote class="blockquote mb-0 mt-2 fs-6 italic">
+                        "{{ post.content|slice(0, 100) }}..."
+                    </blockquote>
+                </div>
+
+                {{ form_start(form) }}
+                {{ form_row(form.reason) }}
+                <div class="mt-4">
+                    <button class="btn btn-danger rounded-pill px-4">Confirmer le signalement</button>
+                    <a href="{{ path('app_forum_show', {id: post.topic.id}) }}" class="btn btn-link">Retour</a>
+                </div>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+{% endblock %}
