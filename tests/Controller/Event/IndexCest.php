@@ -5,10 +5,16 @@ declare(strict_types=1);
 namespace App\Tests\Controller\Event;
 
 use App\Factory\EventFactory;
+use App\Factory\MemberFactory;
 use App\Tests\Support\ControllerTester;
 
 final class IndexCest
 {
+    public function _before(ControllerTester $I): void
+    {
+        MemberFactory::createMany(20);
+    }
+
     public function eventsListContainsRightNumberOfEvents(ControllerTester $I): void
     {
         EventFactory::createMany(5);
