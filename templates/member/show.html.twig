@@ -26,7 +26,8 @@
                 <p class="mb-2">Adresse : {{ member.address|default('Pas d\'adresse') }}</p>
                 {% if is_granted('ROLE_ORGANISER') %}
                     <p class="mb-2">Rôle : Organisateur</p>
-                {% elseif is_granted('ROLE_ADMIN') %}
+                {% endif %}
+                {% if is_granted('ROLE_ADMIN') %}
                     <p class="mb-2">Rôle : Admin</p>
                 {% else %}
                     <p class="mb-2">Rôle : Membre</p>
