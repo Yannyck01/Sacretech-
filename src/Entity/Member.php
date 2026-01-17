@@ -3,12 +3,12 @@
 namespace App\Entity;
 
 use App\Repository\MemberRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\DiscriminatorColumn;
 use Doctrine\ORM\Mapping\DiscriminatorMap;
 use Doctrine\ORM\Mapping\InheritanceType;
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
@@ -16,7 +16,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
 #[ORM\Table(name: '`member`')]
 #[InheritanceType('JOINED')]
 #[DiscriminatorColumn(name: 'discriminator', type: 'string')]
-#[DiscriminatorMap(['member' => Member::class, 'organiser' => Organiser::class])]
+#[DiscriminatorMap(['member' => Member::class])]
 class Member implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
@@ -55,7 +55,7 @@ class Member implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $phoneNum = null;
 
     #[ORM\Column(type: 'blob', nullable: true)]
-    private $profilePicture = null;
+    private $profilePicture;
 
     #[ORM\OneToMany(mappedBy: 'member', targetEntity: Registration::class, orphanRemoval: true)]
     private Collection $registrations;
@@ -221,7 +221,7 @@ class Member implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $picture = $this->profilePicture;
 
-        if ($picture === null) {
+        if (null === $picture) {
             return null;
         }
 
@@ -318,6 +318,6 @@ class Member implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function __toString(): string
     {
-        return $this->firstName . ' ' . $this->lastName;
+        return $this->firstName.' '.$this->lastName;
     }
 }

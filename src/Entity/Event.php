@@ -62,9 +62,6 @@ class Event
     #[ORM\Column(length: 1024, nullable: true)]
     private ?string $description = null;
 
-    #[ORM\ManyToOne(targetEntity: Organiser::class, inversedBy: 'events')]
-    private ?Organiser $organiser = null;
-
     #[ORM\OneToMany(targetEntity: Registration::class, mappedBy: 'event', orphanRemoval: true)]
     private Collection $registrations;
 
@@ -200,18 +197,6 @@ class Event
     {
         $this->registrations = new ArrayCollection();
         $this->sponsors = new ArrayCollection();
-    }
-
-    public function getOrganiser(): ?Organiser
-    {
-        return $this->organiser;
-    }
-
-    public function setOrganiser(?Organiser $organiser): static
-    {
-        $this->organiser = $organiser;
-
-        return $this;
     }
 
     /**
