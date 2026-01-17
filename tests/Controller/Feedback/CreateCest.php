@@ -20,7 +20,6 @@ final class CreateCest
 
     public function userMustBeRegisteredToAccessForm(ControllerTester $I): void
     {
-        SponsorFactory::createMany(5);
         $member = MemberFactory::createOne();
         $event = EventFactory::createOne();
 
