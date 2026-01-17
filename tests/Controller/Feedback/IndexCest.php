@@ -5,14 +5,20 @@ declare(strict_types=1);
 namespace App\Tests\Controller\Feedback;
 
 use App\Factory\EventFactory;
+use App\Factory\FeedbackFactory;
 use App\Factory\MemberFactory;
 use App\Factory\RegistrationFactory;
-use App\Factory\FeedbackFactory;
 use App\Factory\SponsorFactory;
 use App\Tests\Support\ControllerTester;
 
 final class IndexCest
 {
+    public function _before(ControllerTester $I): void
+    {
+        MemberFactory::createMany(10);
+        SponsorFactory::createMany(5);
+    }
+
     public function listShowsAllFeedbacksForEvent(ControllerTester $I): void
     {
         SponsorFactory::createMany(5);
@@ -24,7 +30,7 @@ final class IndexCest
 
         $I->amOnPage('/event/'.$event->getId());
 
-        $comments = array_map(function($text) {
+        $comments = array_map(function ($text) {
             return trim($text, " \n\r\t\v\0\"");
         }, $I->grabMultiple('.card-text'));
 
