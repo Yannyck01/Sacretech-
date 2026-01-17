@@ -5,9 +5,13 @@ Ce dépôt contient l'application **Sacretech**, une plateforme communautaire d�
 ## Auteurs
 
 **Maud KAUFFMANN**
+
 **Selena TALIJAN**
+
 **Yannyck DJO-DJOLO AYESSA**
+
 **Islam MEHENNI MEGHRAOUI**
+
 **Ethan SERVILLE**
 
 ## Sommaire
@@ -30,13 +34,13 @@ Assurez-vous d'avoir installé les outils suivants sur votre ordinateur :
    * **Linux :** `sudo apt install php8.2`
 2. **Composer** : [Télécharger ici](https://getcomposer.org/download/).
 3. **Base de données** : 
-   * **Windows :** * Si vous utilisez **Laragon** ou **WampServer**, MySQL est déjà inclus.
-   * **Mac :** * Installez via Homebrew : `brew install mysql` puis `brew services start mysql`.
-   * **Linux :** * Installez via : `sudo apt install mysql-server`.
+   * **Windows :** Si vous utilisez **Laragon** ou **WampServer**, MySQL est déjà inclus.
+   * **Mac :** Installez via Homebrew : `brew install mysql` puis `brew services start mysql`.
+   * **Linux :** Installez via : `sudo apt install mysql-server`.
 4. **Symfony CLI** (L'outil pour lancer le serveur) :
-   * **Windows** | [Télécharger l'installeur (.exe)](https://get.symfony.com/cli/setup.exe) |
-   * **Mac (Homebrew)** | `brew install symfony-cli/tap/symfony-cli` |
-   * **Linux** | `curl -sS https://get.symfony.com/cli/installer | bash`
+   * **Windows :** [Télécharger l'installeur (.exe)](https://get.symfony.com/cli/setup.exe)
+   * **Mac (Homebrew) :** `brew install symfony-cli/tap/symfony-cli`
+   * **Linux :** `curl -sS https://get.symfony.com/cli/installer | bash`
 
 ## Installation / Configuration
 ### Installation projet
@@ -45,7 +49,7 @@ Assurez-vous d'avoir installé les outils suivants sur votre ordinateur :
 
 2. Lancer `composer install` pour installer [PHP Coding Standards Fixer](https://cs.symfony.com/) et le configurer dans PhpStorm (le fichier `.php-cs-fixer.php` contient les règles personnalisées basées sur la recommandation [Symfony](https://symfony.com/doc/current/contributing/code/standards.html))
 
-3. Configurer de la base de données
+3. Configurer de la base de données  
 Copiez le fichier .env en fichier .env.local, changer la ligne suivante :
 
 ```
@@ -60,7 +64,7 @@ DATABASE_URL="mysql://mon_utilisateur:mon_motdepasse@127.0.0.1:3306/mon_utilisat
 
 `mon_utilisateur_contact` → nom de la base de données qu’on veut créer
 
-4. Créer la base de donner avec la commande `composer db`
+4. Créer la base de données avec la commande `composer db`
 
 ### Configuration PhpStorm (Optionnel)
 
@@ -151,9 +155,12 @@ Pour tester l'application, connectez-vous avec ces comptes générés par les fi
 -   **Utilisateur** :
     -   Email : `user@example.com`
     -   Mot de passe : `test01`
-    -
 
 ## Fonctionnalités
+
+### Page d'accueil
+* La page d'accueil contient la présentation du site, deux liens vers des évènements déjà triés, des liens permettant de rentrer en contact avec d'autres membres via d'autres plateformes (Discord, Linkedin...).
+* On trouve la barre d'info avec des onglets menant vers les autres fonctionnalités du site, une barre de recherche et le bouton de connexion qui mène vers la page de connexion.
 
 ### Gestion des Événements
 * **Exploration dynamique** : Les utilisateurs peuvent parcourir les événements via une liste filtrable (Meetups / Apéros), un **calendrier interactif** ou une **carte géographique**.
