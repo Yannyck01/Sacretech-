@@ -188,6 +188,38 @@ composer db
 ### Administration & Pilotage
 * **Back-office (EasyAdmin)** : Interface de gestion avancée (onglets Administration sur la barre de navigation) pour les administrateurs permettant la gestion des membres, des événements, des sponsors et le traitement des signalements.
 
+
+## Jeux de données (Fixtures)
+Comme indiquer précédemment `composer db` permet de recréer entièrement la base de données et de charger des données factices pour tester l’application :
+
+
+Les fixtures génèrent automatiquement un ensemble complet de données permettant de tester toutes les fonctionnalités sans configuration supplémentaire.
+
+* Membres  
+  1 administrateur (root@example.com, test01)  
+  1 utilisateur standard (user@example.com, test01)
+
+Plusieurs membres supplémentaires générés automatiquement
+
+* Événements  
+  Plusieurs événements de type Meetup et Apéro  
+  Chaque événement possède a un lieu, une date, une capacité, une description, un organisateur
+
+
+* Inscriptions & Feedback   
+  Il y a des inscriptions automatiques entre les membres et les événements  
+  Il y a des évaluations (notes + commentaires) pour tester le calcul des moyennes, l’affichage des retours utilisateurs
+
+
+* Sponsors  
+  Il existe plusieurs sponsors avec nom, logo, description, lien externe
+
+
+* Forum  
+  Sujets de discussion pré-remplis avec des réponses associées et quelques signalements pour tester la modération
+
+Ces données permettent de tester toutes les fonctionnalités sans rien créer manuellement.
+
 ## Tests
 
 Pour garantir la qualité du code, le projet inclut des tests automatisés.
