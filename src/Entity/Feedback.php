@@ -23,9 +23,9 @@ class Feedback
     #[ORM\Column(length: 255)]
     private ?string $comment = null;
 
-    #[ORM\OneToOne(inversedBy: 'feedback', targetEntity: Registration::class)]
-    #[ORM\JoinColumn(name: 'member_id', referencedColumnName: 'member_id', nullable: false)]
-    #[ORM\JoinColumn(name: 'event_id', referencedColumnName: 'event_id', nullable: false)]
+    // --- RELATION SIMPLIFIÉE ---
+    #[ORM\OneToOne(targetEntity: Registration::class, inversedBy: 'feedback')]
+    #[ORM\JoinColumn(nullable: false)]
     private ?Registration $registration = null;
 
     public function getId(): ?int
@@ -41,7 +41,6 @@ class Feedback
     public function setDate(\DateTime $date): static
     {
         $this->date = $date;
-
         return $this;
     }
 
@@ -53,7 +52,6 @@ class Feedback
     public function setGrade(int $grade): static
     {
         $this->grade = $grade;
-
         return $this;
     }
 
@@ -65,7 +63,6 @@ class Feedback
     public function setComment(string $comment): static
     {
         $this->comment = $comment;
-
         return $this;
     }
 
@@ -77,7 +74,6 @@ class Feedback
     public function setRegistration(?Registration $registration): static
     {
         $this->registration = $registration;
-
         return $this;
     }
 }
