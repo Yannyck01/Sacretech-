@@ -54,7 +54,7 @@ final class MemberController extends AbstractController
             $entityManager->flush();
 
             // Redirection vers le login pour qu'il puisse se connecter
-            return $this->redirectToRoute('app_login');
+            return $this->redirectToRoute('app_home');
         }
 
         return $this->render('member/new.html.twig', [
