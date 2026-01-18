@@ -15,7 +15,7 @@ class FeedbackType extends AbstractType
     {
         $builder
             ->add('grade', ChoiceType::class, [
-                'choices'  => [
+                'choices' => [
                     '5' => 5,
                     '4' => 4,
                     '3' => 3,
@@ -28,7 +28,7 @@ class FeedbackType extends AbstractType
             ])
             ->add('comment', TextareaType::class, [
                 'label' => 'Votre avis',
-                'attr' => ['class' => 'form-control', 'rows' => 3]
+                'attr' => ['class' => 'form-control', 'rows' => 3],
             ])
         ;
     }

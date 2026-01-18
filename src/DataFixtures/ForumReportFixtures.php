@@ -10,12 +10,11 @@ use Doctrine\Persistence\ObjectManager;
 
 class ForumReportFixtures extends Fixture
 {
-
     public function load(ObjectManager $manager): void
     {
         $posts = ForumPostFactory::createMany(10);
 
-        ForumReportFactory::createMany(5, function() {
+        ForumReportFactory::createMany(5, function () {
             return [
                 'post' => ForumPostFactory::random(),
                 'author' => MemberFactory::random(),

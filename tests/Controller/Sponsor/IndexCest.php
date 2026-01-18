@@ -9,8 +9,6 @@ use App\Tests\Support\ControllerTester;
 
 final class IndexCest
 {
-
-
     public function sponsorListContainsRightNumberOfSponsors(ControllerTester $I): void
     {
         SponsorFactory::createOne(['name' => 'Tech Solutions']);

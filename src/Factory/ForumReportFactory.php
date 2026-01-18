@@ -2,8 +2,6 @@
 
 namespace App\Factory;
 
-use App\DataFixtures\ForumFixtures;
-use App\DataFixtures\MemberFixtures;
 use App\Entity\ForumReport;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 

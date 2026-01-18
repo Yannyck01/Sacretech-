@@ -14,6 +14,7 @@ final class UpdateCest
     {
         MemberFactory::createMany(30);
     }
+
     public function formShowsEventDataBeforeUpdating(ControllerTester $I): void
     {
         $organiser = MemberFactory::createOne([
@@ -58,5 +59,4 @@ final class UpdateCest
         $I->amOnPage('/event/'.$event->getId().'/update');
         $I->seeResponseCodeIs(403);
     }
-
 }

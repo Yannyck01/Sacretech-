@@ -35,8 +35,4 @@ final class CreateCest
         $I->amOnPage('/event/create');
         $I->seeInCurrentUrl('/login');
     }
-
-
-
-
 }

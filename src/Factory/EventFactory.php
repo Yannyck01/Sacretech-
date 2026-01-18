@@ -92,23 +92,23 @@ final class EventFactory extends PersistentProxyObjectFactory
     #[\Override]
     protected function initialize(): static
     {
-        return $this->afterInstantiate(function(Event $event): void {
+        return $this->afterInstantiate(function (Event $event): void {
             $max = $event->getMaxNPeople() ?? 10;
 
             $countInDb = MemberFactory::repository()->count();
 
             $nbParticipants = rand(0, min($max, $countInDb, 10));
 
-                if ($nbParticipants > 0) {
-                    $members = MemberFactory::randomSet($nbParticipants);
+            if ($nbParticipants > 0) {
+                $members = MemberFactory::randomSet($nbParticipants);
 
-                    foreach ($members as $member) {
-                        RegistrationFactory::createOne([
-                            'event'  => $event,
-                            'member' => $member,
-                        ]);
-                    }
+                foreach ($members as $member) {
+                    RegistrationFactory::createOne([
+                        'event' => $event,
+                        'member' => $member,
+                    ]);
                 }
-            });
+            }
+        });
     }
 }

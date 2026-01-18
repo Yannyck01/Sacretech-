@@ -58,13 +58,13 @@
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                     {% if app.user %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ path('app_member_show', {'id': app.user.id}) }}">
+                            <a class="nav-link" href="{{ path('app_member_show', {id: app.user.id}) }}">
                                 <span class="material-symbols-outlined" style="font-size: 2rem;">account_circle</span>
                             </a>
                         </li>
                     {% else %}
                         <li class="nav-item">
-                            <a class="btn btn-primary" href="{{ path('app_login', { redirect: app.request.uri }) }}">Connexion</a>
+                            <a class="btn btn-primary" href="{{ path('app_login', {redirect: app.request.uri}) }}">Connexion</a>
                         </li>
                     {% endif %}
                 </ul>

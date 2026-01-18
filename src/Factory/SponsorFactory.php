@@ -2,14 +2,13 @@
 
 namespace App\Factory;
 
-use AllowDynamicProperties;
 use App\Entity\Sponsor;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 /**
  * @extends PersistentObjectFactory<Sponsor>
  */
-#[AllowDynamicProperties] final class SponsorFactory extends PersistentObjectFactory
+#[\AllowDynamicProperties] final class SponsorFactory extends PersistentObjectFactory
 {
     /**
      * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#factories-as-services
@@ -47,12 +46,11 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
         $normalizedName = $this->normalizeName($name);
         $email = sprintf('%s.%s@%s', $normalizedName, $domain, $domain);
 
-
         return [
             'contactNumber' => $this->normalizePhone($faker->phoneNumber()),
             'email' => $email,
             'name' => $name,
-            'webSiteUrl' =>$url,
+            'webSiteUrl' => $url,
             'description' => $description,
             'city' => $city,
             'postalCode' => $postalCode,
@@ -76,12 +74,10 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
         preg_replace('/[^a-z]/', '-', $text);
 
         return $text;
-
     }
 
     protected function normalizePhone(string $raw): string
     {
-
         $digits = preg_replace('/[^0-9]/', '', $raw);
         if (str_starts_with($digits, '33') && strlen($digits) > 9) {
             $digits = substr($digits, 2);
@@ -92,6 +88,6 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
         $parts = str_split($digits, 2);
 
-        return $parts[0]  . $parts[1] . $parts[2] . $parts[3] . $parts[4];
+        return $parts[0].$parts[1].$parts[2].$parts[3].$parts[4];
     }
 }

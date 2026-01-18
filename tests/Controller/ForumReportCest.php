@@ -15,12 +15,12 @@ final class ForumReportCest
     public function testReportReasonCannotBeEmpty(ControllerTester $I)
     {
         $report = new ForumReport();
-        $report->setReason("");
+        $report->setReason('');
 
         $validator = $I->grabService('validator');
         $errors = $validator->validate($report);
 
-        $I->assertGreaterThan(0, count($errors), "La validation devrait échouer pour un motif vide.");
+        $I->assertGreaterThan(0, count($errors), 'La validation devrait échouer pour un motif vide.');
     }
 
     public function testPostDeletionCleansReports(ControllerTester $I)
@@ -30,7 +30,7 @@ final class ForumReportCest
 
         ForumReportFactory::createMany(2, [
             'post' => $post,
-            'author' => $author
+            'author' => $author,
         ]);
 
         $em = $I->grabService('doctrine.orm.entity_manager');
@@ -38,7 +38,7 @@ final class ForumReportCest
         $em->flush();
 
         $I->dontSeeInRepository(ForumReport::class, [
-            'post' => $post->getId()
+            'post' => $post->getId(),
         ]);
     }
 
@@ -50,13 +50,13 @@ final class ForumReportCest
         $report = ForumReportFactory::createOne([
             'post' => $post,
             'author' => $author,
-            'reason' => 'Contenu inapproprié'
+            'reason' => 'Contenu inapproprié',
         ]);
 
         $I->seeInRepository(ForumReport::class, [
             'id' => $report->getId(),
             'post' => $post->getId(),
-            'author' => $author->getId()
+            'author' => $author->getId(),
         ]);
     }
 
@@ -67,7 +67,7 @@ final class ForumReportCest
 
         ForumReportFactory::createOne([
             'post' => $post,
-            'author' => $author
+            'author' => $author,
         ]);
 
         $em = $I->grabService('doctrine.orm.entity_manager');
@@ -75,7 +75,7 @@ final class ForumReportCest
         $em->flush();
 
         $I->dontSeeInRepository(ForumReport::class, [
-            'post' => $post->getId()
+            'post' => $post->getId(),
         ]);
     }
 }

@@ -38,13 +38,13 @@
             <a href="{{ path('app_logout') }}" class="btn-logout-profile">
                 <span class="material-symbols-outlined" style="vertical-align: middle;">logout</span> Se déconnecter
             </a>
-            <a href="{{ path('app_member_edit', {'id': member.id}) }}" class="btn-logout-profile">
+            <a href="{{ path('app_member_edit', {id: member.id}) }}" class="btn-logout-profile">
                 <span class="material-symbols-outlined" style="vertical-align: middle;">edit</span> Modifier le profil
             </a>
-            <a href="{{ path('app_member_change_password', {'id': member.id}) }}" class="btn-logout-profile">
+            <a href="{{ path('app_member_change_password', {id: member.id}) }}" class="btn-logout-profile">
                 <span class="material-symbols-outlined" style="vertical-align: middle;">lock</span> Modifier le mot de passe
             </a>
-            <a href="{{ path('app_member_delete', {'id': member.id}) }}" class="btn-logout-profile">
+            <a href="{{ path('app_member_delete', {id: member.id}) }}" class="btn-logout-profile">
                 <span class="material-symbols-outlined" style="vertical-align: middle;">delete</span> Supprimer le profil
             </a>
         </div>
@@ -83,7 +83,7 @@
                                     {{ registration.event.dateEvent|date('d/m/Y') }}
                                 </td>
                                 <td class="text-end pe-4">
-                                    <a href="{{ path('app_event_show', {'id': registration.event.id}) }}" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1 transition-hover">
+                                    <a href="{{ path('app_event_show', {id: registration.event.id}) }}" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1 transition-hover">
                                         <span class="material-symbols-outlined fs-6">visibility</span>
                                         Voir
                                     </a>
@@ -120,7 +120,7 @@
                                 <span class="material-symbols-outlined fs-6 me-2">calendar_today</span>
                                 {{ registration.event.dateEvent|date('d/m/Y') }}
                             </div>
-                            <a href="{{ path('app_event_show', {'id': registration.event.id}) }}" class="btn btn-outline-danger w-100 d-flex justify-content-center align-items-center gap-2">
+                            <a href="{{ path('app_event_show', {id: registration.event.id}) }}" class="btn btn-outline-danger w-100 d-flex justify-content-center align-items-center gap-2">
                                 <span class="material-symbols-outlined fs-6">visibility</span>
                                 Voir les détails
                             </a>
@@ -141,7 +141,7 @@
             <div class="card-header bg-white py-3 border-bottom">
                 <h5 class="mb-0 fw-bold text-secondary">
                     <span class="material-symbols-outlined align-middle me-2">history</span>
-                    Événements passés ({{ "now"|date("Y") }})
+                    Événements passés ({{ 'now'|date('Y') }})
                 </h5>
             </div>
             <div class="card-body p-0">
@@ -172,7 +172,7 @@
                                     {{ registration.event.dateEvent|date('d/m/Y') }}
                                 </td>
                                 <td class="text-end pe-4">
-                                    <a href="{{ path('app_event_show', {'id': registration.event.id}) }}" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1 transition-hover">
+                                    <a href="{{ path('app_event_show', {id: registration.event.id}) }}" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1 transition-hover">
                                         <span class="material-symbols-outlined fs-6">visibility</span>
                                         Voir
                                     </a>
@@ -209,7 +209,7 @@
                                 <span class="material-symbols-outlined fs-6 me-2">calendar_today</span>
                                 {{ registration.event.dateEvent|date('d/m/Y') }}
                             </div>
-                            <a href="{{ path('app_event_show', {'id': registration.event.id}) }}" class="btn btn-outline-secondary w-100 d-flex justify-content-center align-items-center gap-2">
+                            <a href="{{ path('app_event_show', {id: registration.event.id}) }}" class="btn btn-outline-secondary w-100 d-flex justify-content-center align-items-center gap-2">
                                 <span class="material-symbols-outlined fs-6">visibility</span>
                                 Voir les détails
                             </a>

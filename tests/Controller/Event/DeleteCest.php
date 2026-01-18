@@ -14,6 +14,7 @@ final class DeleteCest
     {
         MemberFactory::createMany(20);
     }
+
     public function formShowsEventDataBeforeDeleting(ControllerTester $I): void
     {
         $admin = MemberFactory::createOne([

@@ -7,7 +7,6 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: SponsorRepository::class)]
@@ -32,7 +31,6 @@ class Sponsor
 
     #[ORM\Column(type: Types::BLOB, nullable: true)]
     private mixed $logo = null;
-
 
     #[ORM\Column(length: 10)]
     #[Assert\NotBlank(message: 'Un numéro est obligatoire')]
@@ -114,7 +112,6 @@ class Sponsor
     {
         $this->logo = $logo;
     }
-
 
     public function getContactNumber(): ?string
     {

@@ -1,39 +1,39 @@
-{{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
+{{ form_start(form, {attr: {class: 'needs-validation'}}) }}
 
 <div class="row mb-3">
     <div class="col-md-6">
-        {{ form_row(form.firstName, {'label':'Prénom', 'attr': {'placeholder': 'Ex: Jean'}}) }}
+        {{ form_row(form.firstName, {label: 'Prénom', attr: {placeholder: 'Ex: Jean'}}) }}
     </div>
     <div class="col-md-6">
-        {{ form_row(form.lastName, {'label':'Nom', 'attr': {'placeholder': 'Ex: Dupont'}}) }}
+        {{ form_row(form.lastName, {label: 'Nom', attr: {placeholder: 'Ex: Dupont'}}) }}
     </div>
 </div>
 
 <div class="row mb-3">
     <div class="col-md-6">
-        {{ form_row(form.email, {'label':'Email', 'attr': {'placeholder': 'jean.dupont@example.com'}}) }}
+        {{ form_row(form.email, {label: 'Email', attr: {placeholder: 'jean.dupont@example.com'}}) }}
     </div>
     <div class="col-md-6">
-        {{ form_row(form.phoneNum, {'label':'Téléphone', 'attr': {'placeholder': '06 12 34 56 78'}}) }}
+        {{ form_row(form.phoneNum, {label: 'Téléphone', attr: {placeholder: '06 12 34 56 78'}}) }}
     </div>
 </div>
 
 {% if form.plainPassword is defined %}
     <div class="mb-3">
-        {{ form_row(form.plainPassword, {'label': 'Mot de passe'}) }}
+        {{ form_row(form.plainPassword, {label: 'Mot de passe'}) }}
     </div>
 {% endif %}
 
 <div class="mb-3">
-    {{ form_row(form.address, {'label':'Adresse', 'attr': {'placeholder': '123 Rue de la Paix'}}) }}
+    {{ form_row(form.address, {label: 'Adresse', attr: {placeholder: '123 Rue de la Paix'}}) }}
 </div>
 
 <div class="row mb-3">
     <div class="col-md-4">
-        {{ form_row(form.postalCode, {'label':'Code postal', 'attr': {'placeholder': '75000'}}) }}
+        {{ form_row(form.postalCode, {label: 'Code postal', attr: {placeholder: '75000'}}) }}
     </div>
     <div class="col-md-8">
-        {{ form_row(form.city, {'label':'Ville', 'attr': {'placeholder': 'Paris'}}) }}
+        {{ form_row(form.city, {label: 'Ville', attr: {placeholder: 'Paris'}}) }}
     </div>
 </div>
 
@@ -44,7 +44,7 @@
         <span class="material-symbols-outlined me-1">arrow_back</span> Annuler
     </a>
     <button type="submit" class="btn btn-primary d-flex align-items-center">
-        <span class="material-symbols-outlined me-1">check</span> {{ submit_label ?? "Valider"}}
+        <span class="material-symbols-outlined me-1">check</span> {{ submit_label ?? 'Valider' }}
     </button>
 </div>
 

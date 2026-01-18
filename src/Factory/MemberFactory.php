@@ -6,16 +6,15 @@ use App\Entity\Member;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Zenstruck\Foundry\LazyValue;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
-use Transliterator;
 
 final class MemberFactory extends PersistentObjectFactory
 {
-    private Transliterator $transliterator;
+    private \Transliterator $transliterator;
 
     public function __construct(private UserPasswordHasherInterface $passwordHasher)
     {
         parent::__construct();
-        $this->transliterator = Transliterator::create('Any-Lower; Latin-ASCII');
+        $this->transliterator = \Transliterator::create('Any-Lower; Latin-ASCII');
     }
 
     #[\Override]
@@ -31,7 +30,7 @@ final class MemberFactory extends PersistentObjectFactory
 
         $firstName = $faker->firstName();
         $lastName = $faker->lastName();
-        $email = 'user-' . $faker->unique()->numerify('###') . '@example.com';
+        $email = 'user-'.$faker->unique()->numerify('###').'@example.com';
         $plainPassword = 'test01';
 
         $postal = $faker->optional()->numerify('#####');
@@ -75,12 +74,12 @@ final class MemberFactory extends PersistentObjectFactory
         if (strlen($digits) > 10) {
             $digits = substr($digits, -10);
         }
-        if (strlen($digits) !== 10) {
+        if (10 !== strlen($digits)) {
             return null;
         }
 
         $parts = str_split($digits, 2);
 
-        return $parts[0] . ' ' . $parts[1] . ' ' . $parts[2] . ' ' . $parts[3] . ' ' . $parts[4];
+        return $parts[0].' '.$parts[1].' '.$parts[2].' '.$parts[3].' '.$parts[4];
     }
 }
