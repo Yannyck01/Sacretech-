@@ -7,16 +7,23 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: RegistrationRepository::class)]
+#[ORM\UniqueConstraint(name: 'unique_registration', columns: ['member_id', 'event_id'])] // Empêche les doublons
 class Registration
 {
-    #[ORM\ManyToOne(targetEntity: Member::class, inversedBy: 'registrations')]
+    // --- NOUVEL ID UNIQUE ---
     #[ORM\Id]
-    #[ORM\JoinColumn(name: 'member_id', referencedColumnName: 'id', nullable: false)]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\ManyToOne(targetEntity: Member::class, inversedBy: 'registrations')]
+    #[ORM\JoinColumn(nullable: false)]
+    // J'ai retiré #[ORM\Id] ici
     private ?Member $member = null;
 
     #[ORM\ManyToOne(targetEntity: Event::class, inversedBy: 'registrations')]
-    #[ORM\Id]
-    #[ORM\JoinColumn(name: 'event_id', referencedColumnName: 'id', nullable: false)]
+    #[ORM\JoinColumn(nullable: false)]
+    // J'ai retiré #[ORM\Id] ici
     private ?Event $event = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
@@ -33,6 +40,11 @@ class Registration
         $this->registeredAt = new \DateTime();
     }
 
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
     public function getMember(): ?Member
     {
         return $this->member;
@@ -41,7 +53,6 @@ class Registration
     public function setMember(?Member $member): static
     {
         $this->member = $member;
-
         return $this;
     }
 
@@ -53,7 +64,6 @@ class Registration
     public function setEvent(?Event $event): static
     {
         $this->event = $event;
-
         return $this;
     }
 
@@ -65,7 +75,6 @@ class Registration
     public function setRegisteredAt(\DateTime $registeredAt): static
     {
         $this->registeredAt = $registeredAt;
-
         return $this;
     }
 
@@ -77,7 +86,6 @@ class Registration
     public function setPresent(bool $present): static
     {
         $this->present = $present;
-
         return $this;
     }
 
@@ -88,11 +96,10 @@ class Registration
 
     public function setFeedback(?Feedback $feedback): static
     {
-        if (null !== $feedback && $feedback->getRegistration() !== $this) {
+        if ($feedback !== null && $feedback->getRegistration() !== $this) {
             $feedback->setRegistration($this);
         }
         $this->feedback = $feedback;
-
         return $this;
     }
 }
