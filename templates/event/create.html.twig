@@ -2,7 +2,6 @@
 
 {% block title %}Création d'un événement{% endblock %}
 
-
 {% block main %}
     <div class="container mt-5">
         <div class="row justify-content-center">
@@ -12,7 +11,7 @@
                         <h1 class="h3 mb-0">Création d'un événement</h1>
                     </div>
                     <div class="card-body">
-                        {{ include('event/_form.html.twig', {'form': form, 'submit_label': 'Créer un événement'}, with_context = false) }}
+                        {{ include('event/_form.html.twig', {form: form, submit_label: 'Créer un événement'}, with_context: false) }}
                     </div>
                 </div>
             </div>

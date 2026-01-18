@@ -30,7 +30,6 @@
     </span>
         </div>
 
-
         <div class="row mb-5 justify-content-between">
             <div class="col-md-12 d-flex justify-content-end align-items-center">
                 {% if is_granted('ROLE_ORGANISER') %}
@@ -193,7 +192,7 @@
             </div>
 
             <div class="container mt-5">
-                {{ render(controller('App\\Controller\\FeedbackController::list', { 'event': event })) }}
+                {{ render(controller('App\\Controller\\FeedbackController::list', {event: event})) }}
             </div>
         </div>
 

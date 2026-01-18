@@ -252,7 +252,6 @@ final class EventController extends AbstractController
         ]);
     }
 
-
     #[Route('/event/api/list', name: 'app_event_api_list', methods: ['GET'])]
     public function getEventsJson(EventRepository $eventRepository): Response
     {

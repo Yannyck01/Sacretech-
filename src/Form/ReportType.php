@@ -2,10 +2,7 @@
 
 namespace App\Form;
 
-use App\Entity\ForumPost;
 use App\Entity\ForumReport;
-use App\Entity\Member;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -21,8 +18,8 @@ class ReportType extends AbstractType
                 'attr' => [
                     'class' => 'form-control',
                     'placeholder' => 'Expliquez pourquoi ce contenu est inapproprié...',
-                    'rows' => 5
-                ]
+                    'rows' => 5,
+                ],
             ])
         ;
     }

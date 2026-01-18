@@ -30,7 +30,7 @@ class ChangePasswordType extends AbstractType
                 'invalid_message' => 'Les deux mots de passe doivent être identiques.',
                 'options' => ['attr' => ['class' => 'password-field']],
                 'required' => true,
-                'first_options'  => ['label' => 'Nouveau mot de passe', 'attr' => ['autocomplete' => 'new-password']],
+                'first_options' => ['label' => 'Nouveau mot de passe', 'attr' => ['autocomplete' => 'new-password']],
                 'second_options' => ['label' => 'Répéter le mot de passe', 'attr' => ['autocomplete' => 'new-password']],
                 'constraints' => [
                     new NotBlank(['message' => 'Veuillez entrer un mot de passe.']),

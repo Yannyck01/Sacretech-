@@ -19,11 +19,11 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class SponsorController extends AbstractController
 {
     #[Route('/sponsor', name: 'app_sponsor')]
-    public function index(SponsorRepository $sponsorRepository, #[MapQueryParameter('search')] string $search = ''): Response
+    public function index(SponsorRepository $sponsorRepository, #[MapQueryParameter('search')] string $searchSponsor = ''): Response
     {
-        $sponsors = $sponsorRepository->search($search);
+        $sponsors = $sponsorRepository->searchSponsor($searchSponsor);
 
-        return $this->render('sponsor/index.html.twig', ['sponsors' => $sponsors]);
+        return $this->render('sponsor/index.html.twig', ['sponsors' => $sponsors, 'searchSponsor' => $searchSponsor]);
     }
 
     #[IsGranted('ROLE_ORGANISER')]

@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\ForumReportRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ForumReportRepository::class)]
 class ForumReport
@@ -22,6 +23,7 @@ class ForumReport
     private ?Member $author = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\NotBlank(message: 'Cette valeur ne doit pas être vide.')]
     private ?string $reason = null;
 
     #[ORM\Column]

@@ -2,10 +2,10 @@
 
 namespace App\Controller;
 
-use App\Entity\ForumTopic;
 use App\Entity\ForumPost;
-use App\Form\ForumTopicType;
+use App\Entity\ForumTopic;
 use App\Form\ForumPostType;
+use App\Form\ForumTopicType;
 use App\Repository\ForumTopicRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;

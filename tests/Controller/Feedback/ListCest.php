@@ -18,6 +18,7 @@ final class ListCest
         MemberFactory::createMany(20);
         SponsorFactory::createMany(5);
     }
+
     public function anyoneCanSeeFeedbackList(ControllerTester $I): void
     {
         SponsorFactory::createMany(5);
@@ -27,7 +28,7 @@ final class ListCest
         foreach ($registrations as $reg) {
             FeedbackFactory::createOne([
                 'registration' => $reg,
-                'comment' => 'Feedback existant'
+                'comment' => 'Feedback existant',
             ]);
         }
 

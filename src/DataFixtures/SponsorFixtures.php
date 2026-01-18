@@ -18,8 +18,6 @@ class SponsorFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
-        SponsorFactory::createMany(30);
-
         $imgDir = $this->params->get('kernel.project_dir').'/assets/img/sponsor/';
 
         $logoCS = file_exists($imgDir.'cs.png') ? file_get_contents($imgDir.'cs.png') : null;

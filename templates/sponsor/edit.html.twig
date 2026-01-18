@@ -11,11 +11,10 @@
                         <h1 class="h3 mb-0">Modification du Sponsor {{ sponsor.name }}</h1>
                     </div>
                     <div class="card-body">
-                        {{ include('sponsor/_form.html.twig', {'form': form, 'submit_label': 'Modifier le sponsor'}, with_context = false) }}
+                        {{ include('sponsor/_form.html.twig', {form: form, submit_label: 'Modifier le sponsor'}, with_context: false) }}
                     </div>
                 </div>
             </div>
         </div>
     </div>
 {% endblock %}
-

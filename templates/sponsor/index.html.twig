@@ -9,7 +9,10 @@
 
 {% block main %}
     <div class="container my-5 pt-5">
-        <h1 class="event-page-title">Nos Sponsors</h1>
+        <h1 class="event-page-title"
+            >Nos Sponsors {% if app.request.query.get('search') %}nommés <em class="text-secondary"
+                >{{ app.request.query.get('search') }}</em>
+            {% endif %}</h1>
 
         {% if is_granted('ROLE_ORGANISER') %}
             <div class="d-flex justify-content-end mb-5">

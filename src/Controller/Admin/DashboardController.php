@@ -2,15 +2,15 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\Event;
 use App\Entity\ForumReport;
+use App\Entity\Member;
+use App\Entity\Sponsor;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
 use Symfony\Component\HttpFoundation\Response;
-use App\Entity\Member;
-use App\Entity\Event;
-use App\Entity\Sponsor;
 
 #[AdminDashboard(routePath: '/admin', routeName: 'admin')]
 class DashboardController extends AbstractDashboardController

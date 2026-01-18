@@ -16,7 +16,7 @@ class SponsorRepository extends ServiceEntityRepository
         parent::__construct($registry, Sponsor::class);
     }
 
-    public function search(string $text): array
+    public function searchSponsor(string $text): array
     {
         $qb = $this->createQueryBuilder('c');
         $qb->orderBy('c.name', 'ASC');
@@ -30,6 +30,5 @@ class SponsorRepository extends ServiceEntityRepository
         $query = $qb->getQuery();
 
         return $query->getResult();
-
     }
 }

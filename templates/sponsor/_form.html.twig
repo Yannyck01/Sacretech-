@@ -1,38 +1,38 @@
-{{ form_start(form, {'attr': {'class': 'needs-validation', 'enctype': 'multipart/form-data'}}) }}
+{{ form_start(form, {attr: {class: 'needs-validation', enctype: 'multipart/form-data'}}) }}
 
 <div class="row mb-3">
     <div class="col-md-6">
-        {{ form_row(form.name, {'label': 'Nom du sponsor'}) }}
+        {{ form_row(form.name, {label: 'Nom du sponsor'}) }}
     </div>
     <div class="col-md-6">
-        {{ form_row(form.email, {'label': 'Email de contact'}) }}
+        {{ form_row(form.email, {label: 'Email de contact'}) }}
     </div>
 </div>
 
 <div class="row mb-3">
     <div class="col-md-6">
-        {{ form_row(form.contactNumber, {'label': 'Téléphone'}) }}
+        {{ form_row(form.contactNumber, {label: 'Téléphone'}) }}
     </div>
     <div class="col-md-6">
-        {{ form_row(form.webSiteUrl, {'label': 'Site Web'}) }}
+        {{ form_row(form.webSiteUrl, {label: 'Site Web'}) }}
     </div>
 </div>
 
 <div class="row mb-3">
     <div class="col-md-4">
-        {{ form_row(form.postalCode, {'label': 'Code postal'}) }}
+        {{ form_row(form.postalCode, {label: 'Code postal'}) }}
     </div>
     <div class="col-md-8">
-        {{ form_row(form.city, {'label': 'Ville'}) }}
+        {{ form_row(form.city, {label: 'Ville'}) }}
     </div>
 </div>
 
 <div class="mb-3">
-    {{ form_row(form.logo, {'label': 'Logo (PNG)'}) }}
+    {{ form_row(form.logo, {label: 'Logo (PNG)'}) }}
 </div>
 
 <div class="mb-3">
-    {{ form_row(form.description, {'label': 'Description', 'attr': {'rows': 4}}) }}
+    {{ form_row(form.description, {label: 'Description', attr: {rows: 4}}) }}
 </div>
 
 <div class="mb-3">
@@ -44,7 +44,7 @@
 
         <div class="p-3" style="max-height: 250px; overflow-y: auto; background-color: #fff;">
             <div class="sponsor-events-list">
-                {{ form_row(form.events, {'label': false}) }}
+                {{ form_row(form.events, {label: false}) }}
             </div>
         </div>
     </details>

@@ -14,11 +14,11 @@ class AppFixtures extends Fixture
     {
         // $product = new Product();
         // $manager->persist($product);
-        MemberFactory::createMany(30);
+        MemberFactory::createMany(14);
 
-        SponsorFactory::createMany(30);
+        SponsorFactory::createMany(10);
 
-        EventFactory::createMany(24);
+        EventFactory::createMany(10);
 
         $manager->flush();
     }

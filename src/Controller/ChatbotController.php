@@ -16,6 +16,7 @@ class ChatbotController extends AbstractController
         $data = json_decode($request->getContent(), true);
         $message = $data['message'] ?? '';
         $response = $logic->analyze($message, $this->getUser());
+
         return new JsonResponse($response);
     }
 }
