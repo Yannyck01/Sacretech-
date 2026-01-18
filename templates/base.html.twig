@@ -40,8 +40,18 @@
                     {% endif %}
                 </ul>
 
-                <form class="d-flex me-3" role="search" action="{{ path('app_event') }}">
-                    <input class="form-control me-2" type="search" placeholder="Rechercher" aria-label="Rechercher" name="search" value="{{ search|default('') }}"/>
+                {% set search_action = path('app_event') %}
+                {% if app.request.attributes.get('_route') starts with 'app_sponsor' %}
+                    {% set search_action = path('app_sponsor') %}
+                {% endif %}
+
+                <form class="d-flex me-3" role="search" action="{{ search_action }}" method="get">
+                    <input class="form-control me-2"
+                           type="search"
+                           placeholder="Rechercher"
+                           aria-label="Rechercher"
+                           name="search"
+                           value="{{ searchSponsor|default(app.request.query.get('search')) }}">
                     <button class="btn btn-outline-success" type="submit">Rechercher</button>
                 </form>
 
