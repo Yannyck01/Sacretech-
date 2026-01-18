@@ -29,7 +29,7 @@ class EventCrudController extends AbstractCrudController
         return $crud
             ->setEntityLabelInSingular('Événement')
             ->setEntityLabelInPlural('Événements')
-        ;
+            ;
     }
 
     public function configureActions(Actions $actions): Actions
@@ -37,7 +37,7 @@ class EventCrudController extends AbstractCrudController
         return $actions
             ->add(Crud::PAGE_NEW, Action::INDEX)
             ->add(Crud::PAGE_EDIT, Action::INDEX)
-        ;
+            ;
     }
 
     public function configureFields(string $pageName): iterable
@@ -54,8 +54,7 @@ class EventCrudController extends AbstractCrudController
         yield TimeField::new('endTime', 'Heure de fin');
         yield IntegerField::new('maxNPeople', 'Nb Max Personnes');
         yield TextEditorField::new('description');
-        yield AssociationField::new('organiser', 'Organisateur')
-            ->setFormTypeOption('choice_label', 'lastName');
+        yield TextField::new('organiser', 'Organisateur');
         yield AssociationField::new('sponsors', 'Sponsors')
             ->setFormTypeOption('choice_label', 'name');
     }
