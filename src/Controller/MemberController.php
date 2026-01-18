@@ -32,7 +32,6 @@ final class MemberController extends AbstractController
     #[Route('/member/new', name: 'app_member_new')]
     public function new(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {
-
         $member = new Member();
         $form = $this->createForm(MemberType::class, $member);
         $form->handleRequest($request);
@@ -149,33 +148,51 @@ final class MemberController extends AbstractController
     #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function delete(Member $member, Request $request, EntityManagerInterface $entityManager): Response
     {
-        if ($this->getUser()->getId() !== $member->getId()) {
-            throw $this->createAccessDeniedException();
+        $currentUser = $this->getUser();
+
+        if (!$this->isGranted('ROLE_ADMIN') && $currentUser->getId() !== $member->getId()) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas le droit de supprimer ce profil.');
         }
 
         $form = $this->createFormBuilder()
-            ->add('delete', SubmitType::class, ['label' => 'Supprimer'])
-            ->add('cancel', SubmitType::class, ['label' => 'Annuler'])
+            ->add('delete', SubmitType::class, [
+                'label' => 'Supprimer définitivement',
+                'attr' => ['class' => 'btn btn-danger'],
+            ])
+            ->add('cancel', SubmitType::class, [
+                'label' => 'Annuler',
+                'attr' => ['class' => 'btn btn-secondary'],
+            ])
             ->getForm();
 
         $form->handleRequest($request);
-        if ($form->isSubmitted() && $form->isValid()) {
-            $deleteButton = $form->get('delete');
 
-            if ($form->getClickedButton() === $deleteButton) {
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($form->get('delete')->isClicked()) {
+                $isSelfDeletion = ($currentUser->getId() === $member->getId());
+
                 $entityManager->remove($member);
                 $entityManager->flush();
 
-                return $this->redirectToRoute('app_home'); // Redirection accueil après suppression
+                if ($isSelfDeletion) {
+                    $request->getSession()->invalidate();
+                    $this->container->get('security.token_storage')->setToken(null);
+
+                    $this->addFlash('success', 'Votre compte a été supprimé avec succès.');
+
+                    return $this->redirectToRoute('app_home');
+                }
+
+                $this->addFlash('success', 'Le membre a été supprimé');
+
+                return $this->redirectToRoute('app_member_index');
             }
 
-            return $this->redirectToRoute('app_member_show', [
-                'id' => $member->getId(),
-            ]);
+            return $this->redirectToRoute('app_member_show', ['id' => $member->getId()]);
         }
 
         return $this->render('member/delete.html.twig', [
-            'form' => $form,
+            'form' => $form->createView(),
             'member' => $member,
         ]);
     }
