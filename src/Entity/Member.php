@@ -60,10 +60,20 @@ class Member implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(mappedBy: 'member', targetEntity: Registration::class, orphanRemoval: true)]
     private Collection $registrations;
 
-    #[ORM\OneToMany(mappedBy: 'author', targetEntity: ForumTopic::class)]
+    #[ORM\OneToMany(
+        targetEntity: ForumTopic::class,
+        mappedBy: 'author',
+        cascade: ['remove'],
+        orphanRemoval: true
+    )]
     private Collection $forumTopics;
 
-    #[ORM\OneToMany(mappedBy: 'author', targetEntity: ForumPost::class)]
+    #[ORM\OneToMany(
+        targetEntity: ForumPost::class,
+        mappedBy: 'author',
+        cascade: ['remove'],
+        orphanRemoval: true
+    )]
     private Collection $forumPosts;
 
     public function getId(): ?int
