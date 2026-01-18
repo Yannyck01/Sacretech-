@@ -32,7 +32,6 @@ final class MemberController extends AbstractController
     #[Route('/member/new', name: 'app_member_new')]
     public function new(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {
-
         $member = new Member();
         $form = $this->createForm(MemberType::class, $member);
         $form->handleRequest($request);
