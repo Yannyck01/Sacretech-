@@ -37,6 +37,7 @@ final class ForumReportFactory extends PersistentObjectFactory
             'author' => MemberFactory::new(),
             'createdAt' => \DateTimeImmutable::createFromMutable(self::faker()->dateTime()),
             'post' => ForumPostFactory::new(),
+            'reason' => self::faker()->sentence(),
         ];
     }
 
