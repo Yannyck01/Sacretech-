@@ -25,8 +25,8 @@ class Registration
     #[ORM\Column]
     private bool $present = false;
 
-    #[ORM\OneToOne(mappedBy: 'registration', targetEntity: Feedback::class, cascade: ['persist', 'remove'])]
-    private ?Feedback $feedback = null;
+    #[ORM\OneToMany(mappedBy: 'registration', targetEntity: Feedback::class, cascade: ['persist', 'remove'])]
+    private iterable $feedback = [];
 
     public function __construct()
     {
