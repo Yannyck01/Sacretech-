@@ -157,7 +157,7 @@
             {% if app.user %}
                 {% if isRegistered %}
                     {% set hasFeedback = event.registrations|filter(r => r.member == app.user and r.feedback is not null)|length > 0 %}
-                    <a href="{{ path('app_create_feedback', {id: event.id}) }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
+                    <a href="{{ path('app_create_feedback', {id: event.id}) }}" class="btn btn-primary rounded-pill px-4 shadow-sm">
                         <span class="material-symbols-outlined align-middle me-1">rate_review</span>
                         {{ hasFeedback ? 'Modifier mon avis' : 'Donner un avis' }}
                     </a>
