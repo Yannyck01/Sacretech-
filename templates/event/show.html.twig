@@ -33,11 +33,11 @@
         <div class="row mb-5 justify-content-between">
             <div class="col-md-12 d-flex justify-content-end align-items-center">
                 {% if is_granted('ROLE_ORGANISER') %}
-                    <a href="{{ path('app_event_update', {id: event.id}) }}" class="btn btn-edit me-2">
+                    <a href="{{ path('app_event_update', {id: event.id}) }}" class="btn btn-primary me-2">
                         <span class="material-symbols-outlined me-1 material-icon">edit</span> Modifier
                     </a>
 
-                    <a href="{{ path('app_event_delete', {id: event.id}) }}" class="btn btn-edit me-2">
+                    <a href="{{ path('app_event_delete', {id: event.id}) }}" class="btn btn-primary me-2">
                         <span class="material-symbols-outlined me-1 material-icon">delete</span> Supprimer
                     </a>
                 {% endif %}
@@ -82,7 +82,7 @@
                             {% if event.sponsors|length > 0 %}
                                 {% for sponsor in event.sponsors %}
                                     <a href="{{ path('app_sponsor_show', {id: sponsor.id}) }}"
-                                       class="btn btn-edit me-2 mb-2">
+                                       class="btn btn-primary me-2 mb-2">
                                         {{ sponsor.name }}
                                     </a>
                                 {% endfor %}
@@ -122,7 +122,7 @@
                         loading="lazy"
                         allowfullscreen
                         referrerpolicy="no-referrer-when-downgrade"
-                        src="https://www.google.com/maps?q={{ event.address|url_encode }}+{{ event.postalCode|url_encode }}+{{ event.city|url_encode }}&output=embed">
+                        src="https://maps.google.com/maps?q={{ event.address|url_encode }}+{{ event.postalCode|url_encode }}+{{ event.city|url_encode }}&output=embed">
                     </iframe>
                 </div>
             </div>
@@ -131,17 +131,17 @@
         <div class="text-center mt-5">
             {% if app.user %}
                 {% if isRegistered %}
-                    <a href="{{ path('app_event_unregister', {id: event.id}) }}" class="btn btn-warning btn-lg">
+                    <a href="{{ path('app_event_unregister', {id: event.id}) }}" class="btn btn-warning btn-lg rounded-pill px-5">
                         Se désinscrire
                     </a>
                 {% else %}
-                    <a href="{{ path('app_event_register', {id: event.id}) }}" class="btn btn-primary btn-lg">
+                    <a href="{{ path('app_event_register', {id: event.id}) }}" class="btn btn-primary btn-lg rounded-pill px-5">
                         S'inscrire
                     </a>
                 {% endif %}
             {% else %}
-                <a href="{{ path('app_login') }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
-                    <span class="material-symbols-outlined align-middle me-1">rate_review</span>
+                <a href="{{ path('app_login') }}" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                    <span class="material-symbols-outlined align-middle me-1">login</span>
                     Connectez-vous pour vous inscrire
                 </a>
             {% endif %}
@@ -168,7 +168,7 @@
                     </button>
                 {% endif %}
             {% else %}
-                <a href="{{ path('app_login') }}" class="btn btn-danger rounded-pill px-4 shadow-sm">
+                <a href="{{ path('app_login') }}" class="btn btn-primary rounded-pill px-4 shadow-sm">
                     <span class="material-symbols-outlined align-middle me-1">rate_review</span>
                     Connectez-vous pour donner un avis
                 </a>

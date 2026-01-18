@@ -66,8 +66,9 @@ final class MemberController extends AbstractController
     #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function show(Member $member, RegistrationRepository $registrationRepository): Response
     {
-        if ($this->getUser()->getId() !== $member->getId()) {
-            throw $this->createAccessDeniedException();
+        // Si tu n'es pas ADMIN et que tu essaies de voir un autre profil que le tien
+        if (!$this->isGranted('ROLE_ADMIN') && $this->getUser()->getUserIdentifier() !== $member->getUserIdentifier()) {
+            throw $this->createAccessDeniedException('Vous ne pouvez voir que votre propre profil.');
         }
 
         $upcomingRegistrations = $registrationRepository->findUpcomingByMember($member);

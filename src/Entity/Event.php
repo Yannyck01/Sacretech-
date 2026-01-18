@@ -34,15 +34,11 @@ class Event
 
     #[ORM\Column(length: 5)]
     #[Assert\NotBlank]
-    #[Assert\Regex(
-        pattern: '/^[0-9]{5}$/',
-        message: 'Le code postal doit contenir 5 chiffres (ex: 51100)'
-    )]
+    #[Assert\Regex(pattern: '/^[0-9]{5}$/')]
     private ?string $postalCode = null;
 
     #[ORM\Column(length: 64)]
     #[Assert\NotBlank(message: 'La ville est obligatoire')]
-    #[Assert\Length(max: 64)]
     private ?string $city = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
@@ -56,7 +52,7 @@ class Event
 
     #[ORM\Column(name: 'max_npeople')]
     #[Assert\NotBlank]
-    #[Assert\Positive(message: 'Le nombre doit être supérieur à 0')]
+    #[Assert\Positive]
     private ?int $maxNPeople = null;
 
     #[ORM\Column(length: 1024, nullable: true)]
@@ -67,6 +63,12 @@ class Event
 
     #[ORM\ManyToMany(targetEntity: Sponsor::class, inversedBy: 'events')]
     private Collection $sponsors;
+
+    public function __construct()
+    {
+        $this->registrations = new ArrayCollection();
+        $this->sponsors = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -193,61 +195,28 @@ class Event
         return $this;
     }
 
-    public function __construct()
-    {
-        $this->registrations = new ArrayCollection();
-        $this->sponsors = new ArrayCollection();
-    }
-
-    /**
-     * @return Collection<int, Registration>
-     */
     public function getRegistrations(): Collection
     {
         return $this->registrations;
-    }
-
-    public function setRegistrations(Collection $registrations): static
-    {
-        $this->registrations = $registrations;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, Sponsor>
-     */
-    public function getSponsors(): Collection
-    {
-        return $this->sponsors;
-    }
-
-    public function setSponsors(iterable $sponsors): static
-    {
-        foreach ($sponsors as $sponsor) {
-            $this->addSponsor($sponsor);
-        }
-
-        return $this;
     }
 
     public function getAverageGrade(): ?float
     {
         $total = 0;
         $count = 0;
-
-        foreach ($this->getRegistrations() as $registration) {
+        foreach ($this->registrations as $registration) {
             if ($registration->getFeedback()) {
                 $total += $registration->getFeedback()->getGrade();
                 ++$count;
             }
         }
 
-        if (0 === $count) {
-            return null;
-        }
+        return $count > 0 ? round($total / $count, 1) : null;
+    }
 
-        return round($total / $count, 1);
+    public function getSponsors(): Collection
+    {
+        return $this->sponsors;
     }
 
     public function addSponsor(Sponsor $sponsor): static
@@ -259,11 +228,18 @@ class Event
         return $this;
     }
 
-    public function addRegistration(Registration $registration): static
+    public function removeSponsor(Sponsor $sponsor): static
     {
-        if (!$this->registrations->contains($registration)) {
-            $this->registrations->add($registration);
-            $registration->setEvent($this);
+        $this->sponsors->removeElement($sponsor);
+
+        return $this;
+    }
+
+    public function setSponsors(iterable $sponsors): static
+    {
+        $this->sponsors->clear();
+        foreach ($sponsors as $sponsor) {
+            $this->addSponsor($sponsor);
         }
 
         return $this;

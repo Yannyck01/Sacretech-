@@ -2,12 +2,8 @@
 
 {% block title %}
     Liste des évènements
-    {% if search %}
-        contenant <em class="text-secondary">{{ search }}</em>
-    {% endif %}
-    {% if type %}
-        de type <em class="text-secondary">{{ type }}</em>
-    {% endif %}
+    {% if search %}contenant <em class="text-secondary">{{ search }}</em>{% endif %}
+    {% if type %}de type <em class="text-secondary">{{ type }}</em>{% endif %}
 {% endblock %}
 
 {% block main %}
@@ -17,29 +13,21 @@
         <div class="d-flex flex-wrap flex-md-nowrap justify-content-between align-items-center mb-5 gap-2">
             <div class="d-flex flex-column flex-md-row gap-2 gap-md-1">
                 <div class="d-flex gap-1">
-                    <a href="{{ path('app_event', {type: 'meetup'}) }}" class="btn btn-edit py-1 d-flex align-items-center">
-                        Meetups
-                    </a>
-                    <a href="{{ path('app_event', {type: 'apero'}) }}" class="btn btn-edit py-1 d-flex align-items-center">
-                        Apéros
-                    </a>
+                    <a href="{{ path('app_event', {type: 'meetup'}) }}" class="btn btn-edit py-1 d-flex align-items-center">Meetups</a>
+                    <a href="{{ path('app_event', {type: 'apero'}) }}" class="btn btn-edit py-1 d-flex align-items-center">Apéros</a>
                 </div>
                 <div class="d-flex gap-1">
                     <a href="{{ path('app_event_calendar') }}" class="btn btn-edit py-1 d-flex align-items-center">
-                        <span class="material-symbols-outlined" style="vertical-align: middle;">calendar_month</span>
-                        Calendrier
+                        <span class="material-symbols-outlined" style="vertical-align: middle;">calendar_month</span> Calendrier
                     </a>
                     <a href="{{ path('app_event_map') }}" class="btn btn-edit py-1 d-flex align-items-center">
-                        <span class="material-symbols-outlined" style="vertical-align: middle;">map</span>
-                        Carte
+                        <span class="material-symbols-outlined" style="vertical-align: middle;">map</span> Carte
                     </a>
                 </div>
             </div>
-
             {% if is_granted('ROLE_ORGANISER') %}
                 <a href="{{ path('app_event_create') }}" class="btn btn-edit">
-                    <span class="material-symbols-outlined" style="vertical-align: middle;">add</span>
-                    Ajouter un événement
+                    <span class="material-symbols-outlined" style="vertical-align: middle;">add</span> Ajouter un événement
                 </a>
             {% endif %}
         </div>
@@ -47,46 +35,33 @@
         <h2 class="mb-5">À venir</h2>
         <div class="row mb-5">
             {% for event in upcomingevents %}
-                <div class="col-md-4 col-lg-4 mb-4">
+                <div class="col-md-4 mb-4">
                     <div class="card h-100 shadow-theme hover-card border-0 p-3">
                         <span class="badge text-bg-danger ms-auto">{{ event.typeEvent.name }}</span>
                         <div class="card-body p-4 d-flex flex-column">
                             <h3 class="card-title text-center text-primary-red mb-5">{{ event.name }}</h3>
+                            <p><span class="material-symbols-outlined" style="vertical-align: middle;">distance</span> {{ event.address }}, {{ event.city }}</p>
+                            <p><span class="material-symbols-outlined" style="vertical-align: middle;">calendar_month</span> {{ event.dateEvent|date('d/m/Y') }}</p>
+                            <p><span class="material-symbols-outlined" style="vertical-align: middle;">schedule</span> {{ event.startTime|date('H:i') }}</p>
+                            <p><span class="material-symbols-outlined" style="vertical-align: middle;">person</span> {{ event.registrations|length }}{% if event.maxNPeople %}/{{ event.maxNPeople }}{% endif %}</p>
 
+                            {% set avg = event.averageGrade %}
                             <p>
-                                <span class="material-symbols-outlined" style="vertical-align: middle;">distance</span>
-                                {{ event.address }}, {{ event.city }}, {{ event.postalCode }}
-                            </p>
-
-                            <p class="event-date">
-                                <span class="material-symbols-outlined" style="vertical-align: middle;">calendar_month</span>
-                                {{ event.dateEvent|date('d/m/Y') }}
-                            </p>
-
-                            <p>
-                                <span class="material-symbols-outlined" style="vertical-align: middle;">schedule</span>
-                                {{ event.startTime|date('H:i') }}
-                            </p>
-
-                            <p>
-                                <span class="material-symbols-outlined" style="vertical-align: middle;">person</span>
-                                {{ event.registrations|length }}
-                                {% if event.maxNPeople is not null %}
-                                    /{{ event.maxNPeople }}
+                                {% if avg %}
+                                    <span class="text-warning d-flex align-items-center">
+                                        <span class="material-symbols-outlined" style="font-size: 1.2rem;">star</span>
+                                        <span class="ms-1 fw-bold">{{ avg }}/5</span>
+                                    </span>
+                                {% else %}
+                                    <span class="text-muted" style="font-size: 0.9rem;">Aucun avis</span>
                                 {% endif %}
                             </p>
 
                             <div class="mt-auto text-center">
-                                <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-outline-danger rounded-pill px-4">
-                                    Voir les détails
-                                </a>
+                                <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-outline-danger rounded-pill px-4">Voir les détails</a>
                             </div>
                         </div>
                     </div>
-                </div>
-            {% else %}
-                <div class="col-12 text-center">
-                    <p class="lead text-muted">Aucun événement pour le moment.</p>
                 </div>
             {% endfor %}
         </div>
@@ -94,45 +69,33 @@
         <h2 class="mb-5">Passés</h2>
         <div class="row">
             {% for event in pastevents %}
-                <div class="col-md-4 col-lg-4 mb-4">
+                <div class="col-md-4 mb-4">
                     <div class="card h-100 shadow-theme hover-card border-0 p-3">
                         <span class="badge text-bg-danger ms-auto">{{ event.typeEvent.name }}</span>
                         <div class="card-body p-4 d-flex flex-column">
                             <h3 class="card-title text-center text-primary-red mb-1">{{ event.name }}</h3>
+                            <p><span class="material-symbols-outlined" style="vertical-align: middle;">distance</span> {{ event.address }}, {{ event.city }}</p>
+                            <p><span class="material-symbols-outlined" style="vertical-align: middle;">calendar_month</span> {{ event.dateEvent|date('d/m/Y') }}</p>
+                            <p><span class="material-symbols-outlined" style="vertical-align: middle;">schedule</span> {{ event.startTime|date('H:i') }}</p>
+                            <p><span class="material-symbols-outlined" style="vertical-align: middle;">person</span> {{ event.registrations|length }}{% if event.maxNPeople %}/{{ event.maxNPeople }}{% endif %}</p>
 
+                            {% set avg = event.averageGrade %}
                             <p>
-                                <span class="material-symbols-outlined" style="vertical-align: middle;">distance</span>
-                                {{ event.address }}, {{ event.city }}, {{ event.postalCode }}
-                            </p>
-
-                            <p class="event-date">
-                                <span class="material-symbols-outlined" style="vertical-align: middle;">calendar_month</span>
-                                {{ event.dateEvent|date('d/m/Y') }}
-                            </p>
-
-                            <p>
-                                <span class="material-symbols-outlined" style="vertical-align: middle;">schedule</span>{{ event.startTime|date('H:i') }}
-                            </p>
-
-                            <p>
-                                <span class="material-symbols-outlined" style="vertical-align: middle;">person</span>
-                                {{ event.registrations|length }}
-                                {% if event.maxNPeople is not null %}
-                                    /{{ event.maxNPeople }}
+                                {% if avg %}
+                                    <span class="text-warning d-flex align-items-center">
+                                        <span class="material-symbols-outlined" style="font-size: 1.2rem;">star</span>
+                                        <span class="ms-1 fw-bold">{{ avg }}/5</span>
+                                    </span>
+                                {% else %}
+                                    <span class="text-muted" style="font-size: 0.9rem;">Aucun avis</span>
                                 {% endif %}
                             </p>
 
                             <div class="mt-auto text-center">
-                                <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-outline-danger rounded-pill px-4">
-                                    Voir les détails
-                                </a>
+                                <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-outline-danger rounded-pill px-4">Voir les détails</a>
                             </div>
                         </div>
                     </div>
-                </div>
-            {% else %}
-                <div class="col-12 text-center">
-                    <p class="lead text-muted">Aucun événement pour le moment.</p>
                 </div>
             {% endfor %}
         </div>

@@ -7,16 +7,23 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: RegistrationRepository::class)]
+#[ORM\UniqueConstraint(name: 'unique_registration', columns: ['member_id', 'event_id'])] // Empêche les doublons
 class Registration
 {
-    #[ORM\ManyToOne(targetEntity: Member::class, inversedBy: 'registrations')]
+    // --- NOUVEL ID UNIQUE ---
     #[ORM\Id]
-    #[ORM\JoinColumn(name: 'member_id', referencedColumnName: 'id', nullable: false)]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\ManyToOne(targetEntity: Member::class, inversedBy: 'registrations')]
+    #[ORM\JoinColumn(nullable: false)]
+    // J'ai retiré #[ORM\Id] ici
     private ?Member $member = null;
 
     #[ORM\ManyToOne(targetEntity: Event::class, inversedBy: 'registrations')]
-    #[ORM\Id]
-    #[ORM\JoinColumn(name: 'event_id', referencedColumnName: 'id', nullable: false)]
+    #[ORM\JoinColumn(nullable: false)]
+    // J'ai retiré #[ORM\Id] ici
     private ?Event $event = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
@@ -25,12 +32,17 @@ class Registration
     #[ORM\Column]
     private bool $present = false;
 
-    #[ORM\OneToMany(mappedBy: 'registration', targetEntity: Feedback::class, cascade: ['persist', 'remove'])]
-    private iterable $feedback = [];
+    #[ORM\OneToOne(mappedBy: 'registration', targetEntity: Feedback::class, cascade: ['persist', 'remove'])]
+    private ?Feedback $feedback = null;
 
     public function __construct()
     {
         $this->registeredAt = new \DateTime();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
     }
 
     public function getMember(): ?Member
@@ -88,6 +100,9 @@ class Registration
 
     public function setFeedback(?Feedback $feedback): static
     {
+        if (null !== $feedback && $feedback->getRegistration() !== $this) {
+            $feedback->setRegistration($this);
+        }
         $this->feedback = $feedback;
 
         return $this;
