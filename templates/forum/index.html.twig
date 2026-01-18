@@ -8,7 +8,7 @@
             <h1 class="event-page-title">Forum de discussions</h1>
             <div class="d-flex justify-content-end mb-3">
                 {% if is_granted('ROLE_USER') %}
-                    <a href="{{ path('app_event_create') }}" class="btn btn-edit">
+                    <a href="{{ path('app_forum_new') }}" class="btn btn-edit">
                         <span class="material-symbols-outlined" style="vertical-align: middle;">add</span> Nouveau sujet
                     </a>
                 {% endif %}
