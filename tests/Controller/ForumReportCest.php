@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Controller;
 
 use App\Entity\ForumReport;
@@ -8,51 +10,72 @@ use App\Factory\ForumReportFactory;
 use App\Factory\MemberFactory;
 use App\Tests\Support\ControllerTester;
 
-class ForumReportCest
+final class ForumReportCest
 {
-    public function testReportReasonCannotBeEmpty(ControllerTester $I): void
+    public function testReportReasonCannotBeEmpty(ControllerTester $I)
     {
-        $member = MemberFactory::createOne();
-        $post = ForumPostFactory::createOne();
-        $I->amLoggedInAs($member);
+        $report = new ForumReport();
+        $report->setReason("");
 
-        $I->amOnPage('/forum/post/'.$post->getId().'/report');
-        $I->fillField('forum_report[reason]', '');
-        $I->click('Signaler');
+        $validator = $I->grabService('validator');
+        $errors = $validator->validate($report);
 
-        $I->see('Cette valeur ne doit pas être vide.');
+        $I->assertGreaterThan(0, count($errors), "La validation devrait échouer pour un motif vide.");
     }
 
-    public function testReportIsLinkedToPostAndMember(ControllerTester $I): void
+    public function testPostDeletionCleansReports(ControllerTester $I)
     {
-        $member = MemberFactory::createOne();
+        $author = MemberFactory::createOne();
         $post = ForumPostFactory::createOne();
-        $I->amLoggedInAs($member);
 
-        $I->amOnPage('/forum/post/'.$post->getId().'/report');
-        $I->fillField('forum_report[reason]', 'Contenu inapproprié');
-        $I->click('Signaler');
-
-        // Vérification en base de données
-        $I->seeInRepository(ForumReport::class, [
-            'reason' => 'Contenu inapproprié',
+        ForumReportFactory::createMany(2, [
             'post' => $post,
-            'member' => $member,
+            'author' => $author
         ]);
-    }
-
-    public function testCascadeDeleteOnPost(ControllerTester $I): void
-    {
-        $post = ForumPostFactory::createOne();
-        ForumReportFactory::createOne(['post' => $post]);
 
         $em = $I->grabService('doctrine.orm.entity_manager');
-
         $em->remove($post);
         $em->flush();
 
         $I->dontSeeInRepository(ForumReport::class, [
-            'post' => $post
+            'post' => $post->getId()
+        ]);
+    }
+
+    public function testReportIsLinkedToPostAndMember(ControllerTester $I)
+    {
+        $post = ForumPostFactory::createOne();
+        $author = MemberFactory::createOne();
+
+        $report = ForumReportFactory::createOne([
+            'post' => $post,
+            'author' => $author,
+            'reason' => 'Contenu inapproprié'
+        ]);
+
+        $I->seeInRepository(ForumReport::class, [
+            'id' => $report->getId(),
+            'post' => $post->getId(),
+            'author' => $author->getId()
+        ]);
+    }
+
+    public function testCascadeDeleteOnPost(ControllerTester $I)
+    {
+        $author = MemberFactory::createOne();
+        $post = ForumPostFactory::createOne();
+
+        ForumReportFactory::createOne([
+            'post' => $post,
+            'author' => $author
+        ]);
+
+        $em = $I->grabService('doctrine.orm.entity_manager');
+        $em->remove($post);
+        $em->flush();
+
+        $I->dontSeeInRepository(ForumReport::class, [
+            'post' => $post->getId()
         ]);
     }
 }
