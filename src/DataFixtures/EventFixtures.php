@@ -33,6 +33,5 @@ class EventFixtures extends Fixture
                 'maxNPeople' => 30,
             ],
         ]);
-        EventFactory::createMany(30);
     }
 }

@@ -35,7 +35,5 @@ class MemberFixtures extends Fixture
             'profilePicture' => file_exists($assetsDir . '/img/member/dark_vadore.webp') ? file_get_contents($assetsDir . '/img/member/ceasar.jpg') : null,
             'roles' => ['ROLE_ORGANISER'],
         ]);
-
-        MemberFactory::createMany(50);
     }
 }
