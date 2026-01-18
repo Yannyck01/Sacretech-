@@ -53,6 +53,7 @@ class Registration
     public function setMember(?Member $member): static
     {
         $this->member = $member;
+
         return $this;
     }
 
@@ -64,6 +65,7 @@ class Registration
     public function setEvent(?Event $event): static
     {
         $this->event = $event;
+
         return $this;
     }
 
@@ -75,6 +77,7 @@ class Registration
     public function setRegisteredAt(\DateTime $registeredAt): static
     {
         $this->registeredAt = $registeredAt;
+
         return $this;
     }
 
@@ -86,6 +89,7 @@ class Registration
     public function setPresent(bool $present): static
     {
         $this->present = $present;
+
         return $this;
     }
 
@@ -96,10 +100,11 @@ class Registration
 
     public function setFeedback(?Feedback $feedback): static
     {
-        if ($feedback !== null && $feedback->getRegistration() !== $this) {
+        if (null !== $feedback && $feedback->getRegistration() !== $this) {
             $feedback->setRegistration($this);
         }
         $this->feedback = $feedback;
+
         return $this;
     }
 }
