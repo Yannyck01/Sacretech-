@@ -103,6 +103,8 @@ final class IndexCest
         $I->amLoggedInAs($member);
         $I->amOnPage('/member/'.$member->getId().'/delete');
         $I->click('Supprimer');
-        $I->seeCurrentRouteIs('app_member_index');
+
+        // On vérifie qu'on arrive sur l'accueil (app_home) et non plus sur la liste des membres
+        $I->seeCurrentRouteIs('app_home');
     }
 }
