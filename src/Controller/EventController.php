@@ -147,7 +147,7 @@ final class EventController extends AbstractController
             'event/update.html.twig',
             [
                 'event' => $event,
-                'form' => $form,
+                'form' => $form->createView(),
             ]
         );
     }
@@ -172,7 +172,7 @@ final class EventController extends AbstractController
             'event/create.html.twig',
             [
                 'event' => $event,
-                'form' => $form,
+                'form' => $form->createView(),
             ]
         );
     }

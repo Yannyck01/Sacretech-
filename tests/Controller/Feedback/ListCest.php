@@ -6,12 +6,18 @@ namespace App\Tests\Controller\Feedback;
 
 use App\Factory\EventFactory;
 use App\Factory\FeedbackFactory;
+use App\Factory\MemberFactory;
 use App\Factory\RegistrationFactory;
 use App\Factory\SponsorFactory;
 use App\Tests\Support\ControllerTester;
 
 final class ListCest
 {
+    public function _before(ControllerTester $I): void
+    {
+        MemberFactory::createMany(20);
+        SponsorFactory::createMany(5);
+    }
     public function anyoneCanSeeFeedbackList(ControllerTester $I): void
     {
         SponsorFactory::createMany(5);

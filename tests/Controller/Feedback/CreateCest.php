@@ -7,17 +7,21 @@ namespace App\Tests\Controller\Feedback;
 use App\Factory\EventFactory;
 use App\Factory\MemberFactory;
 use App\Factory\RegistrationFactory;
-use App\Factory\FeedbackFactory;
 use App\Factory\SponsorFactory;
 use App\Tests\Support\ControllerTester;
 
 final class CreateCest
 {
+    public function _before(ControllerTester $I): void
+    {
+        MemberFactory::createMany(30);
+        SponsorFactory::createMany(5);
+    }
+
     public function userMustBeRegisteredToAccessForm(ControllerTester $I): void
     {
-        SponsorFactory::createMany(5);
-        $member = MemberFactory::createOne();
         $event = EventFactory::createOne();
+        $member = MemberFactory::createOne();
 
         $I->amLoggedInAs($member);
         $I->amOnPage('/event/'.$event->getId().'/feedback');
@@ -28,22 +32,22 @@ final class CreateCest
 
     public function memberCanPostNewFeedback(ControllerTester $I): void
     {
-        SponsorFactory::createMany(5);
         $member = MemberFactory::createOne();
-        $event = EventFactory::createOne(['name' => 'Sortie Ski']);
+        $event = EventFactory::createOne(['name' => 'Sortie Ski', 'maxNPeople' => 0]);
+
         RegistrationFactory::createOne(['member' => $member, 'event' => $event]);
 
         $I->amLoggedInAs($member);
         $I->amOnPage('/event/'.$event->getId().'/feedback');
 
-        $I->selectOption('input[name="feedback[grade]"]', '5');
+        $I->selectOption('feedback[grade]', '5');
         $I->fillField('feedback[comment]', 'Cétait incroyable !');
         $I->click('Envoyer');
 
         $I->seeResponseCodeIsSuccessful();
         $I->seeInCurrentUrl('/event/'.$event->getId());
 
-        $comments = array_map(function($text) {
+        $comments = array_map(function ($text) {
             return trim($text, " \n\r\t\v\0\"");
         }, $I->grabMultiple('.card-text'));
 

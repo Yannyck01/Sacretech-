@@ -10,6 +10,10 @@ use App\Tests\Support\ControllerTester;
 
 final class UpdateCest
 {
+    public function _before(ControllerTester $I): void
+    {
+        MemberFactory::createMany(30);
+    }
     public function formShowsEventDataBeforeUpdating(ControllerTester $I): void
     {
         $organiser = MemberFactory::createOne([
