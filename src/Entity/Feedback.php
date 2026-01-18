@@ -41,6 +41,7 @@ class Feedback
     public function setDate(\DateTime $date): static
     {
         $this->date = $date;
+
         return $this;
     }
 
@@ -52,6 +53,7 @@ class Feedback
     public function setGrade(int $grade): static
     {
         $this->grade = $grade;
+
         return $this;
     }
 
@@ -63,6 +65,7 @@ class Feedback
     public function setComment(string $comment): static
     {
         $this->comment = $comment;
+
         return $this;
     }
 
@@ -74,6 +77,7 @@ class Feedback
     public function setRegistration(?Registration $registration): static
     {
         $this->registration = $registration;
+
         return $this;
     }
 }
