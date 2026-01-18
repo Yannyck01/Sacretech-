@@ -15,14 +15,19 @@ Ce dépôt contient l'application **Sacretech**, une plateforme communautaire d�
 **Ethan SERVILLE**
 
 ## Sommaire
-1. [Pré-requis](#pré-requis)
-2. [Installation et Configuration](#installation--configuration)
-3. [Serveur Web Symfony](#serveur-web-symfony)
-4. [Scripts Composer](#scripts-composer)
-5. [Utilisateurs de démonstration](#utilisateurs-de-démonstration)
-6. [Fonctionnalités](#fonctionnalités)
-7. [Tests](#tests)
+1. [Accès rapide](#accès-rapide-)
+2. [Pré-requis](#pré-requis)
+3. [Installation et Configuration](#installation--configuration)
+4. [Serveur Web Symfony](#serveur-web-symfony)
+5. [Scripts Composer](#scripts-composer)
+6. [Utilisateurs de démonstration](#utilisateurs-de-démonstration)
+7. [Fonctionnalités](#fonctionnalités)
+8. [Tests](#tests)
 
+## Accès rapide 
+
+Nous avons déployé le site via une machine virtuelle, afin que vous puissiez y accéder sans avoir à installer quoi que ce soit.
+Il suffit de taper l'URL suivant dans le navigateur après avoir activer le VPN : http://10.31.33.87/
 
 ## Pré-requis
 
@@ -77,7 +82,7 @@ Pour que PhpStorm souligne les erreurs de style en rouge :
 
 ## Serveur Web Symfony
 
-Lancez le serveur Web local avec cette commande :
+Lancez le serveur Web local avec cette commande après avoir activer le VPN:
 
 ```bash
 composer start
@@ -86,6 +91,18 @@ composer start
 ### Accès au serveur Web
 
 Naviguez alors à partir de cette adresse : <http://127.0.0.1:8000/> ou <http://localhost:8000/>
+
+
+## Connexion avec les utilisateurs de démonstration
+
+Pour tester l'application, connectez-vous avec ces comptes générés par les fixtures ou créer vous-même votre compte :
+
+-   **Administrateur** :
+    -   Email : `root@example.com`
+    -   Mot de passe : `test01`
+-   **Utilisateur** :
+    -   Email : `user@example.com`
+    -   Mot de passe : `test01`
 
 ## Scripts Composer
 
@@ -143,29 +160,16 @@ composer fix
 composer db
 ```
 
-
-
-## Utilisateurs de démonstration
-
-Pour tester l'application, connectez-vous avec ces comptes générés par les fixtures ou créer vous-même votre compte :
-
--   **Administrateur** :
-    -   Email : `root@example.com`
-    -   Mot de passe : `test01`
--   **Utilisateur** :
-    -   Email : `user@example.com`
-    -   Mot de passe : `test01`
-
 ## Fonctionnalités
 
 ### Page d'accueil
-* La page d'accueil contient la présentation du site, deux liens vers des évènements déjà triés, des liens permettant de rentrer en contact avec d'autres membres via d'autres plateformes (Discord, Linkedin...).
-* On trouve la barre d'info avec des onglets menant vers les autres fonctionnalités du site, une barre de recherche et le bouton de connexion qui mène vers la page de connexion.
+* La page d'accueil contient la présentation du site, deux liens vers des évènements déjà triés, et des liens (footer sur l'ensemble du site) permettant de rentrer en contact avec d'autres membres via d'autres plateformes (Discord, Linkedin...).
+* On y trouve la barre d'info (navbar sur l'ensemble du site) avec des onglets menant vers les autres fonctionnalités du site, une barre de recherche sur les évènements et les sponsors, et le bouton Connexion qui mène vers la page de connexion.
 
 ### Gestion des Événements
 * **Exploration dynamique** : Les utilisateurs peuvent parcourir les événements via une liste filtrable (Meetups / Apéros), un **calendrier interactif** ou une **carte géographique**.
-* **Système d'engagement** : Inscription aux événements pour les membres connectés et gestion automatique des capacités.
-* **Évaluation collaborative** : Système de notation et de commentaires permettant de générer une moyenne de satisfaction par événement.
+* **Système d'inscription** : Inscription aux événements pour les membres connectés et gestion automatique des capacités.
+* **Évaluation évènements** : Système de notation et de commentaires permettant de générer une moyenne de satisfaction par événement.
 * **CRUD** : Possibilité d'ajouter, modifier et supprimer un événement pour un administrateur.
 
 ### Gestions des Sponsors
@@ -173,26 +177,31 @@ Pour tester l'application, connectez-vous avec ces comptes générés par les fi
 * **CRUD** : Possibilité d'ajouter, modifier et supprimer un sponsor pour un administrateur.
 
 ### Espace Communautaire (Forum)
-* **Liberté de consultation** : Accès public aux discussions pour favoriser le partage de connaissances.
+* **Forum de discussions** : Accès public aux discussions créées par des utilisateurs sans pouvoir y participer.
 * **Interactivité** : Création de sujets et publication de réponses pour les membres authentifiés.
 * **Modération** : Intégration d'un dispositif de signalement des contenus abusifs pour garantir la conformité aux règles de vie de la plateforme.
 
 ### Services de Support & Profils
 * **Assistant Virtuel** : Un **chatbot** intégré accompagne l'utilisateur dans sa navigation et répond aux interrogations courantes.
-* **Gestion du compte** : Espace personnel permettant la modification des données de profil, la **sécurisation du compte (changement de mot de passe)** et la suppression définitive des données.
+* **Gestion du compte** : Espace personnel permettant la modification des données de profil, la **sécurisation du compte (changement de mot de passe)** et la suppression définitive du profil par son propriétaire.
 
 ### Administration & Pilotage
-* **Back-office (EasyAdmin)** : Interface de gestion avancée pour les administrateurs permettant le pilotage des membres, des événements, des sponsors et le traitement des signalements.
+* **Back-office (EasyAdmin)** : Interface de gestion avancée (onglets Administration sur la barre de navigation) pour les administrateurs permettant la gestion des membres, des événements, des sponsors et le traitement des signalements.
 
 ## Tests
 
 Pour garantir la qualité du code, le projet inclut des tests automatisés.
 
 ### Exécution des tests
-Pour lancer la suite complète de tests (Linting + Tests fonctionnels Codeception), utilisez la commande suivante :
+Pour lancer la suite complète de tests (Linting + Tests fonctionnels Codeception), utilisez les commandes suivantes :
+```bash
+composer fix
+```
+puis
 ```bash
 composer test
 ```
+ou
 
 `test:codeception` : Nettoie les sorties précédentes, réinitialise la base de données de test, et exécute la suite complète de tests Codeception (Unitaires et Fonctionnels) :
 ```bash
