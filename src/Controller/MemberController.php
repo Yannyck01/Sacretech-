@@ -18,7 +18,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class MemberController extends AbstractController
 {
-    // Liste des membres
+    // Liste des membres (Réservé aux admins)
     #[Route('/member', name: 'app_member_index')]
     #[IsGranted('ROLE_ADMIN')]
     public function index(MemberRepository $memberRepository): Response
@@ -28,10 +28,11 @@ final class MemberController extends AbstractController
         ]);
     }
 
-    // Création d'un nouveau membre
+    // Création d'un nouveau membre (Inscription)
     #[Route('/member/new', name: 'app_member_new')]
-    public function new(Member $member, Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
+    public function new(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {
+
         $member = new Member();
         $form = $this->createForm(MemberType::class, $member);
         $form->handleRequest($request);
@@ -52,7 +53,8 @@ final class MemberController extends AbstractController
             $entityManager->persist($member);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_member_index', [], Response::HTTP_SEE_OTHER);
+            // Redirection vers le login pour qu'il puisse se connecter
+            return $this->redirectToRoute('app_login');
         }
 
         return $this->render('member/new.html.twig', [
@@ -66,7 +68,6 @@ final class MemberController extends AbstractController
     #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function show(Member $member, RegistrationRepository $registrationRepository): Response
     {
-        // Si tu n'es pas ADMIN et que tu essaies de voir un autre profil que le tien
         if (!$this->isGranted('ROLE_ADMIN') && $this->getUser()->getUserIdentifier() !== $member->getUserIdentifier()) {
             throw $this->createAccessDeniedException('Vous ne pouvez voir que votre propre profil.');
         }
@@ -84,7 +85,7 @@ final class MemberController extends AbstractController
     // Édition d'un membre existant
     #[Route('/member/{id}/edit', name: 'app_member_edit', requirements: ['id' => Requirement::DIGITS])]
     #[IsGranted('IS_AUTHENTICATED_FULLY')]
-    public function edit(Request $request, Member $member, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
+    public function edit(Request $request, Member $member, EntityManagerInterface $entityManager): Response
     {
         if ($this->getUser()->getId() !== $member->getId()) {
             throw $this->createAccessDeniedException();
@@ -165,7 +166,7 @@ final class MemberController extends AbstractController
                 $entityManager->remove($member);
                 $entityManager->flush();
 
-                return $this->redirectToRoute('app_member_index');
+                return $this->redirectToRoute('app_home'); // Redirection accueil après suppression
             }
 
             return $this->redirectToRoute('app_member_show', [
