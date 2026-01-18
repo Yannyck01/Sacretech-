@@ -29,7 +29,7 @@ class EventCrudController extends AbstractCrudController
         return $crud
             ->setEntityLabelInSingular('Événement')
             ->setEntityLabelInPlural('Événements')
-            ;
+        ;
     }
 
     public function configureActions(Actions $actions): Actions
@@ -37,7 +37,7 @@ class EventCrudController extends AbstractCrudController
         return $actions
             ->add(Crud::PAGE_NEW, Action::INDEX)
             ->add(Crud::PAGE_EDIT, Action::INDEX)
-            ;
+        ;
     }
 
     public function configureFields(string $pageName): iterable
